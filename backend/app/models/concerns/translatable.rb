@@ -1,0 +1,24 @@
+module Translatable
+  extend ActiveSupport::Concern
+
+  included do
+    has_many :translations, class_name: "#{name}Translation", inverse_of: name.underscore.to_sym, dependent: :destroy
+    accepts_nested_attributes_for :translations, allow_destroy: true
+
+    validate :must_have_default_translation
+  end
+
+  def translation_for(locale)
+    by_locale = translations.index_by(&:locale)
+    by_locale[locale.to_s] || by_locale[self.class::DEFAULT_LOCALE]
+  end
+
+  private
+
+  def must_have_default_translation
+    kept = translations.reject(&:marked_for_destruction?)
+    return if kept.any? { |translation| translation.locale == self.class::DEFAULT_LOCALE }
+
+    errors.add(:translations, "must include a Vietnamese (#{self.class::DEFAULT_LOCALE}) version")
+  end
+end
