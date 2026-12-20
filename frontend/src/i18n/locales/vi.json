@@ -145,5 +145,40 @@
     "activity": "Hoạt động",
     "event": "Sự kiện",
     "recruitment": "Tuyển dụng"
+  },
+  "posts": {
+    "newsTitle": "Hoạt động & sự kiện",
+    "newsText": "Cập nhật hoạt động học tập, sự kiện và khoảnh khắc của học viên ASTRA.",
+    "jobsTitle": "Tuyển dụng",
+    "jobsText": "Cùng ASTRA đồng hành với học viên trên hành trình chinh phục ngoại ngữ.",
+    "sendCv": "Gửi CV qua email",
+    "search": "Tìm bài viết…",
+    "found_one": "{{count}} bài viết",
+    "found_other": "{{count}} bài viết",
+    "empty": "Chưa có bài viết phù hợp.",
+    "read": "Xem chi tiết",
+    "seeAll": "Xem tất cả",
+    "seeJobs": "Xem vị trí tuyển dụng",
+    "back": "Về trang hoạt động",
+    "notFound": "Không tìm thấy bài viết này.",
+    "fallback": "Bài viết này chưa có bản dịch cho ngôn ngữ bạn chọn, đang hiển thị bản tiếng Việt.",
+    "noBody": "Nội dung chi tiết đang được cập nhật.",
+    "related": "Bài viết khác",
+    "applyTitle": "Ứng tuyển vị trí này",
+    "applyText": "Gửi CV kèm vị trí ứng tuyển qua email, ASTRA sẽ liên hệ lại với bạn.",
+    "applySubject": "Ứng tuyển",
+    "jobsCtaTitle": "Bạn là phụ huynh hoặc học viên?",
+    "jobsCtaText": "Để lại thông tin để ASTRA tư vấn khóa học phù hợp."
+  },
+  "search": {
+    "title": "Tìm kiếm",
+    "text": "Tìm khóa học và bài viết tại ASTRA.",
+    "label": "Tìm kiếm",
+    "placeholder": "Nhập từ khóa, ví dụ: IELTS",
+    "hint": "Nhập từ khóa để bắt đầu tìm kiếm.",
+    "found_one": "{{count}} kết quả cho “{{q}}”",
+    "found_other": "{{count}} kết quả cho “{{q}}”",
+    "posts": "Bài viết",
+    "empty": "Không tìm thấy kết quả phù hợp. Hãy thử từ khóa khác."
   }
 }

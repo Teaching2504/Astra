@@ -145,5 +145,40 @@
     "activity": "Activity",
     "event": "Event",
     "recruitment": "Careers"
+  },
+  "posts": {
+    "newsTitle": "Activities & events",
+    "newsText": "News about lessons, events and memorable moments of ASTRA students.",
+    "jobsTitle": "Careers",
+    "jobsText": "Join ASTRA and guide students on their language journey.",
+    "sendCv": "Send your CV by email",
+    "search": "Search posts…",
+    "found_one": "{{count}} post",
+    "found_other": "{{count}} posts",
+    "empty": "No posts found.",
+    "read": "Read more",
+    "seeAll": "See all",
+    "seeJobs": "See open positions",
+    "back": "Back to activities",
+    "notFound": "This post could not be found.",
+    "fallback": "This post is not yet available in your language, showing the Vietnamese version.",
+    "noBody": "Full content is being updated.",
+    "related": "More posts",
+    "applyTitle": "Apply for this position",
+    "applyText": "Email your CV with the position name and ASTRA will get back to you.",
+    "applySubject": "Application",
+    "jobsCtaTitle": "Are you a parent or student?",
+    "jobsCtaText": "Leave your details and ASTRA will suggest a suitable course."
+  },
+  "search": {
+    "title": "Search",
+    "text": "Find courses and posts at ASTRA.",
+    "label": "Search",
+    "placeholder": "Type a keyword, e.g. IELTS",
+    "hint": "Type a keyword to start searching.",
+    "found_one": "{{count}} result for “{{q}}”",
+    "found_other": "{{count}} results for “{{q}}”",
+    "posts": "Posts",
+    "empty": "No results found. Try another keyword."
   }
 }

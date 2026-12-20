@@ -13,10 +13,9 @@ const COURSE_LINKS = [
   { to: "/khoa-hoc", key: "nav.allCourses" },
 ];
 
-const ANCHORS = [
-  { to: "/#hoat-dong", key: "nav.activities" },
-  { to: "/#tuyen-dung", key: "nav.careers" },
-  { to: "/#lien-he", key: "nav.contact" },
+const LINKS = [
+  { to: "/hoat-dong", key: "nav.activities" },
+  { to: "/tuyen-dung", key: "nav.careers" },
 ];
 
 const itemClass = "block rounded-full px-3.5 py-3 text-[13px] font-semibold text-navy transition hover:text-[#d99d00] xl:px-4 dark:text-white dark:hover:text-yellow";
@@ -97,11 +96,14 @@ export default function Header() {
             )}
           </div>
 
-          {ANCHORS.map((item) => (
-            <Link key={item.to} to={item.to} className={itemClass}>
+          {LINKS.map((item) => (
+            <NavLink key={item.to} to={item.to} className={navLinkClass}>
               {t(item.key)}
-            </Link>
+            </NavLink>
           ))}
+          <Link to="/#lien-he" className={itemClass}>
+            {t("nav.contact")}
+          </Link>
 
           <div className="mt-3 flex flex-wrap items-center gap-3 sm:hidden">
             <LanguageSwitcher />
@@ -109,6 +111,17 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          <Link
+            to="/tim-kiem"
+            aria-label={t("search.title")}
+            title={t("search.title")}
+            className="grid h-10 w-10 place-items-center rounded-full text-navy transition hover:bg-navy/5 dark:text-white dark:hover:bg-white/10"
+          >
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </Link>
           <LanguageSwitcher className="hidden sm:inline-flex" />
           <ThemeToggle />
           <button type="button" className="btn sm hidden md:inline-flex" onClick={() => openLead()}>

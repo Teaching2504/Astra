@@ -145,5 +145,40 @@
     "activity": "活动",
     "event": "事件",
     "recruitment": "招聘"
+  },
+  "posts": {
+    "newsTitle": "活动与事件",
+    "newsText": "ASTRA 学员的学习活动、事件与精彩瞬间。",
+    "jobsTitle": "招聘",
+    "jobsText": "加入 ASTRA，陪伴学员踏上外语学习之旅。",
+    "sendCv": "通过邮件发送简历",
+    "search": "搜索文章…",
+    "found_one": "{{count}} 篇文章",
+    "found_other": "{{count}} 篇文章",
+    "empty": "暂无相关文章。",
+    "read": "查看详情",
+    "seeAll": "查看全部",
+    "seeJobs": "查看招聘职位",
+    "back": "返回活动页面",
+    "notFound": "找不到这篇文章。",
+    "fallback": "本文暂无您所选语言的版本，正在显示越南语版本。",
+    "noBody": "详细内容正在更新。",
+    "related": "其他文章",
+    "applyTitle": "申请此职位",
+    "applyText": "请通过邮件发送简历并注明职位，ASTRA 将与您联系。",
+    "applySubject": "应聘",
+    "jobsCtaTitle": "您是家长或学员吗？",
+    "jobsCtaText": "留下信息，ASTRA 将为您推荐合适的课程。"
+  },
+  "search": {
+    "title": "搜索",
+    "text": "搜索 ASTRA 的课程和文章。",
+    "label": "搜索",
+    "placeholder": "输入关键词，例如：IELTS",
+    "hint": "输入关键词开始搜索。",
+    "found_one": "“{{q}}” 共 {{count}} 条结果",
+    "found_other": "“{{q}}” 共 {{count}} 条结果",
+    "posts": "文章",
+    "empty": "没有找到相关结果，请换个关键词。"
   }
 }

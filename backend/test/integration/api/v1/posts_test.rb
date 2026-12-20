@@ -28,6 +28,19 @@ module Api
         assert_equal %w[giao-vien-ielts], response.parsed_body["results"].pluck("slug")
       end
 
+      test "filters by several post types separated by commas" do
+        get "/api/v1/posts", params: { post_type: "activity,event" }
+
+        assert_response :ok
+        assert_equal %w[hoi-thao joy-english], response.parsed_body["results"].pluck("slug")
+      end
+
+      test "rejects a list containing an unknown post type" do
+        get "/api/v1/posts", params: { post_type: "activity,news" }
+
+        assert_response :bad_request
+      end
+
       test "searches title, excerpt and body" do
         get "/api/v1/posts", params: { q: "ielts 7.5" }
 

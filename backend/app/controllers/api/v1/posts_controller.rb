@@ -16,10 +16,10 @@ module Api
       private
 
       def post_type_param
-        post_type = params[:post_type].to_s
-        raise InvalidParameter, "invalid_post_type" unless Post.post_types.key?(post_type)
+        post_types = params[:post_type].to_s.split(",").map(&:strip).uniq
+        raise InvalidParameter, "invalid_post_type" if post_types.empty? || !post_types.all? { |type| Post.post_types.key?(type) }
 
-        post_type
+        post_types
       end
     end
   end
