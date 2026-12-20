@@ -1,0 +1,107 @@
+vi:
+  formtastic:
+    actions:
+      create: "Tạo %{model}"
+      update: "Lưu %{model}"
+      submit: "Gửi"
+      cancel: "Hủy"
+      reset: "Đặt lại"
+  activerecord:
+    models:
+      admin_user: "Quản trị viên"
+      course: "Khóa học"
+      course_translation: "Bản dịch khóa học"
+      course_schedule: "Lịch khai giảng"
+      post: "Bài viết"
+      post_translation: "Bản dịch bài viết"
+      lead: "Phản hồi tư vấn"
+      setting: "Cài đặt"
+    attributes:
+      admin_user:
+        email: "Email"
+        password: "Mật khẩu"
+        password_confirmation: "Nhập lại mật khẩu"
+      course:
+        slug: "Đường dẫn (slug)"
+        category: "Nhóm"
+        age_group: "Độ tuổi"
+        status: "Trạng thái"
+        position: "Thứ tự"
+        cover_image: "URL ảnh bìa"
+        cover_photo: "Ảnh bìa"
+        remove_cover_photo: "Xóa ảnh bìa hiện tại"
+        translations: "Bản dịch"
+        schedules: "Lịch khai giảng"
+        created_at: "Ngày tạo"
+        updated_at: "Cập nhật"
+      course/category:
+        english: "Tiếng Anh"
+        chinese: "Tiếng Trung"
+      course/status:
+        draft: "Nháp"
+        published: "Đang hiện"
+        hidden: "Đã ẩn"
+      course_translation:
+        locale: "Ngôn ngữ"
+        title: "Tên khóa học"
+        summary: "Mô tả ngắn"
+        description: "Nội dung chi tiết"
+      course_schedule:
+        start_date: "Ngày khai giảng"
+        schedule_text: "Lịch học"
+        tuition_fee: "Học phí (VNĐ)"
+        status: "Trạng thái"
+      course_schedule/status:
+        open: "Đang nhận ghi danh"
+        closed: "Đã đóng"
+      post:
+        slug: "Đường dẫn (slug)"
+        post_type: "Loại bài"
+        status: "Trạng thái"
+        published_at: "Ngày đăng"
+        cover_image: "URL ảnh bìa"
+        cover_photo: "Ảnh bìa"
+        remove_cover_photo: "Xóa ảnh bìa hiện tại"
+        translations: "Bản dịch"
+        created_at: "Ngày tạo"
+        updated_at: "Cập nhật"
+      post/post_type:
+        activity: "Hoạt động"
+        event: "Sự kiện"
+        recruitment: "Tuyển dụng"
+      post/status:
+        draft: "Nháp"
+        published: "Đang hiện"
+        hidden: "Đã ẩn"
+      post_translation:
+        locale: "Ngôn ngữ"
+        title: "Tiêu đề"
+        excerpt: "Tóm tắt"
+        body: "Nội dung"
+      lead:
+        full_name: "Họ tên"
+        phone: "Số điện thoại"
+        email: "Email"
+        course: "Khóa học quan tâm"
+        course_id: "Khóa học quan tâm"
+        message: "Lời nhắn"
+        locale: "Ngôn ngữ"
+        source: "Nguồn"
+        status: "Trạng thái"
+        created_at: "Ngày gửi"
+      lead/source:
+        form: "Biểu mẫu"
+        chatbot: "Chatbot"
+      lead/status:
+        pending: "Mới"
+        contacted: "Đã gọi"
+        enrolled: "Đã ghi danh"
+      setting:
+        key: "Khóa"
+        value: "Giá trị"
+    errors:
+      messages:
+        missing_default_locale: "phải có bản tiếng Việt (vi)"
+        invalid_image_type: "chỉ nhận ảnh JPG, PNG hoặc WEBP"
+        image_too_large: "tối đa 5 MB"
+        only_one_admin: "Chỉ được có một tài khoản quản trị"

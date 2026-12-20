@@ -18,6 +18,10 @@ module Translatable
     end
   end
 
+  def display_name
+    translation_for(self.class::DEFAULT_LOCALE)&.title || slug
+  end
+
   def translation_for(locale)
     by_locale = translations.index_by(&:locale)
     by_locale[locale.to_s] || by_locale[self.class::DEFAULT_LOCALE]
@@ -29,6 +33,6 @@ module Translatable
     kept = translations.reject(&:marked_for_destruction?)
     return if kept.any? { |translation| translation.locale == self.class::DEFAULT_LOCALE }
 
-    errors.add(:translations, "must include a Vietnamese (#{self.class::DEFAULT_LOCALE}) version")
+    errors.add(:translations, :missing_default_locale)
   end
 end

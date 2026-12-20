@@ -2,7 +2,7 @@ module Api
   module V1
     class PostsController < BaseController
       def index
-        posts = Post.visible.includes(:translations)
+        posts = Post.visible.includes(:translations).with_cover
         posts = posts.where(post_type: post_type_param) if params[:post_type].present?
         posts = posts.search(query_param) if query_param.present?
 

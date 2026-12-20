@@ -1,0 +1,8 @@
+en:
+  activerecord:
+    errors:
+      messages:
+        missing_default_locale: "must include a Vietnamese (vi) version"
+        invalid_image_type: "must be a JPG, PNG or WEBP image"
+        image_too_large: "must be at most 5 MB"
+        only_one_admin: "Only one admin account is allowed"

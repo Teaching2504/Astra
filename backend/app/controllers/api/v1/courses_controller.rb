@@ -2,7 +2,7 @@ module Api
   module V1
     class CoursesController < BaseController
       def index
-        courses = Course.visible.includes(:translations)
+        courses = Course.visible.includes(:translations).with_cover
         courses = courses.where(category: category_param) if params[:category].present?
         courses = courses.search(query_param) if query_param.present?
 

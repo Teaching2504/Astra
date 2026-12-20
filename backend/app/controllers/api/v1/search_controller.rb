@@ -11,9 +11,9 @@ module Api
         posts = Post.visible.search(@query)
 
         @courses_count = courses.count
-        @courses = courses.includes(:translations).limit(RESULT_LIMIT)
+        @courses = courses.includes(:translations).with_cover.limit(RESULT_LIMIT)
         @posts_count = posts.count
-        @posts = posts.includes(:translations).limit(RESULT_LIMIT)
+        @posts = posts.includes(:translations).with_cover.limit(RESULT_LIMIT)
       end
     end
   end

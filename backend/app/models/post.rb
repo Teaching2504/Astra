@@ -13,6 +13,14 @@ class Post < ApplicationRecord
   scope :newest, -> { order(published_at: :desc, id: :desc) }
   scope :visible, -> { published.where(published_at: ..Time.current).newest }
 
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[slug post_type status published_at created_at updated_at]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    %w[translations]
+  end
+
   private
 
   def set_published_at

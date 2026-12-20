@@ -1,0 +1,106 @@
+require_relative "admin_test_case"
+
+class AdminCoursesTest < AdminTestCase
+  setup { sign_in @admin }
+
+  test "creates a course with translations and a schedule" do
+    assert_difference [ "Course.count", "CourseSchedule.count" ], 1 do
+      post "/admin/courses", params: { course: {
+        slug: "tieng-han", category: "english", status: "published", position: 9,
+        translations_attributes: {
+          "0" => { locale: "vi", title: "Tiếng Hàn", summary: "Tóm tắt" },
+          "1" => { locale: "en", title: "Korean" }
+        },
+        schedules_attributes: { "0" => { start_date: (Date.current + 10).iso8601, schedule_text: "Thứ 7", tuition_fee: "4500000", status: "open" } }
+      } }
+    end
+
+    course = Course.find_by!(slug: "tieng-han")
+    assert_redirected_to "/admin/courses/#{course.id}"
+    assert_equal %w[en vi], course.translations.map(&:locale).sort
+    assert_equal 4_500_000, course.schedules.first.tuition_fee
+  end
+
+  test "refuses a course without a Vietnamese translation" do
+    assert_no_difference "Course.count" do
+      post "/admin/courses", params: { course: {
+        slug: "thieu-vi", category: "english", status: "draft", position: 0,
+        translations_attributes: { "0" => { locale: "en", title: "English only" } }
+      } }
+    end
+
+    assert_response :unprocessable_content
+    assert_includes response.body, "phải có bản tiếng Việt (vi)"
+  end
+
+  test "uploads a cover photo that the API returns as a full url" do
+    course = create_course("ielts")
+
+    patch "/admin/courses/#{course.id}", params: { course: { cover_photo: fixture_file_upload("cover.png", "image/png") } }
+
+    assert_redirected_to "/admin/courses/#{course.id}"
+    assert course.reload.cover_photo.attached?
+
+    get "/api/v1/courses/ielts"
+    assert_match %r{\Ahttp://www.example.com/rails/active_storage/blobs/.+/cover.png\z}, response.parsed_body["cover_image"]
+  end
+
+  test "rejects a cover that is not an image" do
+    course = create_course("ielts")
+
+    patch "/admin/courses/#{course.id}", params: { course: { cover_photo: fixture_file_upload("not_image.txt", "text/plain") } }
+
+    assert_response :unprocessable_content
+    assert_includes response.body, "chỉ nhận ảnh JPG, PNG hoặc WEBP"
+    assert_not course.reload.cover_photo.attached?
+  end
+
+  test "removes the current cover photo" do
+    course = create_course("ielts")
+    course.cover_photo.attach(io: file_fixture("cover.png").open, filename: "cover.png", content_type: "image/png")
+
+    patch "/admin/courses/#{course.id}", params: { course: { remove_cover_photo: "1" } }
+
+    perform_enqueued_jobs
+    assert_not course.reload.cover_photo.attached?
+  end
+
+  test "hides a course" do
+    course = create_course("ielts")
+
+    put "/admin/courses/#{course.id}/hide"
+
+    assert_redirected_to "/admin/courses/#{course.id}"
+    assert course.reload.hidden?
+  end
+
+  test "does not delete a course that has schedules" do
+    course = create_course("ielts")
+    course.schedules.create!(start_date: Date.current + 5, schedule_text: "Thứ 7")
+
+    delete "/admin/courses/#{course.id}"
+
+    assert_redirected_to "/admin/courses/#{course.id}"
+    assert Course.exists?(course.id)
+    follow_redirect!
+    assert_includes response.body, "không xóa được"
+  end
+
+  test "deletes a course without schedules" do
+    course = create_course("ielts")
+
+    delete "/admin/courses/#{course.id}"
+
+    assert_redirected_to "/admin/courses"
+    assert_not Course.exists?(course.id)
+  end
+
+  test "removes a schedule through the form" do
+    course = create_course("ielts")
+    schedule = course.schedules.create!(start_date: Date.current + 5, schedule_text: "Thứ 7")
+
+    patch "/admin/courses/#{course.id}", params: { course: { schedules_attributes: { "0" => { id: schedule.id, _destroy: "1" } } } }
+
+    assert_not CourseSchedule.exists?(schedule.id)
+  end
+end

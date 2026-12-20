@@ -9,6 +9,10 @@ class Rack::Attack
     request.ip if request.post? && request.path == "/api/v1/leads"
   end
 
+  throttle("admin_login/ip", limit: 5, period: 1.minute) do |request|
+    request.ip if request.post? && request.path == "/admin/login"
+  end
+
   throttle("chat/ip", limit: 10, period: 1.minute) do |request|
     request.ip if request.post? && request.path == "/api/v1/chat"
   end
