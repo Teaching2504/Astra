@@ -1,0 +1,32 @@
+<% icons = {
+     "dashboard" => "M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10",
+     "leads" => "M4 4h16v12H5.17L4 17.17V4zm4 5h8m-8 3h5",
+     "courses" => "M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5v-15zM4 20.5A2.5 2.5 0 016.5 18H20v3H6.5A2.5 2.5 0 014 20.5z",
+     "posts" => "M5 4h11l3 3v13H5V4zm3 5h8M8 13h8M8 17h5",
+     "settings" => "M12 15a3 3 0 100-6 3 3 0 000 6zm7.4-3a7.4 7.4 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-2-1.2L14.5 3h-5l-.4 2.6a7.6 7.6 0 00-2 1.2l-2.4-1-2 3.4 2 1.6a7.4 7.4 0 000 2.4l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 002 1.2l.4 2.6h5l.4-2.6a7.6 7.6 0 002-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z",
+     "admin_users" => "M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9a7 7 0 0114 0"
+   } %>
+<% pending_leads = Lead.pending.count %>
+<div id="main-menu" class="fixed top-0 xl:top-16 bottom-0 inset-s-0 z-40 w-72 xl:w-60 flex flex-col overflow-y-auto transition-transform duration-200 -translate-x-full xl:translate-x-0 bg-astra-navy text-white" tabindex="-1">
+  <div class="xl:hidden px-5 pt-5 pb-2 font-display text-lg font-bold">ASTRA Admin</div>
+  <p class="px-5 pt-5 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">Quản lý</p>
+  <ul role="list" class="flex flex-col gap-1 px-3">
+    <% current_menu.items(self).each do |item| %>
+      <% url = item.url(self) %>
+      <% next if url.blank? %>
+      <% selected = current_menu_item?(item, children: false) %>
+      <li data-item-id="<%= item.id %>">
+        <%= link_to url, item.html_options.merge(class: "group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm no-underline transition-colors #{selected ? 'bg-astra-yellow text-astra-navy font-semibold selected' : 'text-white/75 hover:bg-white/10 hover:text-white'}") do %>
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="<%= icons.fetch(item.id.to_s, icons['posts']) %>"/></svg>
+          <span class="grow"><%= item.label(self) %></span>
+          <% if item.id.to_s == "leads" && pending_leads.positive? %>
+            <span class="rounded-full px-2 py-0.5 text-xs font-bold <%= selected ? 'bg-astra-navy text-white' : 'bg-astra-yellow text-astra-navy' %>"><%= pending_leads %></span>
+          <% end %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+  <div class="mt-auto p-5 text-xs text-white/45">
+    Trung tâm Ngoại ngữ ASTRA
+  </div>
+</div>

@@ -6,5 +6,5 @@ ActiveAdmin.setup do |config|
   config.comments = false
   config.batch_actions = true
   config.filter_attributes = [ :encrypted_password, :password, :password_confirmation ]
-  config.localize_format = :long
+  config.localize_format = :admin
 end

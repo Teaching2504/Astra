@@ -29,28 +29,30 @@ ActiveAdmin.register Lead do
 
   index do
     selectable_column
-    id_column
-    column :full_name
-    column :phone
+    column(:full_name, sortable: :full_name) { |lead| link_to lead.full_name, admin_lead_path(lead), class: "font-semibold no-underline" }
+    column(:phone) { |lead| link_to lead.phone, "tel:#{lead.phone}", class: "no-underline whitespace-nowrap" }
     column :email
     column(:course) { |lead| lead.course&.display_name }
-    column(:status) { |lead| status_tag Lead.human_enum(:status, lead.status), class: lead.status }
+    column(:status) { |lead| status_tag lead.status, label: Lead.human_enum(:status, lead.status) }
     column(:source) { |lead| Lead.human_enum(:source, lead.source) }
-    column :locale
-    column :created_at
-    actions
+    column(:created_at, sortable: :created_at) { |lead| admin_time_ago(lead.created_at) }
+    actions defaults: false do |record|
+      item "Sửa", edit_resource_path(record), class: "font-semibold no-underline"
+      item "Xóa", resource_path(record), method: :delete, class: "font-semibold no-underline text-red-600",
+                                         data: { confirm: "Xóa phản hồi này?" }
+    end
   end
 
   show do
     attributes_table do
       row :full_name
-      row :phone
+      row(:phone) { |lead| link_to lead.phone, "tel:#{lead.phone}" }
       row :email
       row(:course) { |lead| lead.course&.display_name }
       row :message
       row :locale
       row(:source) { |lead| Lead.human_enum(:source, lead.source) }
-      row(:status) { |lead| status_tag Lead.human_enum(:status, lead.status), class: lead.status }
+      row(:status) { |lead| status_tag lead.status, label: Lead.human_enum(:status, lead.status) }
       row :created_at
       row :updated_at
     end

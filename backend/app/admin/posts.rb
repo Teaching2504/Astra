@@ -35,29 +35,44 @@ ActiveAdmin.register Post do
 
   index do
     selectable_column
-    id_column
-    column("Tiêu đề") { |post| link_to post.display_name, admin_post_path(post) }
-    column(:post_type) { |post| Post.human_enum(:post_type, post.post_type) }
-    column(:status) { |post| status_tag Post.human_enum(:status, post.status), class: post.status }
+    column("Ảnh") { |post| admin_cover_thumbnail(post) }
+    column("Tiêu đề") do |post|
+      div class: "min-w-52" do
+        link_to post.display_name, admin_post_path(post), class: "font-semibold no-underline"
+      end
+      div "/#{post.slug}", class: "text-xs text-gray-500"
+    end
+    column(:post_type) { |post| admin_pill(Post, :post_type, post.post_type) }
+    column(:status) do |post|
+      if post.published? && post.published_at&.future?
+        status_tag "draft", label: "Hẹn giờ"
+      else
+        status_tag post.status, label: Post.human_enum(:status, post.status)
+      end
+    end
     column :published_at
     column("Ngôn ngữ") { |post| post.translations.map(&:locale).sort.join(", ") }
-    actions
+    actions defaults: false do |record|
+      item "Sửa", edit_resource_path(record), class: "font-semibold no-underline"
+      item "Xóa", resource_path(record), method: :delete, class: "font-semibold no-underline text-red-600",
+                                         data: { confirm: "Xóa bài viết này?" }
+    end
   end
 
   show do
     attributes_table do
       row :slug
-      row(:post_type) { |post| Post.human_enum(:post_type, post.post_type) }
-      row(:status) { |post| status_tag Post.human_enum(:status, post.status), class: post.status }
+      row(:post_type) { |post| admin_pill(Post, :post_type, post.post_type) }
+      row(:status) { |post| status_tag post.status, label: Post.human_enum(:status, post.status) }
       row :published_at
-      row(:cover_photo) { |post| image_tag(url_for(post.cover_photo), class: "max-h-48") if post.cover_photo.attached? }
+      row(:cover_photo) { |post| admin_cover_thumbnail(post, size: "h-40 w-64") }
       row :cover_image
       row :created_at
       row :updated_at
     end
 
     panel "Nội dung theo ngôn ngữ" do
-      table_for resource.translations.sort_by(&:locale) do
+      table_for resource.translations.reorder(:locale) do
         column :locale
         column :title
         column :excerpt

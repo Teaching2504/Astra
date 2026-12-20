@@ -43,32 +43,40 @@ ActiveAdmin.register Course do
 
   index do
     selectable_column
-    id_column
-    column("Tên khóa học") { |course| link_to course.display_name, admin_course_path(course) }
-    column :slug
-    column(:category) { |course| Course.human_enum(:category, course.category) }
+    column("Ảnh") { |course| admin_cover_thumbnail(course) }
+    column("Tên khóa học") do |course|
+      div class: "min-w-52" do
+        link_to course.display_name, admin_course_path(course), class: "font-semibold no-underline"
+      end
+      div "/#{course.slug}", class: "text-xs text-gray-500"
+    end
+    column(:category) { |course| admin_pill(Course, :category, course.category) }
     column :age_group
-    column(:status) { |course| status_tag Course.human_enum(:status, course.status), class: course.status }
+    column(:status) { |course| status_tag course.status, label: Course.human_enum(:status, course.status) }
     column :position
     column("Ngôn ngữ") { |course| course.translations.map(&:locale).sort.join(", ") }
-    actions
+    actions defaults: false do |record|
+      item "Sửa", edit_resource_path(record), class: "font-semibold no-underline"
+      item "Xóa", resource_path(record), method: :delete, class: "font-semibold no-underline text-red-600",
+                                         data: { confirm: "Xóa khóa học này?" }
+    end
   end
 
   show do
     attributes_table do
       row :slug
-      row(:category) { |course| Course.human_enum(:category, course.category) }
+      row(:category) { |course| admin_pill(Course, :category, course.category) }
       row :age_group
-      row(:status) { |course| status_tag Course.human_enum(:status, course.status), class: course.status }
+      row(:status) { |course| status_tag course.status, label: Course.human_enum(:status, course.status) }
       row :position
-      row(:cover_photo) { |course| image_tag(url_for(course.cover_photo), class: "max-h-48") if course.cover_photo.attached? }
+      row(:cover_photo) { |course| admin_cover_thumbnail(course, size: "h-40 w-64") }
       row :cover_image
       row :created_at
       row :updated_at
     end
 
     panel "Nội dung theo ngôn ngữ" do
-      table_for resource.translations.sort_by(&:locale) do
+      table_for resource.translations.reorder(:locale) do
         column :locale
         column :title
         column :summary
@@ -80,8 +88,8 @@ ActiveAdmin.register Course do
       table_for resource.schedules.order(:start_date) do
         column :start_date
         column :schedule_text
-        column(:tuition_fee) { |schedule| schedule.tuition_fee ? number_to_currency(schedule.tuition_fee, unit: "đ", precision: 0, delimiter: ".", format: "%n %u") : "Liên hệ" }
-        column(:status) { |schedule| CourseSchedule.human_enum(:status, schedule.status) }
+        column(:tuition_fee) { |schedule| admin_money(schedule.tuition_fee) }
+        column(:status) { |schedule| status_tag schedule.status, label: CourseSchedule.human_enum(:status, schedule.status) }
       end
     end
   end

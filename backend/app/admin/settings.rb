@@ -8,11 +8,14 @@ ActiveAdmin.register Setting do
   filter :value
 
   index do
-    id_column
     column :key
     column(:value) { |setting| setting.value.to_s.truncate(120) }
     column :updated_at
-    actions
+    actions defaults: false do |record|
+      item "Sửa", edit_resource_path(record), class: "font-semibold no-underline"
+      item "Xóa", resource_path(record), method: :delete, class: "font-semibold no-underline text-red-600",
+                                         data: { confirm: "Xóa cài đặt này?" }
+    end
   end
 
   form do |f|

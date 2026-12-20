@@ -1,3 +1,349 @@
 @import "tailwindcss";
 
 @config "../../../tailwind-active_admin.config.mjs";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+
+  --color-blue-50: #f0f3fb;
+  --color-blue-100: #dfe5f7;
+  --color-blue-200: #b7c3ec;
+  --color-blue-300: #8195dc;
+  --color-blue-400: #8297e3;
+  --color-blue-500: #6f86e0;
+  --color-blue-600: #101f6b;
+  --color-blue-700: #0b1650;
+  --color-blue-800: #091242;
+  --color-blue-900: #070e33;
+  --color-blue-950: #040922;
+
+  --color-indigo-100: #fff1b8;
+  --color-indigo-400: #ffca00;
+  --color-indigo-500: #e0b200;
+  --color-indigo-600: #101f6b;
+  --color-indigo-700: #5c4600;
+  --color-indigo-800: #3d2f00;
+
+  --color-astra-navy: #101f6b;
+  --color-astra-navy-dark: #0b1650;
+  --color-astra-yellow: #ffca00;
+  --color-astra-ivory: #f6f5ef;
+  --color-astra-line: #e7e4d8;
+  --color-astra-mint: #d6f5ea;
+  --color-astra-lemon: #fff1b8;
+  --color-astra-sky: #d9e6fa;
+  --color-astra-lavender: #e6deF8;
+  --color-astra-rose: #f9dce6;
+}
+
+body {
+  background-color: var(--color-astra-ivory);
+}
+
+html.dark body {
+  background-color: var(--color-gray-950);
+}
+
+h1, h2, h3, .panel-title, .filters-form-title, .fieldset-title, .has-many-fields-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+[data-test-page-header] {
+  background: transparent;
+  border: 0;
+  padding: 1.75rem 1.25rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+[data-test-page-header] h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--color-astra-navy);
+}
+
+html.dark [data-test-page-header] h2 {
+  color: var(--color-white);
+}
+
+.panel, .attributes-table, .paginated-collection, .formtastic :where(.inputs), .sidebar-section, .blank-slate-container {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-astra-line);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgb(16 31 107 / 0.04), 0 4px 16px -8px rgb(16 31 107 / 0.12);
+}
+
+html.dark :is(.panel, .attributes-table, .paginated-collection, .formtastic .inputs, .sidebar-section, .blank-slate-container) {
+  background-color: rgb(255 255 255 / 0.03);
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+
+.panel-title {
+  background: transparent;
+  border-bottom: 1px solid var(--color-astra-line);
+  padding: 0.95rem 1.25rem;
+  font-size: 1.05rem;
+  color: var(--color-astra-navy);
+}
+
+html.dark .panel-title {
+  color: var(--color-white);
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+.panel-body {
+  padding: 1rem 1.25rem;
+}
+
+.data-table :where(thead > tr > th) {
+  background-color: #faf9f4;
+  color: #5b5f73;
+  letter-spacing: 0.04em;
+  border-color: var(--color-astra-line);
+}
+
+html.dark .data-table thead > tr > th {
+  background-color: rgb(255 255 255 / 0.03);
+  color: var(--color-gray-300);
+}
+
+.data-table :where(tbody > tr) {
+  border-color: var(--color-astra-line);
+  transition: background-color 120ms ease;
+}
+
+.data-table tbody > tr:hover {
+  background-color: #fbfaf6;
+}
+
+html.dark .data-table tbody > tr:hover {
+  background-color: rgb(255 255 255 / 0.03);
+}
+
+.data-table-resource-actions a {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.attributes-table :where(tbody > tr > th) {
+  background-color: #faf9f4;
+  color: #5b5f73;
+}
+
+.action-item-button {
+  border-radius: 0.6rem;
+  font-weight: 600;
+  border-color: var(--color-astra-line);
+}
+
+[data-test-action-items] > :first-child .action-item-button,
+[data-test-action-items] .action-item-button[href$="/new"] {
+  background-color: var(--color-astra-yellow);
+  border-color: var(--color-astra-yellow);
+  color: var(--color-astra-navy);
+}
+
+[data-test-action-items] .action-item-button[href$="/new"]:hover {
+  background-color: #f0bd00;
+}
+
+.formtastic :where(.inputs) {
+  padding: 1.25rem 1.5rem 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.formtastic .fieldset-title, .formtastic .has-many-fields-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-astra-navy);
+}
+
+html.dark .formtastic :is(.fieldset-title, .has-many-fields-title) {
+  color: var(--color-white);
+}
+
+.formtastic .has-many-container {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-astra-line);
+  border-radius: 0.875rem;
+  padding: 1.25rem 1.5rem 0.25rem;
+  margin-bottom: 1.25rem;
+}
+
+html.dark .formtastic .has-many-container {
+  background-color: rgb(255 255 255 / 0.03);
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+.formtastic .has-many-container .has-many-fields {
+  background: transparent;
+  border: 0;
+  border-inline-start: 4px solid var(--color-astra-yellow);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.25rem 0 0.25rem 1rem;
+  margin: 1rem 0;
+}
+
+.formtastic .has-many-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  margin: 0.25rem 0 1rem;
+  border-radius: 0.6rem;
+  background-color: var(--color-astra-sky);
+  color: var(--color-astra-navy);
+}
+
+.formtastic .has-many-add::before {
+  content: "+";
+  font-weight: 700;
+}
+
+.formtastic .has-many-remove {
+  color: #b42318;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.formtastic :where([type=text], [type=email], [type=password], [type=number], [type=date], [type=datetime-local], [type=url], select, textarea) {
+  border-radius: 0.6rem;
+}
+
+.formtastic [type=submit] {
+  border-radius: 0.6rem;
+  padding: 0.6rem 1.4rem;
+}
+
+.filters-form-submit {
+  border-radius: 0.6rem;
+}
+
+.scopes .index-button {
+  border-color: var(--color-astra-line);
+}
+
+.scopes .index-button-selected {
+  background-color: var(--color-astra-navy);
+  border-color: var(--color-astra-navy);
+  color: var(--color-white);
+}
+
+.scopes .index-button-selected .scopes-count {
+  background-color: var(--color-astra-yellow);
+  color: var(--color-astra-navy);
+}
+
+.status-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+}
+
+.status-tag:where([data-status=pending]) { background-color: var(--color-astra-lemon); color: #6b5200; }
+.status-tag:where([data-status=contacted]) { background-color: var(--color-astra-sky); color: var(--color-astra-navy); }
+.status-tag:where([data-status=enrolled], [data-status=published], [data-status=open]) { background-color: var(--color-astra-mint); color: #0f6b4a; }
+.status-tag:where([data-status=draft], [data-status=closed]) { background-color: #ecebe5; color: #55585f; }
+.status-tag:where([data-status=hidden]) { background-color: var(--color-astra-rose); color: #9c2452; }
+
+html.dark .status-tag {
+  filter: saturate(0.9) brightness(0.92);
+}
+
+.astra-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.astra-pill-english { background-color: var(--color-astra-sky); color: var(--color-astra-navy); }
+.astra-pill-chinese { background-color: var(--color-astra-rose); color: #9c2452; }
+.astra-pill-computer { background-color: var(--color-astra-mint); color: #0f6b4a; }
+.astra-pill-activity { background-color: var(--color-astra-lavender); color: #4b2a91; }
+.astra-pill-event { background-color: var(--color-astra-lemon); color: #6b5200; }
+.astra-pill-recruitment { background-color: var(--color-astra-mint); color: #0f6b4a; }
+
+.flashes > div {
+  border-radius: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+.formtastic .login-inputs {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+.formtastic .login-inputs + .actions [type=submit] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+}
+
+html.dark .formtastic [type=submit],
+html.dark .filters-form-submit {
+  background-color: var(--color-astra-yellow);
+  color: var(--color-astra-navy);
+}
+
+html.dark .formtastic [type=submit]:hover,
+html.dark .filters-form-submit:hover {
+  background-color: #f0bd00;
+}
+
+.formtastic fieldset.inputs {
+  padding-top: 1.25rem;
+}
+
+.formtastic fieldset.inputs > legend {
+  float: left;
+  width: 100%;
+  padding: 0 0 0.85rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-astra-line);
+}
+
+html.dark .formtastic fieldset.inputs > legend {
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+.formtastic fieldset.inputs > legend + ol {
+  clear: both;
+}
+
+.formtastic input[type=file] {
+  font-size: 0.875rem;
+}
+
+.formtastic input[type=file]::file-selector-button {
+  margin-inline-end: 0.75rem;
+  border: 0;
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.9rem;
+  background-color: var(--color-astra-sky);
+  color: var(--color-astra-navy);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.data-table-resource-actions {
+  white-space: nowrap;
+  gap: 0.75rem;
+}

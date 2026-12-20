@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="<%= I18n.locale %>">
+<head>
+  <title><%= html_head_site_title %></title>
+  <%= render "active_admin/html_head" %>
+</head>
+<body class="antialiased text-gray-950 dark:text-gray-100">
+  <div class="min-h-screen grid lg:grid-cols-2">
+    <div class="relative hidden lg:flex flex-col justify-between overflow-hidden bg-astra-navy p-12 text-white">
+      <div class="absolute -top-28 -end-28 w-96 h-96 rounded-full border-[56px] border-astra-yellow/90"></div>
+      <div class="absolute -bottom-32 -start-20 w-[28rem] h-[28rem] rounded-full bg-white/5"></div>
+      <div class="relative">
+        <div class="inline-flex rounded-2xl bg-white px-5 py-3">
+          <%= image_tag "astra-logo.svg", alt: "ASTRA", class: "h-12 w-auto" %>
+        </div>
+      </div>
+      <div class="relative max-w-md">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-astra-yellow">Trang quản trị</p>
+        <h1 class="mt-3 font-display text-4xl font-bold leading-tight">Quản lý khóa học, bài viết và phản hồi tư vấn của ASTRA.</h1>
+        <p class="mt-4 text-white/70">Chỉ dành cho quản trị viên của trung tâm.</p>
+      </div>
+      <p class="relative text-xs text-white/45">© <%= Date.current.year %> Trung tâm Ngoại ngữ ASTRA</p>
+    </div>
+    <div class="flex flex-col items-center justify-center px-4 py-10 sm:px-8">
+      <div class="lg:hidden mb-8">
+        <%= image_tag "astra-logo.svg", alt: "ASTRA", class: "h-12 w-auto dark:hidden" %>
+        <%= image_tag "astra-logo-dark.svg", alt: "ASTRA", class: "h-12 w-auto hidden dark:block" %>
+      </div>
+      <div class="w-full sm:max-w-md">
+        <%= render "active_admin/flash_messages" %>
+      </div>
+      <%= yield %>
+    </div>
+  </div>
+</body>
+</html>

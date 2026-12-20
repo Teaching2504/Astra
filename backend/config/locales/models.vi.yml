@@ -1,5 +1,33 @@
 vi:
+  date:
+    formats:
+      admin: "%d/%m/%Y"
+  time:
+    formats:
+      admin: "%d/%m/%Y %H:%M"
+  ransack:
+    predicates:
+      cont: "chứa"
+      eq: "bằng"
+      start: "bắt đầu bằng"
+      end: "kết thúc bằng"
+      gteq: "từ"
+      lteq: "đến"
+  attributes:
+    created_at: "Ngày tạo"
+    updated_at: "Cập nhật"
+    locale: "Ngôn ngữ"
+    title: "Tiêu đề"
+    summary: "Mô tả ngắn"
+    description: "Nội dung chi tiết"
+    excerpt: "Tóm tắt"
+    body: "Nội dung"
+    start_date: "Ngày khai giảng"
+    schedule_text: "Lịch học"
+    tuition_fee: "Học phí (VNĐ)"
+    status: "Trạng thái"
   formtastic:
+    required: "bắt buộc"
     actions:
       create: "Tạo %{model}"
       update: "Lưu %{model}"
@@ -37,6 +65,7 @@ vi:
       course/category:
         english: "Tiếng Anh"
         chinese: "Tiếng Trung"
+        computer: "Tin học"
       course/status:
         draft: "Nháp"
         published: "Đang hiện"
