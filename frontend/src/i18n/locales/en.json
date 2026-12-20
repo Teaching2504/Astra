@@ -1,0 +1,84 @@
+{
+  "nav": {
+    "home": "Home",
+    "courses": "Courses",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "call": "Call us"
+  },
+  "language": {
+    "label": "Language",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "zh-Hans": "简体中文",
+    "zh-Hant": "繁體中文"
+  },
+  "theme": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
+  "category": {
+    "all": "All",
+    "english": "English",
+    "chinese": "Chinese",
+    "computer": "Computing"
+  },
+  "home": {
+    "title": "Home",
+    "eyebrow": "Language Center",
+    "tagline": "Unlocks your future",
+    "intro": "English, Chinese and computing for children, teenagers and adults – joyful lessons, clear progress, working together with families.",
+    "explore": "Explore courses",
+    "featured": "Courses at ASTRA",
+    "featuredText": "Choose the programme that fits your age and goals.",
+    "seeAll": "See all courses",
+    "groups": "Course groups"
+  },
+  "courses": {
+    "title": "Courses",
+    "intro": "All programmes currently open at ASTRA.",
+    "search": "Search courses…",
+    "searchLabel": "Search courses",
+    "found_one": "{{count}} course",
+    "found_other": "{{count}} courses",
+    "empty": "No matching courses found.",
+    "loadMore": "Load more",
+    "age": "Ages {{age}}",
+    "detail": "View details"
+  },
+  "course": {
+    "back": "All courses",
+    "about": "About this course",
+    "schedules": "Upcoming classes",
+    "noSchedules": "No new classes scheduled yet. Contact us to be notified first.",
+    "startDate": "Start date",
+    "time": "Schedule",
+    "fee": "Tuition",
+    "status": "Status",
+    "contactFee": "Contact us",
+    "open": "Open for enrolment",
+    "closed": "Closed",
+    "fallback": "This course is not yet available in your language; showing the Vietnamese version.",
+    "ctaTitle": "Need advice on a learning path?",
+    "ctaText": "Call our hotline or message us on Zalo for free advice and class placement.",
+    "zalo": "Message on Zalo",
+    "notFound": "This course could not be found."
+  },
+  "footer": {
+    "contact": "Contact",
+    "follow": "Follow ASTRA",
+    "taxCode": "Tax code",
+    "map": "View map",
+    "rights": "All rights reserved."
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Could not load data. Please try again later.",
+    "retry": "Try again"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has moved.",
+    "home": "Back to home"
+  }
+}

@@ -11,7 +11,7 @@ Dự án thực tập (10 tuần, 05/10/2026 – 13/12/2026), Khoa Công nghệ 
 | 1 | Cơ sở dữ liệu MySQL: migration + dữ liệu mẫu (seed) | ✅ Xong |
 | 2 | API Rails `/api/v1`: khóa học, lịch khai giảng, bài viết, tìm kiếm, cài đặt, biểu mẫu tư vấn (kiểm tra dữ liệu, giới hạn số lần gửi) | ✅ Xong |
 | 3 | Trang quản trị `/admin` (ActiveAdmin + Devise), giao diện theo màu ASTRA, chế độ Sáng/Tối | ✅ Xong |
-| 4 | Frontend React + Vite | 🚧 Đang làm |
+| 4 | Frontend React + Vite: trang chủ, danh sách khóa học (lọc nhóm, tìm kiếm, tải thêm), chi tiết khóa học + lịch khai giảng, 4 ngôn ngữ, Sáng/Tối | 🚧 Đang làm (xong phần khóa học) |
 | 5 | Chatbot AI (`POST /api/v1/chat`), hiệu ứng GSAP / Three.js | ⏳ Chưa làm |
 
 ## Công nghệ
@@ -70,6 +70,16 @@ cd frontend
 npm install
 npm run dev                   # http://localhost:5173 (gọi API qua /api/v1 → localhost:3000)
 ```
+
+Trang hiện có:
+
+| Đường dẫn | Trang |
+|---|---|
+| `/` | Trang chủ: chữ ASTRA lớn, dải chữ chạy tên khóa học, khóa học nổi bật, nhóm khóa học |
+| `/khoa-hoc` | Danh sách khóa học: lọc nhóm (`?category=`), tìm kiếm (chờ 500 ms sau khi ngừng gõ), nút "Tải thêm" |
+| `/khoa-hoc/:slug` | Chi tiết khóa học, lịch khai giảng, học phí, hotline / Zalo |
+
+Header và footer lấy hotline, địa chỉ, email, mạng xã hội từ `GET /api/v1/settings`. Ngôn ngữ chọn ở header được lưu lại và gửi kèm `locale` khi gọi API.
 
 ### Kiểm thử
 

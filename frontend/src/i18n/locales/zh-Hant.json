@@ -1,0 +1,84 @@
+{
+  "nav": {
+    "home": "首頁",
+    "courses": "課程",
+    "menu": "打開選單",
+    "close": "關閉選單",
+    "call": "電話諮詢"
+  },
+  "language": {
+    "label": "語言",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "zh-Hans": "简体中文",
+    "zh-Hant": "繁體中文"
+  },
+  "theme": {
+    "toLight": "切換到淺色模式",
+    "toDark": "切換到深色模式"
+  },
+  "category": {
+    "all": "全部",
+    "english": "英語",
+    "chinese": "中文",
+    "computer": "資訊科技"
+  },
+  "home": {
+    "title": "首頁",
+    "eyebrow": "外語中心",
+    "tagline": "Unlocks your future",
+    "intro": "為兒童、青少年和成人提供英語、中文及資訊科技課程——快樂學習，進步看得見，與家庭一路同行。",
+    "explore": "查看課程",
+    "featured": "ASTRA 課程",
+    "featuredText": "選擇適合您年齡和目標的課程。",
+    "seeAll": "查看全部課程",
+    "groups": "課程分類"
+  },
+  "courses": {
+    "title": "課程",
+    "intro": "ASTRA 正在招生的全部課程。",
+    "search": "搜尋課程…",
+    "searchLabel": "搜尋課程",
+    "found_one": "{{count}} 門課程",
+    "found_other": "{{count}} 門課程",
+    "empty": "沒有找到相關課程。",
+    "loadMore": "載入更多",
+    "age": "{{age}} 歲",
+    "detail": "查看詳情"
+  },
+  "course": {
+    "back": "全部課程",
+    "about": "課程介紹",
+    "schedules": "開課時間",
+    "noSchedules": "暫無新的開課安排，請聯繫我們以便第一時間獲得通知。",
+    "startDate": "開課日期",
+    "time": "上課時間",
+    "fee": "學費",
+    "status": "狀態",
+    "contactFee": "請洽詢",
+    "open": "正在報名",
+    "closed": "已截止",
+    "fallback": "本課程暫無您所選語言的內容，正在顯示越南語版本。",
+    "ctaTitle": "需要學習規劃建議？",
+    "ctaText": "撥打熱線或透過 Zalo 留言，獲取免費諮詢和分班建議。",
+    "zalo": "Zalo 留言",
+    "notFound": "找不到該課程。"
+  },
+  "footer": {
+    "contact": "聯絡方式",
+    "follow": "關注 ASTRA",
+    "taxCode": "統一編號",
+    "map": "查看地圖",
+    "rights": "版權所有。"
+  },
+  "common": {
+    "loading": "載入中…",
+    "error": "無法載入資料，請稍後再試。",
+    "retry": "重試"
+  },
+  "notFound": {
+    "title": "找不到頁面",
+    "text": "您造訪的頁面不存在或已被移動。",
+    "home": "返回首頁"
+  }
+}

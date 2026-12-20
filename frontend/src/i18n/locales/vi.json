@@ -1,0 +1,84 @@
+{
+  "nav": {
+    "home": "Trang chủ",
+    "courses": "Khóa học",
+    "menu": "Mở menu",
+    "close": "Đóng menu",
+    "call": "Gọi tư vấn"
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "zh-Hans": "简体中文",
+    "zh-Hant": "繁體中文"
+  },
+  "theme": {
+    "toLight": "Chuyển sang giao diện sáng",
+    "toDark": "Chuyển sang giao diện tối"
+  },
+  "category": {
+    "all": "Tất cả",
+    "english": "Tiếng Anh",
+    "chinese": "Tiếng Trung",
+    "computer": "Tin học"
+  },
+  "home": {
+    "title": "Trang chủ",
+    "eyebrow": "Trung tâm Ngoại ngữ",
+    "tagline": "Unlocks your future",
+    "intro": "Tiếng Anh, tiếng Trung và tin học cho trẻ em, thiếu niên và người lớn – học vui, tiến bộ rõ ràng, đồng hành cùng gia đình.",
+    "explore": "Xem khóa học",
+    "featured": "Khóa học tại ASTRA",
+    "featuredText": "Chọn chương trình phù hợp với độ tuổi và mục tiêu của bạn.",
+    "seeAll": "Xem tất cả khóa học",
+    "groups": "Nhóm khóa học"
+  },
+  "courses": {
+    "title": "Khóa học",
+    "intro": "Tất cả chương trình đang tuyển sinh tại ASTRA.",
+    "search": "Tìm khóa học…",
+    "searchLabel": "Tìm khóa học",
+    "found_one": "{{count}} khóa học",
+    "found_other": "{{count}} khóa học",
+    "empty": "Không tìm thấy khóa học phù hợp.",
+    "loadMore": "Tải thêm",
+    "age": "Độ tuổi {{age}}",
+    "detail": "Xem chi tiết"
+  },
+  "course": {
+    "back": "Tất cả khóa học",
+    "about": "Giới thiệu khóa học",
+    "schedules": "Lịch khai giảng",
+    "noSchedules": "Chưa có lịch khai giảng mới. Vui lòng liên hệ để được thông báo sớm nhất.",
+    "startDate": "Khai giảng",
+    "time": "Lịch học",
+    "fee": "Học phí",
+    "status": "Tình trạng",
+    "contactFee": "Liên hệ",
+    "open": "Đang nhận ghi danh",
+    "closed": "Đã đóng",
+    "fallback": "Khóa học này chưa có nội dung bằng ngôn ngữ bạn chọn, đang hiển thị bản tiếng Việt.",
+    "ctaTitle": "Cần tư vấn lộ trình?",
+    "ctaText": "Gọi hotline hoặc nhắn Zalo để được tư vấn miễn phí và xếp lớp phù hợp.",
+    "zalo": "Nhắn Zalo",
+    "notFound": "Không tìm thấy khóa học này."
+  },
+  "footer": {
+    "contact": "Liên hệ",
+    "follow": "Theo dõi ASTRA",
+    "taxCode": "MST",
+    "map": "Xem bản đồ",
+    "rights": "Bảo lưu mọi quyền."
+  },
+  "common": {
+    "loading": "Đang tải…",
+    "error": "Không tải được dữ liệu. Vui lòng thử lại sau.",
+    "retry": "Thử lại"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "text": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
+    "home": "Về trang chủ"
+  }
+}
