@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_142306) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_142945) do
   create_table "course_schedules", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "course_id", null: false
     t.date "start_date", null: false
@@ -86,6 +86,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_142306) do
     t.datetime "updated_at", null: false
     t.index ["slug"], name: "index_posts_on_slug", unique: true
     t.index ["status", "post_type", "published_at"], name: "index_posts_on_status_and_post_type_and_published_at"
+  end
+
+  create_table "settings", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.string "key", limit: 100, null: false
+    t.text "value"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["key"], name: "index_settings_on_key", unique: true
   end
 
   add_foreign_key "course_schedules", "courses"

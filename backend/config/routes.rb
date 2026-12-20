@@ -11,6 +11,7 @@ Rails.application.routes.draw do
 
       resources :leads, only: :create
       get :search, to: "search#index"
+      get :settings, to: "settings#index"
 
       match "*path", to: "base#route_not_found", via: :all
     end
