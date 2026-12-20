@@ -6,4 +6,5 @@ en:
       invalid_category: "Unsupported course category. Use english or chinese."
       invalid_post_type: "Unsupported post type. Use activity, event or recruitment."
       invalid_page: "The page number must be a positive whole number."
+      missing_query: "Please enter a search keyword."
       server_error: "Something went wrong. Please try again later."

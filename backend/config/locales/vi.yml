@@ -6,4 +6,5 @@ vi:
       invalid_category: "Nhóm khóa học không hợp lệ. Chỉ nhận english hoặc chinese."
       invalid_post_type: "Loại bài viết không hợp lệ. Chỉ nhận activity, event hoặc recruitment."
       invalid_page: "Số trang phải là số nguyên dương."
+      missing_query: "Vui lòng nhập từ khóa tìm kiếm."
       server_error: "Đã có lỗi xảy ra. Vui lòng thử lại sau."

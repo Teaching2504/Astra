@@ -6,4 +6,5 @@ zh-Hans:
       invalid_category: "课程类别无效。仅支持 english 或 chinese。"
       invalid_post_type: "文章类型无效。仅支持 activity、event 或 recruitment。"
       invalid_page: "页码必须是正整数。"
+      missing_query: "请输入搜索关键词。"
       server_error: "出现错误，请稍后再试。"
