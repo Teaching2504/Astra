@@ -9,7 +9,7 @@ class Course < ApplicationRecord
   has_many :leads, dependent: :nullify
   accepts_nested_attributes_for :schedules, allow_destroy: true
 
-  enum :category, { english: "english", chinese: "chinese" }, validate: true
+  enum :category, { english: "english", chinese: "chinese", computer: "computer" }, validate: true
   enum :status, { draft: "draft", published: "published", hidden: "hidden" }, default: :draft, validate: true
 
   validates :age_group, length: { maximum: 50 }

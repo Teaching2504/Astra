@@ -3,7 +3,7 @@ zh-Hans:
     errors:
       not_found: "未找到您要的内容。"
       invalid_locale: "不支持该语言。仅支持：vi、en、zh-Hans、zh-Hant。"
-      invalid_category: "课程类别无效。仅支持 english 或 chinese。"
+      invalid_category: "课程类别无效。仅支持 english、chinese 或 computer。"
       invalid_post_type: "文章类型无效。仅支持 activity、event 或 recruitment。"
       invalid_page: "页码必须是正整数。"
       missing_query: "请输入搜索关键词。"

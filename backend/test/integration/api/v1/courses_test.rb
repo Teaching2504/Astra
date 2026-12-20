@@ -36,6 +36,15 @@ module Api
         assert_equal %w[tieng-trung-tre-em], response.parsed_body["results"].pluck("slug")
       end
 
+      test "filters computer courses" do
+        create_course("tin-hoc-van-phong", "computer", 1, { vi: "Tin học văn phòng" })
+
+        get "/api/v1/courses", params: { category: "computer" }
+
+        assert_response :ok
+        assert_equal %w[tin-hoc-van-phong], response.parsed_body["results"].pluck("slug")
+      end
+
       test "searches titles ignoring case and Vietnamese accents" do
         get "/api/v1/courses", params: { q: "GIAO tiep" }
 
