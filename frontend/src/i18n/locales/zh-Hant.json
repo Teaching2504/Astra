@@ -8,7 +8,8 @@
     "allCourses": "全部課程",
     "activities": "活動",
     "careers": "招聘",
-    "contact": "聯繫我們"
+    "contact": "聯繫我們",
+    "about": "關於 ASTRA"
   },
   "language": {
     "label": "語言",
@@ -117,7 +118,7 @@
   "banner": {
     "label": "ASTRA 介紹",
     "introLead": "外語中心",
-    "introQuote": "用外語和資訊科技開啟未來——快樂學習，進步看得見。",
+    "introQuote": "語言是開啟未來美好機會之門的鑰匙。",
     "planetHint": "點擊星球查看課程",
     "planetTitle": "ASTRA 課程",
     "newBadge": "最新上線",
@@ -180,5 +181,69 @@
     "found_other": "「{{q}}」共 {{count}} 筆結果",
     "posts": "文章",
     "empty": "找不到相關結果，請換個關鍵字。"
+  },
+  "about": {
+    "eyebrow": "關於 ASTRA",
+    "title": "充滿熱情的外語學習環境",
+    "text": "ASTRA 致力於打造充滿熱情且有效的多語言學習環境，讓學員自信地探索世界、實現夢想。",
+    "quote": "語言是開啟未來美好機會之門的鑰匙。",
+    "mission": "每個孩子都是獨特的個體。ASTRA 保證輕鬆、積極、活躍的學習環境，教學注重實踐，讓學員能自信地與外國人溝通。",
+    "photoAlt": "ASTRA 學員上課中",
+    "features": {
+      "smart": {
+        "title": "智慧教室",
+        "text": "靈活組合的樂高桌便於小組互動，65 吋互動螢幕讓每堂課生動有趣。"
+      },
+      "active": {
+        "title": "重視體能",
+        "text": "青少年教室使用瑜伽球協助調整坐姿；ASTRA 擁有專屬運動場供課外活動使用。"
+      },
+      "reading": {
+        "title": "閱讀文化與學習動力",
+        "text": "圖書館藏有 2000 多本外文書籍，並以集星換禮的方式鼓勵學業成績與良好行為。"
+      }
+    }
+  },
+  "sixcs": {
+    "eyebrow": "選擇 ASTRA 的理由",
+    "title": "以「6Cs」為培育標準",
+    "text": "培養思維開闊、品格優良的年輕公民。",
+    "items": {
+      "communication": {
+        "en": "Communication",
+        "title": "溝通",
+        "text": "透過簡報與小組討論增強自信，提升有效溝通能力。"
+      },
+      "collaboration": {
+        "en": "Collaboration",
+        "title": "團隊合作",
+        "text": "培養團隊協作能力，共同完成目標，增強團結精神。"
+      },
+      "critical": {
+        "en": "Critical thinking",
+        "title": "批判性思考",
+        "text": "鼓勵學員提問、分析、詮釋並多角度思考。"
+      },
+      "creativity": {
+        "en": "Creativity",
+        "title": "創造力",
+        "text": "透過貫穿課程的專題盡情創造、表達與探索自我。"
+      },
+      "citizenship": {
+        "en": "Citizenship",
+        "title": "全球公民",
+        "text": "接觸多元文化之美，珍視本國文化，做好融入世界的準備。"
+      },
+      "connectivity": {
+        "en": "Connectivity",
+        "title": "連結思維",
+        "text": "藉由現代設備與學習平台與世界連結，發展自身潛能。"
+      }
+    },
+    "advisor": {
+      "role": "學術顧問",
+      "name": "Andy Ridgway",
+      "text": "斯特靈大學（UWS/SQH）教育學碩士，教學經驗豐富，專長數學，曾多年擔任校長。"
+    }
   }
 }

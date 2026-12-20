@@ -102,9 +102,15 @@ h1, h2, h3 {
   box-shadow: none;
 }
 
-.dark .btn.line {
+.dark .btn.line,
+.cosmic .btn.line {
   border-color: #fff;
   color: #fff;
+}
+
+.cosmic .btn.line:hover {
+  background: #fff;
+  color: var(--color-navy);
 }
 
 .btn.sm {
@@ -362,6 +368,43 @@ h1, h2, h3 {
 .ph .pic .glyph {
   font: 800 clamp(64px, 9vw, 120px)/1 "Unbounded", "Noto Sans SC", sans-serif;
   color: var(--color-navy);
+}
+
+.ph .art {
+  position: absolute;
+  inset: 2% 6% 0 8%;
+  width: 86%;
+  height: 98%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 30px rgba(16, 31, 107, 0.22));
+  animation: fl 7s ease-in-out infinite alternate;
+}
+
+.ph .badge {
+  position: absolute;
+  left: -6%;
+  bottom: 2%;
+  width: 38%;
+  animation: fl 5s ease-in-out infinite alternate;
+  animation-delay: -2s;
+}
+
+.dangler {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 46%;
+  width: clamp(54px, 6vw, 86px);
+  pointer-events: none;
+  transform-origin: top center;
+  animation: sway 6s ease-in-out infinite alternate;
+  filter: invert(1) brightness(1.4);
+  opacity: 0.85;
+}
+
+@keyframes sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
 }
 
 .ph .chip {
@@ -775,7 +818,9 @@ h1, h2, h3 {
     justify-self: start;
   }
 
-  .ph .chip {
+  .ph .chip,
+  .ph .badge,
+  .dangler {
     display: none;
   }
 

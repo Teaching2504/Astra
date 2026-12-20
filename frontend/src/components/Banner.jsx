@@ -2,13 +2,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import Cosmos from "./Cosmos";
+import girl from "../assets/astra/girl.webp";
+import ufoAstronaut from "../assets/astra/ufo-astronaut.svg";
+import astronautRope from "../assets/astra/astronaut-rope.svg";
+import nihao from "../assets/astra/nihao.svg";
 import { useLeadModal } from "../contexts/LeadModalContext";
 
 const DURATION = 6500;
 
 const CATEGORY_SLIDES = [
-  { category: "english", glyph: "A+" },
-  { category: "chinese", glyph: "中文" },
+  { category: "english", glyph: "A+", art: girl },
+  { category: "chinese", glyph: "中文", badge: nihao },
   { category: "computer", glyph: "</>" },
 ];
 
@@ -149,6 +153,7 @@ export default function Banner({ courses }) {
       <div className="track" style={{ transform: `translateX(-${index * 100}%)` }}>
         <div className="slide cosmic" {...slideProps(position++)}>
           <Cosmos />
+          <img src={astronautRope} alt="" aria-hidden="true" className="dangler" />
           <div className="slide-wrap">
             <div>
               <h1>
@@ -199,7 +204,7 @@ export default function Banner({ courses }) {
                   {t("home.seeAll")}
                 </Link>
               </div>
-              <Composition glyph="✦" chips={[t("banner.chipNew"), t("banner.chipFree")]} />
+              <Composition art={ufoAstronaut} chips={[t("banner.chipNew"), t("banner.chipFree")]} />
             </div>
           </div>
         )}
@@ -227,7 +232,13 @@ export default function Banner({ courses }) {
                   </button>
                 </div>
               </div>
-              <Composition glyph={slide.glyph} image={slide.courses.find((course) => course.cover_image)?.cover_image} chips={slide.courses.slice(0, 2).map((course) => course.title)} />
+              <Composition
+                glyph={slide.glyph}
+                art={slide.art}
+                badge={slide.badge}
+                image={slide.courses.find((course) => course.cover_image)?.cover_image}
+                chips={slide.courses.slice(0, 2).map((course) => course.title)}
+              />
             </div>
           </div>
         ))}
@@ -262,12 +273,17 @@ export default function Banner({ courses }) {
   );
 }
 
-function Composition({ glyph, image, chips = [] }) {
+function Composition({ glyph, image, art, badge, chips = [] }) {
   return (
     <div className="ph" aria-hidden="true">
       <span className="blob" />
       <span className="ring" />
-      <div className="pic bg-gradient-to-br from-sky via-white to-lavender">{image ? <img src={image} alt="" /> : <span className="glyph">{glyph}</span>}</div>
+      {art ? (
+        <img src={art} alt="" className="art" />
+      ) : (
+        <div className="pic bg-gradient-to-br from-sky via-white to-lavender">{image ? <img src={image} alt="" /> : <span className="glyph">{glyph}</span>}</div>
+      )}
+      {badge && <img src={badge} alt="" className="badge" />}
       <span className="sparkle" />
       {chips[0] && (
         <span className="chip c1">

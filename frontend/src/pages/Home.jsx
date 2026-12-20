@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import Banner from "../components/Banner";
+import { AboutSection, SixCsSection } from "../components/AboutSections";
 import CourseCard from "../components/CourseCard";
 import PostCard, { postPath } from "../components/PostCard";
 import LeadForm from "../components/LeadForm";
@@ -12,10 +13,10 @@ import useDocumentTitle from "../hooks/useDocumentTitle";
 
 function SectionHead({ title, text }) {
   return (
-    <>
+    <div>
       <h2 className="mb-3.5 text-[clamp(22px,2.6vw,34px)] font-bold">{title}</h2>
       {text && <p className="lede">{text}</p>}
-    </>
+    </div>
   );
 }
 
@@ -66,6 +67,10 @@ export default function Home() {
           )}
         </div>
       </section>
+
+      <AboutSection />
+
+      <SixCsSection />
 
       {news.length > 0 && (
         <section className="bg-white py-24 dark:bg-night-surface/40" id="hoat-dong">

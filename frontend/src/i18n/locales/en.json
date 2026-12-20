@@ -8,7 +8,8 @@
     "allCourses": "All courses",
     "activities": "Activities",
     "careers": "Careers",
-    "contact": "Contact"
+    "contact": "Contact",
+    "about": "About"
   },
   "language": {
     "label": "Language",
@@ -117,7 +118,7 @@
   "banner": {
     "label": "About ASTRA",
     "introLead": "Language Center",
-    "introQuote": "Unlock your future with languages and IT – joyful learning, clear progress.",
+    "introQuote": "Language is the key that opens the door to a future full of opportunities.",
     "planetHint": "Tap the planet to see courses",
     "planetTitle": "Courses at ASTRA",
     "newBadge": "Recently added",
@@ -180,5 +181,69 @@
     "found_other": "{{count}} results for “{{q}}”",
     "posts": "Posts",
     "empty": "No results found. Try another keyword."
+  },
+  "about": {
+    "eyebrow": "About ASTRA",
+    "title": "An inspiring place to learn languages",
+    "text": "ASTRA builds an inspiring and effective multilingual learning environment so students can confidently explore the world and pursue their dreams.",
+    "quote": "Language is the key that opens the door to a future full of opportunities.",
+    "mission": "Every child is unique. ASTRA keeps lessons joyful, positive and active, with practical teaching so students can confidently talk with foreigners.",
+    "photoAlt": "ASTRA students in class",
+    "features": {
+      "smart": {
+        "title": "Smart classrooms",
+        "text": "Flexible Lego tables make group work easy, and 65-inch interactive screens keep every lesson lively."
+      },
+      "active": {
+        "title": "Active bodies",
+        "text": "Teen classrooms use yoga balls for better posture, and ASTRA has its own sports ground for extracurricular time."
+      },
+      "reading": {
+        "title": "Reading & motivation",
+        "text": "A library of 2,000+ foreign-language books, plus a star-collecting reward system for both results and good behaviour."
+      }
+    }
+  },
+  "sixcs": {
+    "eyebrow": "Why ASTRA",
+    "title": "Learning built on the “6Cs”",
+    "text": "Raising young citizens with open minds and good character.",
+    "items": {
+      "communication": {
+        "en": "Communication",
+        "title": "Communication",
+        "text": "Presentations and group discussions build confidence and effective communication."
+      },
+      "collaboration": {
+        "en": "Collaboration",
+        "title": "Collaboration",
+        "text": "Teamwork skills to reach shared goals and strengthen team spirit."
+      },
+      "critical": {
+        "en": "Critical thinking",
+        "title": "Critical thinking",
+        "text": "Students learn to ask questions, analyse, interpret and think from many angles."
+      },
+      "creativity": {
+        "en": "Creativity",
+        "title": "Creativity",
+        "text": "Freedom to create, express and discover themselves through projects across the course."
+      },
+      "citizenship": {
+        "en": "Citizenship",
+        "title": "Global citizenship",
+        "text": "Exposure to many cultures while valuing their own, ready to integrate globally."
+      },
+      "connectivity": {
+        "en": "Connectivity",
+        "title": "Connectivity",
+        "text": "Connecting with the world through modern devices and learning platforms."
+      }
+    },
+    "advisor": {
+      "role": "Academic advisor",
+      "name": "Andy Ridgway",
+      "text": "Master’s degree in Education from UWS/SQH – University of Stirling. Extensive teaching experience with a focus on maths, and many years as a head of school."
+    }
   }
 }

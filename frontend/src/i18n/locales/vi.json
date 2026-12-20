@@ -8,7 +8,8 @@
     "allCourses": "Tất cả khóa học",
     "activities": "Hoạt động",
     "careers": "Tuyển dụng",
-    "contact": "Liên hệ"
+    "contact": "Liên hệ",
+    "about": "Về ASTRA"
   },
   "language": {
     "label": "Ngôn ngữ",
@@ -117,7 +118,7 @@
   "banner": {
     "label": "Giới thiệu ASTRA",
     "introLead": "Trung tâm Ngoại ngữ",
-    "introQuote": "Mở khóa tương lai bằng ngoại ngữ và tin học – học vui, tiến bộ rõ ràng.",
+    "introQuote": "Ngôn ngữ là chiếc chìa khóa mở cánh cửa tương lai tới những cơ hội tốt đẹp.",
     "planetHint": "Chạm hành tinh để xem khóa học",
     "planetTitle": "Khóa học tại ASTRA",
     "newBadge": "Mới cập nhật",
@@ -180,5 +181,69 @@
     "found_other": "{{count}} kết quả cho “{{q}}”",
     "posts": "Bài viết",
     "empty": "Không tìm thấy kết quả phù hợp. Hãy thử từ khóa khác."
+  },
+  "about": {
+    "eyebrow": "Về ASTRA",
+    "title": "Môi trường học ngoại ngữ đầy hứng khởi",
+    "text": "ASTRA hướng đến môi trường đào tạo đa ngôn ngữ đầy hứng khởi và hiệu quả, để học viên tự tin bước đi trên hành trình khám phá thế giới và chinh phục ước mơ.",
+    "quote": "Ngôn ngữ là chiếc chìa khóa mở cánh cửa tương lai tới những cơ hội tốt đẹp.",
+    "mission": "Mỗi đứa trẻ là một cá thể riêng biệt. ASTRA đảm bảo môi trường học vui vẻ, tích cực, năng động và phương pháp dạy luôn hướng đến thực tiễn, để học viên tự tin giao tiếp với người nước ngoài.",
+    "photoAlt": "Học viên ASTRA trong giờ học",
+    "features": {
+      "smart": {
+        "title": "Lớp học thông minh",
+        "text": "Bàn Lego linh hoạt giúp học viên dễ tương tác khi làm việc nhóm; màn hình tương tác 65 inch giúp giờ học sinh động, thu hút."
+      },
+      "active": {
+        "title": "Chú trọng thể chất",
+        "text": "Phòng học tuổi thiếu niên dùng banh yoga để tự điều chỉnh tư thế; ASTRA có sân thể thao riêng cho giờ ngoại khóa."
+      },
+      "reading": {
+        "title": "Văn hóa đọc & động lực học",
+        "text": "Thư viện hơn 2000 đầu sách ngoại văn, cùng hoạt động thu thập sao đổi quà ghi nhận cả thành tích lẫn hành vi tốt."
+      }
+    }
+  },
+  "sixcs": {
+    "eyebrow": "Lý do chọn ASTRA",
+    "title": "Đào tạo theo tiêu chí “6Cs”",
+    "text": "Phát triển những công dân trẻ có tư duy rộng mở và tư chất tốt.",
+    "items": {
+      "communication": {
+        "en": "Communication",
+        "title": "Giao tiếp",
+        "text": "Thuyết trình và thảo luận nhóm để tăng sự tự tin và khả năng giao tiếp hiệu quả."
+      },
+      "collaboration": {
+        "en": "Collaboration",
+        "title": "Làm việc nhóm",
+        "text": "Xây dựng kỹ năng phối hợp đội nhóm để cùng hoàn thành mục tiêu, nâng cao tinh thần đoàn kết."
+      },
+      "critical": {
+        "en": "Critical thinking",
+        "title": "Tư duy phản biện",
+        "text": "Khuyến khích học viên đặt câu hỏi, phân tích, diễn giải và suy nghĩ đa chiều."
+      },
+      "creativity": {
+        "en": "Creativity",
+        "title": "Sáng tạo",
+        "text": "Thỏa sức sáng tạo, thể hiện và khám phá bản thân qua các dự án xuyên suốt khóa học."
+      },
+      "citizenship": {
+        "en": "Citizenship",
+        "title": "Công dân toàn cầu",
+        "text": "Tiếp xúc nhiều nét đẹp văn hóa, trân trọng văn hóa nước nhà và sẵn sàng hội nhập."
+      },
+      "connectivity": {
+        "en": "Connectivity",
+        "title": "Tư duy liên kết",
+        "text": "Kết nối với thế giới qua thiết bị hiện đại và nền tảng học tập để phát triển tiềm năng."
+      }
+    },
+    "advisor": {
+      "role": "Cố vấn học thuật",
+      "name": "Andy Ridgway",
+      "text": "Thạc sĩ Giáo dục (UWS/SQH – University of Stirling). Nhiều năm kinh nghiệm giảng dạy, chuyên về toán, và nhiều năm làm hiệu trưởng."
+    }
   }
 }
