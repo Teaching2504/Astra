@@ -1,4 +1,6 @@
 class Post < ApplicationRecord
+  SEARCH_COLUMNS = %w[title excerpt body].freeze
+
   include Sluggable
   include Translatable
   include CoverImage

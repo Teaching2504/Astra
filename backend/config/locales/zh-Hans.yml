@@ -4,5 +4,6 @@ zh-Hans:
       not_found: "未找到您要的内容。"
       invalid_locale: "不支持该语言。仅支持：vi、en、zh-Hans、zh-Hant。"
       invalid_category: "课程类别无效。仅支持 english 或 chinese。"
+      invalid_post_type: "文章类型无效。仅支持 activity、event 或 recruitment。"
       invalid_page: "页码必须是正整数。"
       server_error: "出现错误，请稍后再试。"

@@ -1,4 +1,6 @@
 class Course < ApplicationRecord
+  SEARCH_COLUMNS = %w[title summary].freeze
+
   include Sluggable
   include Translatable
   include CoverImage
@@ -13,8 +15,4 @@ class Course < ApplicationRecord
 
   scope :ordered, -> { order(:position, :id) }
   scope :visible, -> { published.ordered }
-  scope :search, ->(query) {
-    pattern = "%#{sanitize_sql_like(query)}%"
-    where(id: CourseTranslation.where("title LIKE :pattern OR summary LIKE :pattern", pattern: pattern).select(:course_id))
-  }
 end

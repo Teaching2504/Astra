@@ -7,6 +7,8 @@ Rails.application.routes.draw do
         get :schedules, on: :member
       end
 
+      resources :posts, only: %i[index show], param: :slug
+
       match "*path", to: "base#route_not_found", via: :all
     end
   end

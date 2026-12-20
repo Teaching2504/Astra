@@ -8,6 +8,16 @@ module Translatable
     validate :must_have_default_translation
   end
 
+  class_methods do
+    def search(query)
+      pattern = "%#{sanitize_sql_like(query)}%"
+      conditions = self::SEARCH_COLUMNS.map { |column| "#{column} LIKE :pattern" }.join(" OR ")
+      translation_class = reflect_on_association(:translations).klass
+
+      where(id: translation_class.where(conditions, pattern: pattern).select("#{model_name.singular}_id"))
+    end
+  end
+
   def translation_for(locale)
     by_locale = translations.index_by(&:locale)
     by_locale[locale.to_s] || by_locale[self.class::DEFAULT_LOCALE]
