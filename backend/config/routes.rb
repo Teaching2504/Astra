@@ -3,7 +3,9 @@ Rails.application.routes.draw do
 
   namespace :api, defaults: { format: :json } do
     namespace :v1 do
-      resources :courses, only: %i[index show], param: :slug
+      resources :courses, only: %i[index show], param: :slug do
+        get :schedules, on: :member
+      end
 
       match "*path", to: "base#route_not_found", via: :all
     end

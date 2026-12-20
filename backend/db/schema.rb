@@ -10,7 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_115133) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_132335) do
+  create_table "course_schedules", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "course_id", null: false
+    t.date "start_date", null: false
+    t.string "schedule_text", null: false
+    t.bigint "tuition_fee"
+    t.string "status", default: "open", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["course_id", "status", "start_date"], name: "index_course_schedules_on_course_id_and_status_and_start_date"
+    t.index ["course_id"], name: "index_course_schedules_on_course_id"
+  end
+
   create_table "course_translations", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "course_id", null: false
     t.string "locale", limit: 10, null: false
@@ -60,6 +72,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_115133) do
     t.index ["status", "post_type", "published_at"], name: "index_posts_on_status_and_post_type_and_published_at"
   end
 
+  add_foreign_key "course_schedules", "courses"
   add_foreign_key "course_translations", "courses", on_delete: :cascade
   add_foreign_key "post_translations", "posts", on_delete: :cascade
 end

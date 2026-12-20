@@ -13,6 +13,11 @@ module Api
         @course = Course.visible.includes(:translations).find_by!(slug: params[:slug].to_s)
       end
 
+      def schedules
+        course = Course.visible.find_by!(slug: params[:slug].to_s)
+        @schedules = course.schedules.upcoming
+      end
+
       private
 
       def category_param
