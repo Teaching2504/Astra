@@ -13,35 +13,6 @@ computer_courses = [
         summary: "Basic computer skills, touch typing and block-based coding with Scratch through games and stories."
       }
     }
-  },
-  {
-    slug: "tin-hoc-van-phong", age_group: nil, position: 2,
-    translations: {
-      vi: {
-        title: "Tin Học Văn Phòng",
-        summary: "Thành thạo Word, Excel, PowerPoint để học tập và làm việc hiệu quả.",
-        description: "Soạn thảo và trình bày văn bản chuẩn, xử lý bảng tính với hàm và biểu đồ, thiết kế bài thuyết trình; " \
-                     "học qua bài tập gắn với tình huống thực tế."
-      },
-      en: {
-        title: "Office Computing",
-        summary: "Master Word, Excel and PowerPoint for study and work."
-      }
-    }
-  },
-  {
-    slug: "luyen-thi-chung-chi-tin-hoc", age_group: nil, position: 3,
-    translations: {
-      vi: {
-        title: "Luyện Thi Chứng Chỉ Tin Học",
-        summary: "Ôn luyện chứng chỉ MOS, IC3 và Ứng dụng CNTT cơ bản theo đúng cấu trúc đề thi.",
-        description: "Hệ thống kiến thức theo từng phần thi, luyện đề mô phỏng và hướng dẫn kỹ năng làm bài để tự tin đạt chứng chỉ."
-      },
-      en: {
-        title: "Computer Certificate Preparation",
-        summary: "Exam preparation for MOS, IC3 and the Basic IT Skills certificate."
-      }
-    }
   }
 ]
 
