@@ -1,24 +1,12 @@
-# README
+# ASTRA – Backend (Rails)
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+API `/api/v1` và trang quản trị `/admin` của website Trung tâm Ngoại ngữ ASTRA.
 
-Things you may want to cover:
+Hướng dẫn cài đặt, biến môi trường, danh sách API và cách chạy test: xem [README ở thư mục gốc](../README.md).
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```bash
+bundle install
+npm install && npm run build:css
+bin/rails db:create db:migrate db:seed
+bin/rails server
+```

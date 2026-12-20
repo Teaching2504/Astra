@@ -1,1 +1,116 @@
-# astra
+# ASTRA – Website Trung tâm Ngoại ngữ ASTRA
+
+Làm lại website **Trung tâm Ngoại ngữ ASTRA** (Công ty TNHH Giáo dục Đào tạo GIANTS) – website cũ: <https://astra.edu.vn/>.
+
+Dự án thực tập (10 tuần, 05/10/2026 – 13/12/2026), Khoa Công nghệ Thông tin – Trường Đại học Mở TP.HCM.
+
+## Tiến độ
+
+| Bước | Nội dung | Trạng thái |
+|---|---|---|
+| 1 | Cơ sở dữ liệu MySQL: migration + dữ liệu mẫu (seed) | ✅ Xong |
+| 2 | API Rails `/api/v1`: khóa học, lịch khai giảng, bài viết, tìm kiếm, cài đặt, biểu mẫu tư vấn (kiểm tra dữ liệu, giới hạn số lần gửi) | ✅ Xong |
+| 3 | Trang quản trị `/admin` (ActiveAdmin + Devise), giao diện theo màu ASTRA, chế độ Sáng/Tối | ✅ Xong |
+| 4 | Frontend React + Vite | 🚧 Đang làm |
+| 5 | Chatbot AI (`POST /api/v1/chat`), hiệu ứng GSAP / Three.js | ⏳ Chưa làm |
+
+## Công nghệ
+
+| Lớp | Công nghệ |
+|---|---|
+| Backend | Ruby 4.0, Ruby on Rails 8.1 (REST API JSON, jbuilder) |
+| Cơ sở dữ liệu | MySQL 8+ (gem `mysql2`) |
+| Quản trị | ActiveAdmin 4 (beta) + Devise, Tailwind CSS v4, Active Storage (ảnh bìa) |
+| Bảo mật API | `rack-cors` (chỉ cho phép tên miền khai báo), `rack-attack` (giới hạn số lần gọi) |
+| Đa ngôn ngữ | `vi`, `en`, `zh-Hans`, `zh-Hant` (bảng `*_translations`, không có bản dịch thì trả bản `vi`) |
+| Frontend | React + Vite + React Router, Tailwind CSS, i18next, axios |
+| Kiểm thử | Minitest (integration test cho API và admin), RuboCop |
+
+## Cấu trúc thư mục
+
+```
+astra/
+├── backend/     # Rails: API /api/v1 + trang quản trị /admin
+└── frontend/    # React + Vite
+```
+
+## Cài đặt và chạy
+
+### Yêu cầu
+
+- Ruby 4.0 (Windows: RubyInstaller kèm Devkit), Bundler
+- MySQL 8+ đang chạy
+- Node.js 20+ và npm
+
+### Backend
+
+```bash
+cd backend
+cp .env.example .env          # rồi điền thông tin (xem bảng dưới)
+bundle install
+npm install                   # Tailwind cho giao diện admin
+npm run build:css
+bin/rails db:create db:migrate db:seed
+bin/rails server              # http://localhost:3000
+```
+
+Biến môi trường trong `backend/.env` (file này **không** đưa lên Git):
+
+| Biến | Ý nghĩa |
+|---|---|
+| `DB_USERNAME`, `DB_PASSWORD`, `DB_HOST` | Kết nối MySQL |
+| `MYSQL_DLL_DIR` | (Chỉ Windows) thư mục chứa `libmysql.dll` |
+| `CORS_ORIGINS` | Các tên miền frontend được gọi API, cách nhau bằng dấu phẩy, ví dụ `http://localhost:5173` |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Tài khoản quản trị tạo khi chạy `db:seed` (mật khẩu 12–128 ký tự) |
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev                   # http://localhost:5173 (gọi API qua /api/v1 → localhost:3000)
+```
+
+### Kiểm thử
+
+```bash
+cd backend
+bin/rails db:test:prepare
+bin/rails test
+bin/rubocop
+```
+
+## Trang quản trị
+
+- Địa chỉ: <http://localhost:3000/admin>, đăng nhập bằng email và mật khẩu trong `.env`.
+- Chỉ có **một** tài khoản quản trị, **không có đăng ký**; khóa tài khoản 1 giờ sau 10 lần sai mật khẩu, tự đăng xuất sau 2 giờ không thao tác.
+- Chức năng: bảng điều khiển (số liệu, phản hồi mới, lịch khai giảng sắp tới); quản lý phản hồi tư vấn (lọc, đổi trạng thái hàng loạt); khóa học (nội dung theo ngôn ngữ, lịch khai giảng, học phí, ảnh bìa, ẩn khóa học); bài viết (hoạt động, sự kiện, tuyển dụng, hẹn giờ đăng); thông tin chung của trung tâm; đổi mật khẩu.
+
+## API `/api/v1`
+
+| Phương thức | Đường dẫn | Chức năng | Tham số |
+|---|---|---|---|
+| GET | `/courses` | Danh sách khóa học đang hiện (8 mục/trang) | `page`, `q`, `category` (`english`, `chinese`, `computer`), `locale` |
+| GET | `/courses/:slug` | Chi tiết khóa học | `locale` |
+| GET | `/courses/:slug/schedules` | Lịch khai giảng và học phí | |
+| GET | `/posts` | Danh sách bài viết (8 mục/trang) | `page`, `post_type` (`activity`, `event`, `recruitment`), `q`, `locale` |
+| GET | `/posts/:slug` | Chi tiết bài viết | `locale` |
+| GET | `/search` | Tìm khóa học và bài viết | `q`, `locale` |
+| GET | `/settings` | Thông tin chung (hotline, địa chỉ, email, mạng xã hội) dạng `{ key: value }` | |
+| POST | `/leads` | Gửi biểu mẫu tư vấn, trả `201 Created` | JSON: `full_name`, `phone`, `email`, `course_id`, `message`, `locale` |
+
+Quy ước:
+
+- Danh sách: `{ "count": 25, "page": 1, "per_page": 8, "results": [ ... ] }`.
+- Lỗi: mã HTTP đúng (400, 404, 429) kèm `{ "error": "..." }` theo ngôn ngữ `locale`.
+- Ảnh bìa trả về URL đầy đủ.
+- Giới hạn: mọi API 300 lần / 5 phút / IP; `POST /leads` 5 lần / 10 phút / IP; đăng nhập admin 5 lần / phút / IP.
+
+Ví dụ:
+
+```bash
+curl "http://localhost:3000/api/v1/courses?category=english&locale=en"
+curl -X POST http://localhost:3000/api/v1/leads \
+  -H "Content-Type: application/json" \
+  -d '{"full_name":"Nguyễn Văn An","phone":"0909123456","locale":"vi"}'
+```
