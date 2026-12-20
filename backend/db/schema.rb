@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_132335) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_142306) do
   create_table "course_schedules", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "course_id", null: false
     t.date "start_date", null: false
@@ -48,6 +48,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_132335) do
     t.index ["status", "category", "position"], name: "index_courses_on_status_and_category_and_position"
   end
 
+  create_table "leads", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.string "full_name", limit: 100, null: false
+    t.string "phone", limit: 20, null: false
+    t.string "email"
+    t.bigint "course_id"
+    t.text "message"
+    t.string "locale", limit: 10, default: "vi", null: false
+    t.string "source", default: "form", null: false
+    t.string "status", default: "pending", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["course_id"], name: "index_leads_on_course_id"
+    t.index ["phone"], name: "index_leads_on_phone"
+    t.index ["status", "created_at"], name: "index_leads_on_status_and_created_at"
+  end
+
   create_table "post_translations", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "post_id", null: false
     t.string "locale", limit: 10, null: false
@@ -74,5 +90,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_132335) do
 
   add_foreign_key "course_schedules", "courses"
   add_foreign_key "course_translations", "courses", on_delete: :cascade
+  add_foreign_key "leads", "courses", on_delete: :nullify
   add_foreign_key "post_translations", "posts", on_delete: :cascade
 end

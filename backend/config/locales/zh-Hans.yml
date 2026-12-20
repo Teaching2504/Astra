@@ -8,3 +8,15 @@ zh-Hans:
       invalid_page: "页码必须是正整数。"
       missing_query: "请输入搜索关键词。"
       server_error: "出现错误，请稍后再试。"
+      invalid_lead: "请检查填写的信息。"
+      invalid_request: "提交的数据无效。"
+      too_many_requests: "请求过于频繁，请稍后再试。"
+    leads:
+      created: "谢谢您！ASTRA 将尽快与您联系。"
+      fields:
+        full_name: "请输入姓名（2–100 个字符）。"
+        phone: "请输入有效的越南电话号码。"
+        email: "电子邮件地址无效。"
+        message: "留言最多 1000 个字符。"
+        course: "所选课程目前不可用。"
+        locale: "不支持该语言。"

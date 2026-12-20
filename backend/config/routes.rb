@@ -9,6 +9,7 @@ Rails.application.routes.draw do
 
       resources :posts, only: %i[index show], param: :slug
 
+      resources :leads, only: :create
       get :search, to: "search#index"
 
       match "*path", to: "base#route_not_found", via: :all

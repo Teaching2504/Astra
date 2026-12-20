@@ -20,6 +20,12 @@ module Api
 
       private
 
+      def process_action(*)
+        super
+      rescue ActionController::BadRequest, ActionDispatch::Http::Parameters::ParseError
+        render_error("invalid_request", :bad_request)
+      end
+
       def set_locale
         @locale = params[:locale].presence || ApplicationRecord::DEFAULT_LOCALE
         raise InvalidParameter, "invalid_locale" unless ApplicationRecord::LOCALES.include?(@locale)

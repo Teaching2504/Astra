@@ -8,3 +8,15 @@ vi:
       invalid_page: "Số trang phải là số nguyên dương."
       missing_query: "Vui lòng nhập từ khóa tìm kiếm."
       server_error: "Đã có lỗi xảy ra. Vui lòng thử lại sau."
+      invalid_lead: "Vui lòng kiểm tra lại thông tin."
+      invalid_request: "Dữ liệu gửi lên không hợp lệ."
+      too_many_requests: "Bạn gửi quá nhiều lần. Vui lòng đợi một lát rồi thử lại."
+    leads:
+      created: "Cảm ơn bạn! ASTRA sẽ liên hệ với bạn trong thời gian sớm nhất."
+      fields:
+        full_name: "Vui lòng nhập họ tên (2–100 ký tự)."
+        phone: "Vui lòng nhập số điện thoại Việt Nam hợp lệ."
+        email: "Email không hợp lệ."
+        message: "Lời nhắn tối đa 1000 ký tự."
+        course: "Khóa học đã chọn không còn mở."
+        locale: "Ngôn ngữ không được hỗ trợ."

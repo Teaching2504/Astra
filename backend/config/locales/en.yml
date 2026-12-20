@@ -8,3 +8,15 @@ en:
       invalid_page: "The page number must be a positive whole number."
       missing_query: "Please enter a search keyword."
       server_error: "Something went wrong. Please try again later."
+      invalid_lead: "Please check the highlighted information."
+      invalid_request: "The submitted data is not valid."
+      too_many_requests: "Too many requests. Please wait a moment and try again."
+    leads:
+      created: "Thank you! ASTRA will contact you as soon as possible."
+      fields:
+        full_name: "Please enter your full name (2–100 characters)."
+        phone: "Please enter a valid Vietnamese phone number."
+        email: "Please enter a valid email address."
+        message: "The message must be at most 1000 characters."
+        course: "The selected course is not available."
+        locale: "Unsupported language."
