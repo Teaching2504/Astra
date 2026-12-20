@@ -41,8 +41,36 @@ body {
   background-color: var(--color-astra-ivory);
 }
 
+html.dark {
+  color-scheme: dark;
+  --color-blue-400: #b9c6f7;
+  --color-green-800: #12424a;
+  --color-red-800: #4a1d45;
+  --color-yellow-800: #4a4020;
+  --color-blue-500: #a3b4f4;
+  --color-gray-100: #eef0f9;
+  --color-gray-200: #dde1f2;
+  --color-gray-300: #c4cbe5;
+  --color-gray-400: #9ca6cc;
+  --color-gray-500: #7581b0;
+  --color-gray-600: #46548f;
+  --color-gray-700: #2c3a7a;
+  --color-gray-800: #1d2a68;
+  --color-gray-900: #142057;
+  --color-gray-950: #0c1645;
+  --color-astra-surface: #142057;
+  --color-astra-line-dark: rgb(255 255 255 / 0.09);
+}
+
 html.dark body {
   background-color: var(--color-gray-950);
+  background-image: radial-gradient(circle at 85% -10%, rgb(255 202 0 / 0.07), transparent 40%);
+  background-attachment: fixed;
+}
+
+html.dark #main-menu {
+  background-color: #08103a;
+  border-inline-end: 1px solid var(--color-astra-line-dark);
 }
 
 h1, h2, h3, .panel-title, .filters-form-title, .fieldset-title, .has-many-fields-title {
@@ -75,8 +103,9 @@ html.dark [data-test-page-header] h2 {
 }
 
 html.dark :is(.panel, .attributes-table, .paginated-collection, .formtastic .inputs, .sidebar-section, .blank-slate-container) {
-  background-color: rgb(255 255 255 / 0.03);
-  border-color: rgb(255 255 255 / 0.08);
+  background-color: var(--color-astra-surface);
+  border-color: var(--color-astra-line-dark);
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.45);
 }
 
 
@@ -105,7 +134,7 @@ html.dark .panel-title {
 }
 
 html.dark .data-table thead > tr > th {
-  background-color: rgb(255 255 255 / 0.03);
+  background-color: #1a2662;
   color: var(--color-gray-300);
 }
 
@@ -119,7 +148,7 @@ html.dark .data-table thead > tr > th {
 }
 
 html.dark .data-table tbody > tr:hover {
-  background-color: rgb(255 255 255 / 0.03);
+  background-color: rgb(255 202 0 / 0.05);
 }
 
 .data-table-resource-actions a {
@@ -173,7 +202,7 @@ html.dark .formtastic :is(.fieldset-title, .has-many-fields-title) {
 }
 
 html.dark .formtastic .has-many-container {
-  background-color: rgb(255 255 255 / 0.03);
+  background-color: #1a2662;
   border-color: rgb(255 255 255 / 0.08);
 }
 
@@ -346,4 +375,60 @@ html.dark .formtastic fieldset.inputs > legend {
 .data-table-resource-actions {
   white-space: nowrap;
   gap: 0.75rem;
+}
+
+html.dark .data-table :is(tbody > tr, thead > tr > th, tbody > tr > td),
+html.dark .panel-title,
+html.dark .attributes-table :is(th, td) {
+  border-color: var(--color-astra-line-dark);
+}
+
+html.dark .formtastic :is(input:not([type=checkbox], [type=radio], [type=file], [type=submit]), select, textarea),
+html.dark .filters-form :is(input:not([type=submit]), select) {
+  background-color: #0f1a4d;
+  border-color: rgb(255 255 255 / 0.12);
+  color: var(--color-white);
+}
+
+html.dark .formtastic :is(input, select, textarea):focus,
+html.dark .filters-form :is(input:not([type=submit]), select):focus {
+  border-color: var(--color-astra-yellow);
+  box-shadow: 0 0 0 3px rgb(255 202 0 / 0.2);
+}
+
+html.dark .formtastic input[type=file]::file-selector-button {
+  background-color: rgb(255 255 255 / 0.1);
+  color: var(--color-white);
+}
+
+html.dark .scopes .index-button {
+  background-color: var(--color-astra-surface);
+  border-color: var(--color-astra-line-dark);
+  color: var(--color-gray-200);
+}
+
+html.dark .scopes .index-button:hover {
+  background-color: var(--color-gray-800);
+}
+
+html.dark .scopes .index-button-selected,
+html.dark .scopes .index-button-selected:hover {
+  background-color: var(--color-astra-yellow);
+  border-color: var(--color-astra-yellow);
+  color: var(--color-astra-navy);
+}
+
+html.dark .astra-btn-navy {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px rgb(255 202 0 / 0.6);
+  color: var(--color-astra-yellow);
+}
+
+html.dark .astra-btn-navy:hover {
+  background-color: rgb(255 202 0 / 0.1);
+}
+
+html.dark .scopes .index-button-selected .scopes-count {
+  background-color: var(--color-astra-navy);
+  color: var(--color-astra-yellow);
 }

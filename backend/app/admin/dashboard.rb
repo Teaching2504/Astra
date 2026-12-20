@@ -27,7 +27,7 @@ ActiveAdmin.register_page "Dashboard" do
 
     div class: "mb-6 flex flex-wrap gap-2" do
       a "+ Thêm khóa học", href: new_admin_course_path, class: "rounded-lg bg-astra-yellow px-4 py-2 text-sm font-semibold text-astra-navy no-underline hover:brightness-95"
-      a "+ Đăng bài viết", href: new_admin_post_path, class: "rounded-lg bg-astra-navy px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-astra-navy-dark"
+      a "+ Đăng bài viết", href: new_admin_post_path, class: "astra-btn-navy rounded-lg bg-astra-navy px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-astra-navy-dark"
       a "Sửa thông tin liên hệ", href: admin_settings_path, class: "rounded-lg border border-astra-line bg-white px-4 py-2 text-sm font-semibold text-astra-navy no-underline hover:bg-astra-ivory dark:bg-transparent dark:text-white dark:border-white/10"
     end
 

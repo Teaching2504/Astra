@@ -1,4 +1,7 @@
 vi:
+  devise:
+    failure:
+      unauthenticated: "Vui lòng đăng nhập để tiếp tục."
   date:
     formats:
       admin: "%d/%m/%Y"
