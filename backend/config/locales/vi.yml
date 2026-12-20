@@ -1,0 +1,8 @@
+vi:
+  api:
+    errors:
+      not_found: "Không tìm thấy nội dung bạn yêu cầu."
+      invalid_locale: "Ngôn ngữ không được hỗ trợ. Chỉ nhận: vi, en, zh-Hans, zh-Hant."
+      invalid_category: "Nhóm khóa học không hợp lệ. Chỉ nhận english hoặc chinese."
+      invalid_page: "Số trang phải là số nguyên dương."
+      server_error: "Đã có lỗi xảy ra. Vui lòng thử lại sau."

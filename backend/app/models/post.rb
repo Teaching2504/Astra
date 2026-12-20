@@ -1,6 +1,7 @@
 class Post < ApplicationRecord
   include Sluggable
   include Translatable
+  include CoverImage
 
   enum :post_type, { activity: "activity", event: "event", recruitment: "recruitment" }, validate: true
   enum :status, { draft: "draft", published: "published", hidden: "hidden" }, default: :draft, validate: true

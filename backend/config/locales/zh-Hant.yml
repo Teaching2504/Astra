@@ -1,0 +1,8 @@
+zh-Hant:
+  api:
+    errors:
+      not_found: "找不到您要的內容。"
+      invalid_locale: "不支援該語言。僅支援：vi、en、zh-Hans、zh-Hant。"
+      invalid_category: "課程類別無效。僅支援 english 或 chinese。"
+      invalid_page: "頁碼必須是正整數。"
+      server_error: "發生錯誤，請稍後再試。"
