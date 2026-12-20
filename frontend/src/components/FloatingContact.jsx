@@ -35,7 +35,7 @@ export default function FloatingContact() {
   if (items.length === 0) return null;
 
   return (
-    <div className="fixed bottom-[calc(20px+env(safe-area-inset-bottom,0px))] right-4 z-30 grid gap-2.5">
+    <div className="fixed bottom-[calc(16px+env(safe-area-inset-bottom,0px))] right-3 z-30 grid gap-2 sm:bottom-[calc(20px+env(safe-area-inset-bottom,0px))] sm:right-4 sm:gap-2.5">
       {items.map((item) => (
         <a
           key={item.label}
@@ -44,7 +44,7 @@ export default function FloatingContact() {
           title={item.label}
           target={item.external ? "_blank" : undefined}
           rel={item.external ? "noreferrer" : undefined}
-          className={`block h-[52px] w-[52px] rounded-full shadow-[0_6px_18px_rgba(0,0,0,0.25)] transition hover:-translate-y-0.5 ${item.tone}`}
+          className={`block h-11 w-11 rounded-full sm:h-[52px] sm:w-[52px] shadow-[0_6px_18px_rgba(0,0,0,0.25)] transition hover:-translate-y-0.5 ${item.tone}`}
         >
           <svg viewBox="0 0 24 24" className="h-full w-full" aria-hidden="true">
             {item.icon}
