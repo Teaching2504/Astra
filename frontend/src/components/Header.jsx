@@ -1,65 +1,126 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { telHref, useSettings } from "../contexts/SettingsContext";
+import { useLeadModal } from "../contexts/LeadModalContext";
 
-const NAV_ITEMS = [
-  { to: "/", key: "nav.home", end: true },
-  { to: "/khoa-hoc", key: "nav.courses" },
+const COURSE_LINKS = [
+  { to: "/khoa-hoc?category=english", key: "category.english" },
+  { to: "/khoa-hoc?category=chinese", key: "category.chinese" },
+  { to: "/khoa-hoc?category=computer", key: "category.computer" },
+  { to: "/khoa-hoc", key: "nav.allCourses" },
 ];
 
-const linkClass = ({ isActive }) =>
-  `rounded-full px-4 py-2 text-sm font-semibold transition ${
-    isActive ? "bg-navy text-white dark:bg-yellow dark:text-navy" : "text-navy hover:bg-navy/5 dark:text-white dark:hover:bg-white/10"
-  }`;
+const ANCHORS = [
+  { to: "/#hoat-dong", key: "nav.activities" },
+  { to: "/#tuyen-dung", key: "nav.careers" },
+  { to: "/#lien-he", key: "nav.contact" },
+];
+
+const itemClass = "block rounded-full px-3.5 py-3 text-[13px] font-semibold text-navy transition hover:text-[#d99d00] xl:px-4 dark:text-white dark:hover:text-yellow";
 
 export default function Header() {
   const { t } = useTranslation();
-  const { hotline } = useSettings();
-  const { pathname } = useLocation();
+  const openLead = useLeadModal();
+  const { pathname, search, hash } = useLocation();
   const [open, setOpen] = useState(false);
+  const [coursesOpen, setCoursesOpen] = useState(false);
+  const menuRef = useRef(null);
 
   useEffect(() => {
     setOpen(false);
-  }, [pathname]);
+    setCoursesOpen(false);
+  }, [pathname, search, hash]);
+
+  useEffect(() => {
+    if (!coursesOpen) return undefined;
+    const onDown = (event) => {
+      if (!menuRef.current?.contains(event.target)) setCoursesOpen(false);
+    };
+    const onKey = (event) => event.key === "Escape" && setCoursesOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [coursesOpen]);
+
+  const navLinkClass = ({ isActive }) => `${itemClass} ${isActive ? "text-[#d99d00] dark:text-yellow" : ""}`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-ivory/85 backdrop-blur dark:border-white/10 dark:bg-night/85">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
+    <header className="fixed inset-x-0 top-0 z-40 h-[78px] bg-white shadow-[0_2px_18px_rgba(16,31,107,0.08)] dark:bg-night dark:shadow-[0_2px_18px_rgba(0,0,0,0.35)]">
+      <div className="mx-auto flex h-full max-w-[1400px] items-center gap-4 px-5 lg:px-8">
         <Link to="/" className="shrink-0" aria-label="ASTRA">
-          <Logo className="h-9 lg:h-11" />
+          <Logo className="h-[44px] lg:h-[52px]" />
         </Link>
 
-        <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Main">
-          {NAV_ITEMS.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.end} className={linkClass}>
+        <nav
+          id="main-nav"
+          aria-label="Main"
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-[78px] max-h-[calc(100vh-78px)] flex-col overflow-auto bg-white px-5 pb-5 pt-3 shadow-[0_14px_30px_rgba(16,31,107,0.15)] lg:static lg:ml-4 lg:flex lg:max-h-none lg:flex-row lg:items-center lg:gap-0.5 lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none dark:bg-night lg:dark:bg-transparent`}
+        >
+          <NavLink to="/" end className={navLinkClass}>
+            {t("nav.home")}
+          </NavLink>
+
+          <div ref={menuRef} className="relative">
+            <button
+              type="button"
+              className={`${itemClass} flex w-full items-center justify-between gap-1.5 lg:w-auto ${pathname.startsWith("/khoa-hoc") ? "text-[#d99d00] dark:text-yellow" : ""}`}
+              aria-expanded={coursesOpen}
+              aria-controls="courses-menu"
+              onClick={() => setCoursesOpen((value) => !value)}
+            >
+              {t("nav.courses")}
+              <span aria-hidden="true" className={`text-[10px] transition ${coursesOpen ? "rotate-180" : ""}`}>
+                ▾
+              </span>
+            </button>
+            {coursesOpen && (
+              <div
+                id="courses-menu"
+                className="pl-3 lg:absolute lg:left-0 lg:top-full lg:min-w-[230px] lg:rounded-2xl lg:bg-white lg:py-1.5 lg:pl-0 lg:shadow-[0_12px_40px_rgba(16,31,107,0.18)] lg:dark:bg-night-surface"
+              >
+                {COURSE_LINKS.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className="block border-t border-[#e6e8f4] px-5 py-3 text-[12.5px] font-medium text-navy first:border-t-0 hover:bg-paper dark:border-white/10 dark:text-white dark:hover:bg-white/5"
+                  >
+                    {t(item.key)}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {ANCHORS.map((item) => (
+            <Link key={item.to} to={item.to} className={itemClass}>
               {t(item.key)}
-            </NavLink>
+            </Link>
           ))}
+
+          <div className="mt-3 flex flex-wrap items-center gap-3 sm:hidden">
+            <LanguageSwitcher />
+          </div>
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
           <LanguageSwitcher className="hidden sm:inline-flex" />
           <ThemeToggle />
-          {hotline && (
-            <a
-              href={telHref(hotline)}
-              className="hidden items-center gap-2 rounded-full bg-yellow px-5 py-2.5 text-sm font-bold text-navy shadow-sm transition hover:bg-yellow-dark lg:inline-flex"
-            >
-              <PhoneIcon />
-              {hotline}
-            </a>
-          )}
+          <button type="button" className="btn sm hidden md:inline-flex" onClick={() => openLead()}>
+            {t("lead.cta")}
+          </button>
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
-            aria-controls="mobile-menu"
+            aria-controls="main-nav"
             aria-label={open ? t("nav.close") : t("nav.menu")}
-            className="grid h-10 w-10 place-items-center rounded-full text-navy hover:bg-navy/5 md:hidden dark:text-white dark:hover:bg-white/10"
+            className="grid h-11 w-11 place-items-center rounded-full text-navy hover:bg-navy/5 lg:hidden dark:text-white dark:hover:bg-white/10"
           >
             <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -67,27 +128,6 @@ export default function Header() {
           </button>
         </div>
       </div>
-
-      {open && (
-        <div id="mobile-menu" className="border-t border-line/70 px-4 pb-5 pt-3 md:hidden dark:border-white/10">
-          <nav className="flex flex-col gap-1" aria-label="Mobile">
-            {NAV_ITEMS.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.end} className={linkClass}>
-                {t(item.key)}
-              </NavLink>
-            ))}
-          </nav>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <LanguageSwitcher className="inline-flex sm:hidden" />
-            {hotline && (
-              <a href={telHref(hotline)} className="inline-flex items-center gap-2 rounded-full bg-yellow px-5 py-2.5 text-sm font-bold text-navy">
-                <PhoneIcon />
-                {hotline}
-              </a>
-            )}
-          </div>
-        </div>
-      )}
     </header>
   );
 }

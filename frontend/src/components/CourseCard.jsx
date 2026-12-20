@@ -18,7 +18,7 @@ export function CourseCover({ course, className = "" }) {
   return (
     <div className={`relative grid h-full w-full place-items-center overflow-hidden bg-gradient-to-br ${style.cover} ${className}`} aria-hidden="true">
       <span className="absolute -right-6 -top-6 h-28 w-28 rounded-full border-[18px] border-yellow/70" />
-      <span className="font-display text-6xl font-extrabold text-navy/80">{course.title?.charAt(0)}</span>
+      <span className="font-display text-5xl font-extrabold text-navy/80">{course.title?.charAt(0)}</span>
     </div>
   );
 }
@@ -29,19 +29,19 @@ export default function CourseCard({ course }) {
   return (
     <Link
       to={`/khoa-hoc/${course.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-night-surface"
+      className="card group h-full !gap-0 overflow-hidden !p-0"
     >
       <div className="aspect-[16/10] overflow-hidden">
         <CourseCover course={course} className="transition duration-500 group-hover:scale-105" />
       </div>
-      <div className="flex grow flex-col p-6">
+      <div className="flex grow flex-col p-5">
         <div className="flex flex-wrap items-center gap-2">
           <CategoryPill category={course.category} />
           {course.age_group && <span className="text-xs font-medium text-navy/60 dark:text-white/60">{t("courses.age", { age: course.age_group })}</span>}
         </div>
-        <h3 className="mt-3 text-xl font-bold">{course.title}</h3>
-        {course.summary && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-navy/70 dark:text-white/70">{course.summary}</p>}
-        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-navy group-hover:gap-2 dark:text-yellow">
+        <h3 className="mt-3 text-[15px] font-bold">{course.title}</h3>
+        {course.summary && <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed">{course.summary}</p>}
+        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-[12px] font-semibold text-navy group-hover:gap-2 dark:text-yellow">
           {t("courses.detail")}
           <span aria-hidden="true" className="transition-all">→</span>
         </span>

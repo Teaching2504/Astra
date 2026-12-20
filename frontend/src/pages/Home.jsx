@@ -1,56 +1,75 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
+import Banner from "../components/Banner";
 import CourseCard from "../components/CourseCard";
+import LeadForm from "../components/LeadForm";
 import { ErrorMessage, Spinner } from "../components/Status";
-import { PhoneIcon } from "../components/Header";
 import { telHref, useSettings } from "../contexts/SettingsContext";
-import useCourses from "../hooks/useCourses";
+import useAllCourses from "../hooks/useAllCourses";
+import usePosts from "../hooks/usePosts";
 import useDocumentTitle from "../hooks/useDocumentTitle";
+import { formatDate } from "../utils/format";
 
-const GROUPS = [
-  { category: "english", tone: "bg-sky" },
-  { category: "chinese", tone: "bg-rose" },
-  { category: "computer", tone: "bg-mint" },
-];
+const POST_TONES = ["bg-sky", "bg-lemon", "bg-lavender", "bg-rose", "bg-mint"];
+
+function SectionHead({ title, text }) {
+  return (
+    <>
+      <h2 className="mb-3.5 text-[clamp(22px,2.6vw,34px)] font-bold">{title}</h2>
+      {text && <p className="lede">{text}</p>}
+    </>
+  );
+}
+
+function PostCard({ post, index }) {
+  const { t, i18n } = useTranslation();
+
+  return (
+    <article className="card !p-0 overflow-hidden">
+      <div className={`aspect-[16/9] overflow-hidden ${POST_TONES[index % POST_TONES.length]}`}>
+        {post.cover_image ? (
+          <img src={post.cover_image} alt="" loading="lazy" className="h-full w-full object-cover" />
+        ) : (
+          <div className="grid h-full place-items-center font-display text-5xl font-extrabold text-navy/70" aria-hidden="true">
+            ✦
+          </div>
+        )}
+      </div>
+      <div className="flex grow flex-col gap-2 p-5">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-navy/60 dark:text-white/60">
+          <span>{t(`postType.${post.post_type}`)}</span>
+          {post.published_at && (
+            <>
+              <span aria-hidden="true">·</span>
+              <time dateTime={post.published_at}>{formatDate(post.published_at, i18n.language)}</time>
+            </>
+          )}
+        </div>
+        <h3 className="text-[15px] font-bold">{post.title}</h3>
+        {post.excerpt && <p className="m-0 line-clamp-3 text-[12.5px]">{post.excerpt}</p>}
+      </div>
+    </article>
+  );
+}
 
 export default function Home() {
   const { t, i18n } = useTranslation();
-  const { hotline } = useSettings();
-  const { courses, loading, error, retry } = useCourses({ locale: i18n.language });
+  const settings = useSettings();
+  const { courses, loading, error, retry } = useAllCourses(i18n.language);
+  const activities = usePosts({ locale: i18n.language });
+  const jobs = usePosts({ postType: "recruitment", locale: i18n.language });
 
   useDocumentTitle(null);
 
-  const hasCategory = (category) => courses.some((course) => course.category === category);
+  const news = activities.posts.filter((post) => post.post_type !== "recruitment").slice(0, 4);
 
   return (
     <>
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border-[64px] border-yellow/80 dark:border-yellow/60" aria-hidden="true" />
-        <div className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-sky/70 dark:bg-white/5" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 lg:px-8 lg:pb-24 lg:pt-24">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-navy/70 dark:text-yellow">{t("home.eyebrow")}</p>
-          <h1 className="mt-3 font-display text-[22vw] font-extrabold leading-[0.85] tracking-tighter text-navy sm:text-[10rem] lg:text-[13rem] dark:text-white">
-            ASTRA
-          </h1>
-          <p className="mt-4 font-display text-2xl italic text-navy/80 dark:text-white/80">{t("home.tagline")}</p>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy/75 dark:text-white/75">{t("home.intro")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/khoa-hoc" className="rounded-full bg-navy px-7 py-3.5 font-bold text-white transition hover:bg-navy-dark dark:bg-yellow dark:text-navy dark:hover:bg-yellow-dark">
-              {t("home.explore")}
-            </Link>
-            {hotline && (
-              <a href={telHref(hotline)} className="inline-flex items-center gap-2 rounded-full bg-yellow px-7 py-3.5 font-bold text-navy transition hover:bg-yellow-dark dark:bg-transparent dark:text-yellow dark:ring-2 dark:ring-yellow">
-                <PhoneIcon />
-                {hotline}
-              </a>
-            )}
-          </div>
-        </div>
-      </section>
+      <Banner courses={courses} />
 
       {courses.length > 0 && (
-        <div className="overflow-hidden border-y border-navy/10 bg-navy py-4 text-white dark:border-white/10 dark:bg-[#08103a]" aria-hidden="true">
-          <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-xl font-bold">
+        <div className="overflow-hidden bg-navy py-4 text-white dark:bg-[#08103a]" aria-hidden="true">
+          <div className="flex w-max animate-marquee gap-10 whitespace-nowrap text-[15px] font-semibold">
             {[...courses, ...courses].map((course, index) => (
               <span key={`${course.id}-${index}`} className="flex items-center gap-10">
                 {course.title}
@@ -61,49 +80,104 @@ export default function Home() {
         </div>
       )}
 
-      <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <h2 className="text-3xl font-extrabold sm:text-4xl">{t("home.featured")}</h2>
-            <p className="mt-2 text-navy/70 dark:text-white/70">{t("home.featuredText")}</p>
+      <section className="py-24" id="khoa-hoc">
+        <div className="mx-auto max-w-[1280px] px-6">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <SectionHead title={t("home.featured")} text={t("home.featuredText")} />
+            <Link to="/khoa-hoc" className="btn line sm mb-10 self-start sm:self-auto">
+              {t("home.seeAll")}
+            </Link>
           </div>
-          <Link to="/khoa-hoc" className="font-semibold text-navy underline-offset-4 hover:underline dark:text-yellow">
-            {t("home.seeAll")} →
-          </Link>
+          {loading && <Spinner />}
+          {error && !loading && <ErrorMessage message={error.message} onRetry={retry} />}
+          {!loading && courses.length > 0 && (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {courses.slice(0, 8).map((course) => (
+                <CourseCard key={course.id} course={course} />
+              ))}
+            </div>
+          )}
         </div>
-
-        {loading && <Spinner />}
-        {error && !loading && (
-          <div className="mt-8">
-            <ErrorMessage message={error.message} onRetry={retry} />
-          </div>
-        )}
-        {!loading && courses.length > 0 && (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {courses.slice(0, 4).map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
-          </div>
-        )}
       </section>
 
-      {!loading && courses.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-extrabold sm:text-4xl">{t("home.groups")}</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {GROUPS.filter((group) => hasCategory(group.category)).map((group) => (
-              <Link
-                key={group.category}
-                to={`/khoa-hoc?category=${group.category}`}
-                className={`group rounded-3xl ${group.tone} p-8 text-navy transition hover:-translate-y-1 hover:shadow-lg`}
-              >
-                <h3 className="text-2xl font-bold">{t(`category.${group.category}`)}</h3>
-                <span className="mt-6 inline-block font-semibold transition group-hover:translate-x-1" aria-hidden="true">→</span>
-              </Link>
-            ))}
+      {news.length > 0 && (
+        <section className="bg-white py-24 dark:bg-night-surface/40" id="hoat-dong">
+          <div className="mx-auto max-w-[1280px] px-6">
+            <SectionHead title={t("home.activities")} text={t("home.activitiesText")} />
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {news.map((post, index) => (
+                <PostCard key={post.id} post={post} index={index} />
+              ))}
+            </div>
           </div>
         </section>
       )}
+
+      {jobs.posts.length > 0 && (
+        <section className="bg-yellow py-20 text-navy" id="tuyen-dung">
+          <div className="mx-auto grid max-w-[1280px] gap-10 px-6 lg:grid-cols-[1fr_1.6fr] lg:items-start">
+            <div>
+              <h2 className="mb-3.5 text-[clamp(22px,2.6vw,34px)] font-bold !text-navy">{t("home.careers")}</h2>
+              <p className="max-w-md !text-navy">{t("home.careersText")}</p>
+              {settings.email && (
+                <a href={`mailto:${settings.email}`} className="mt-3 inline-block font-semibold !text-navy underline underline-offset-4">
+                  {settings.email}
+                </a>
+              )}
+            </div>
+            <ul className="grid gap-3">
+              {jobs.posts.slice(0, 4).map((post) => (
+                <li key={post.id} className="rounded-2xl bg-white p-5 shadow-[0_6px_20px_rgba(16,31,107,0.1)]">
+                  <h3 className="text-[15px] font-bold !text-navy">{post.title}</h3>
+                  {post.excerpt && <p className="m-0 mt-1.5 text-[12.5px] text-ink">{post.excerpt}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <section className="py-24" id="lien-he">
+        <div className="mx-auto grid max-w-[1280px] gap-10 px-6 lg:grid-cols-2 lg:items-start">
+          <div>
+            <SectionHead title={t("home.contactTitle")} text={t("home.contactText")} />
+            <ul className="grid gap-4 text-[13px]">
+              {settings.address && (
+                <li>
+                  <b className="block text-navy dark:text-white">{t("home.address")}</b>
+                  {settings.address}
+                </li>
+              )}
+              {settings.hotline && (
+                <li>
+                  <b className="block text-navy dark:text-white">Hotline</b>
+                  <a href={telHref(settings.hotline)} className="font-semibold text-navy hover:underline dark:text-yellow">
+                    {settings.hotline}
+                  </a>
+                </li>
+              )}
+              {settings.email && (
+                <li>
+                  <b className="block text-navy dark:text-white">Email</b>
+                  <a href={`mailto:${settings.email}`} className="text-navy hover:underline dark:text-yellow">
+                    {settings.email}
+                  </a>
+                </li>
+              )}
+            </ul>
+            {settings.map_url && (
+              <a href={settings.map_url} target="_blank" rel="noreferrer" className="btn line sm mt-6">
+                {t("footer.map")}
+              </a>
+            )}
+          </div>
+          <div className="rounded-3xl bg-white p-7 shadow-[0_10px_40px_rgba(16,31,107,0.1)] sm:p-8 dark:bg-night-surface">
+            <h3 className="mb-1 text-lg font-bold">{t("lead.title")}</h3>
+            <p className="mb-5 text-[12.5px]">{t("lead.text")}</p>
+            <LeadForm />
+          </div>
+        </div>
+      </section>
     </>
   );
 }

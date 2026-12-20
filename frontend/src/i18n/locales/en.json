@@ -4,7 +4,11 @@
     "courses": "Courses",
     "menu": "Open menu",
     "close": "Close menu",
-    "call": "Call us"
+    "call": "Call us",
+    "allCourses": "All courses",
+    "activities": "Activities",
+    "careers": "Careers",
+    "contact": "Contact"
   },
   "language": {
     "label": "Language",
@@ -32,7 +36,14 @@
     "featured": "Courses at ASTRA",
     "featuredText": "Choose the programme that fits your age and goals.",
     "seeAll": "See all courses",
-    "groups": "Course groups"
+    "groups": "Course groups",
+    "activities": "Activities & events",
+    "activitiesText": "Recent activities of ASTRA students and teachers.",
+    "careers": "Join ASTRA",
+    "careersText": "Grow with our students. Send your CV by email to apply.",
+    "contactTitle": "Contact ASTRA",
+    "contactText": "Visit us, call the hotline or leave your details for a consultation.",
+    "address": "Address"
   },
   "courses": {
     "title": "Courses",
@@ -69,7 +80,8 @@
     "follow": "Follow ASTRA",
     "taxCode": "Tax code",
     "map": "View map",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "links": "Links"
   },
   "common": {
     "loading": "Loading…",
@@ -80,5 +92,58 @@
     "title": "Page not found",
     "text": "The page you are looking for does not exist or has moved.",
     "home": "Back to home"
+  },
+  "lead": {
+    "cta": "Free consultation",
+    "title": "Book a free consultation",
+    "text": "Leave your details and ASTRA will call you back to suggest a suitable class.",
+    "name": "Full name",
+    "phone": "Phone number",
+    "email": "Email",
+    "course": "Course of interest",
+    "anyCourse": "Not sure yet / need advice",
+    "message": "Message",
+    "submit": "Send",
+    "sending": "Sending…",
+    "thanks": "Thank you! ASTRA will contact you soon.",
+    "failed": "Could not send. Please try again or call our hotline.",
+    "required": "Please enter your name and phone number.",
+    "close": "Close"
+  },
+  "fab": {
+    "map": "Open map",
+    "call": "Call"
+  },
+  "banner": {
+    "label": "About ASTRA",
+    "introLead": "Language Center",
+    "introQuote": "Unlock your future with languages and IT – joyful learning, clear progress.",
+    "planetHint": "Tap the planet to see courses",
+    "planetTitle": "Courses at ASTRA",
+    "newBadge": "Recently added",
+    "newLead": "Programs",
+    "newTitle": "now enrolling",
+    "chipNew": "Now enrolling",
+    "chipFree": "Free consultation",
+    "viewCategory": "View courses",
+    "prev": "Previous",
+    "next": "Next",
+    "english": {
+      "lead": "Programs",
+      "text": "English for every age and goal: preschool, kids, exam preparation and communication."
+    },
+    "chinese": {
+      "lead": "Programs",
+      "text": "Chinese from the basics, with clear pronunciation and easy-to-remember characters."
+    },
+    "computer": {
+      "lead": "Programs",
+      "text": "Computer skills for kids: getting started, safe digital habits and logical thinking."
+    }
+  },
+  "postType": {
+    "activity": "Activity",
+    "event": "Event",
+    "recruitment": "Careers"
   }
 }

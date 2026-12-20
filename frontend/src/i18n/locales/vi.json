@@ -4,7 +4,11 @@
     "courses": "Khóa học",
     "menu": "Mở menu",
     "close": "Đóng menu",
-    "call": "Gọi tư vấn"
+    "call": "Gọi tư vấn",
+    "allCourses": "Tất cả khóa học",
+    "activities": "Hoạt động",
+    "careers": "Tuyển dụng",
+    "contact": "Liên hệ"
   },
   "language": {
     "label": "Ngôn ngữ",
@@ -32,7 +36,14 @@
     "featured": "Khóa học tại ASTRA",
     "featuredText": "Chọn chương trình phù hợp với độ tuổi và mục tiêu của bạn.",
     "seeAll": "Xem tất cả khóa học",
-    "groups": "Nhóm khóa học"
+    "groups": "Nhóm khóa học",
+    "activities": "Hoạt động & sự kiện",
+    "activitiesText": "Những hoạt động gần đây của học viên và giáo viên ASTRA.",
+    "careers": "ASTRA tuyển dụng",
+    "careersText": "Cùng ASTRA đồng hành với học viên. Gửi CV qua email để ứng tuyển.",
+    "contactTitle": "Liên hệ ASTRA",
+    "contactText": "Ghé trung tâm, gọi hotline hoặc để lại thông tin để được tư vấn.",
+    "address": "Địa chỉ"
   },
   "courses": {
     "title": "Khóa học",
@@ -69,7 +80,8 @@
     "follow": "Theo dõi ASTRA",
     "taxCode": "MST",
     "map": "Xem bản đồ",
-    "rights": "Bảo lưu mọi quyền."
+    "rights": "Bảo lưu mọi quyền.",
+    "links": "Liên kết"
   },
   "common": {
     "loading": "Đang tải…",
@@ -80,5 +92,58 @@
     "title": "Không tìm thấy trang",
     "text": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
     "home": "Về trang chủ"
+  },
+  "lead": {
+    "cta": "Tư vấn miễn phí",
+    "title": "Đăng ký tư vấn miễn phí",
+    "text": "Để lại thông tin, ASTRA sẽ gọi lại để tư vấn lộ trình và xếp lớp phù hợp.",
+    "name": "Họ và tên",
+    "phone": "Số điện thoại",
+    "email": "Email",
+    "course": "Khóa học quan tâm",
+    "anyCourse": "Chưa chọn / cần tư vấn",
+    "message": "Lời nhắn",
+    "submit": "Gửi đăng ký",
+    "sending": "Đang gửi…",
+    "thanks": "Cảm ơn bạn! ASTRA sẽ liên hệ sớm nhất.",
+    "failed": "Chưa gửi được. Vui lòng thử lại hoặc gọi hotline.",
+    "required": "Vui lòng nhập họ tên và số điện thoại.",
+    "close": "Đóng"
+  },
+  "fab": {
+    "map": "Xem bản đồ",
+    "call": "Gọi"
+  },
+  "banner": {
+    "label": "Giới thiệu ASTRA",
+    "introLead": "Trung tâm Ngoại ngữ",
+    "introQuote": "Mở khóa tương lai bằng ngoại ngữ và tin học – học vui, tiến bộ rõ ràng.",
+    "planetHint": "Chạm hành tinh để xem khóa học",
+    "planetTitle": "Khóa học tại ASTRA",
+    "newBadge": "Mới cập nhật",
+    "newLead": "Chương trình",
+    "newTitle": "đang tuyển sinh",
+    "chipNew": "Đang tuyển sinh",
+    "chipFree": "Tư vấn miễn phí",
+    "viewCategory": "Xem khóa học",
+    "prev": "Trang trước",
+    "next": "Trang sau",
+    "english": {
+      "lead": "Chương trình",
+      "text": "Tiếng Anh theo từng độ tuổi và mục tiêu: từ mầm non, thiếu nhi đến luyện thi và giao tiếp."
+    },
+    "chinese": {
+      "lead": "Chương trình",
+      "text": "Tiếng Trung từ cơ bản, phát âm chuẩn, học chữ Hán dễ nhớ."
+    },
+    "computer": {
+      "lead": "Chương trình",
+      "text": "Tin học cho thiếu nhi: làm quen máy tính, kỹ năng số an toàn và tư duy logic."
+    }
+  },
+  "postType": {
+    "activity": "Hoạt động",
+    "event": "Sự kiện",
+    "recruitment": "Tuyển dụng"
   }
 }

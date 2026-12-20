@@ -31,9 +31,9 @@ export default function Courses() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8 lg:pt-16">
+    <div className="mx-auto max-w-[1280px] px-6 pt-12 lg:pt-16">
       <header className="max-w-2xl">
-        <h1 className="text-4xl font-extrabold sm:text-5xl">{t("courses.title")}</h1>
+        <h1 className="text-[clamp(24px,3.4vw,40px)] font-bold">{t("courses.title")}</h1>
         <p className="mt-3 text-lg text-navy/70 dark:text-white/70">{t("courses.intro")}</p>
       </header>
 

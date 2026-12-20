@@ -8,6 +8,7 @@ import { PhoneIcon } from "../components/Header";
 import { telHref, useSettings } from "../contexts/SettingsContext";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import { formatDate, formatMoney } from "../utils/format";
+import { useLeadModal } from "../contexts/LeadModalContext";
 
 export default function CourseDetail() {
   const { slug } = useParams();
@@ -55,7 +56,7 @@ export default function CourseDetail() {
   }
 
   return (
-    <article className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8 lg:pt-12">
+    <article className="mx-auto max-w-[1280px] px-6 pt-8 lg:pt-12">
       <Link to="/khoa-hoc" className="inline-flex items-center gap-2 text-sm font-semibold text-navy/70 hover:text-navy dark:text-white/70 dark:hover:text-white">
         <span aria-hidden="true">←</span> {t("course.back")}
       </Link>
@@ -66,7 +67,7 @@ export default function CourseDetail() {
             <CategoryPill category={course.category} />
             {course.age_group && <span className="text-sm font-medium text-navy/60 dark:text-white/60">{t("courses.age", { age: course.age_group })}</span>}
           </div>
-          <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">{course.title}</h1>
+          <h1 className="mt-4 text-[clamp(24px,3.4vw,40px)] font-bold leading-tight">{course.title}</h1>
           {course.summary && <p className="mt-5 text-lg leading-relaxed text-navy/75 dark:text-white/75">{course.summary}</p>}
           {course.locale !== locale && (
             <p className="mt-5 rounded-xl bg-lemon px-4 py-3 text-sm text-navy dark:bg-yellow/15 dark:text-yellow">{t("course.fallback")}</p>
@@ -81,13 +82,13 @@ export default function CourseDetail() {
         <div className="space-y-10">
           {course.description && (
             <section>
-              <h2 className="text-2xl font-bold">{t("course.about")}</h2>
+              <h2 className="text-xl font-bold">{t("course.about")}</h2>
               <p className="mt-4 whitespace-pre-line leading-relaxed text-navy/80 dark:text-white/80">{course.description}</p>
             </section>
           )}
 
           <section>
-            <h2 className="text-2xl font-bold">{t("course.schedules")}</h2>
+            <h2 className="text-xl font-bold">{t("course.schedules")}</h2>
             {schedules.length === 0 ? (
               <p className="mt-4 rounded-2xl border border-dashed border-line px-6 py-8 text-navy/70 dark:border-white/15 dark:text-white/70">{t("course.noSchedules")}</p>
             ) : (
@@ -118,29 +119,33 @@ export default function CourseDetail() {
           </section>
         </div>
 
-        <ContactBox />
+        <ContactBox courseId={course.id} />
       </div>
     </article>
   );
 }
 
-function ContactBox() {
+function ContactBox({ courseId }) {
   const { t } = useTranslation();
+  const openLead = useLeadModal();
   const { hotline, zalo_url: zaloUrl } = useSettings();
 
   return (
-    <aside className="h-fit rounded-3xl bg-navy p-8 text-white lg:sticky lg:top-28">
-      <h2 className="text-2xl font-bold">{t("course.ctaTitle")}</h2>
+    <aside className="h-fit rounded-3xl bg-navy p-8 text-white lg:sticky lg:top-28 dark:bg-night-surface">
+      <h2 className="text-xl font-bold !text-white">{t("course.ctaTitle")}</h2>
       <p className="mt-3 text-white/80">{t("course.ctaText")}</p>
       <div className="mt-6 flex flex-col gap-3">
+        <button type="button" className="btn" onClick={() => openLead(courseId)}>
+          {t("lead.cta")}
+        </button>
         {hotline && (
-          <a href={telHref(hotline)} className="inline-flex items-center justify-center gap-2 rounded-full bg-yellow px-6 py-3 font-bold text-navy transition hover:bg-yellow-dark">
+          <a href={telHref(hotline)} className="btn line !border-white !text-white">
             <PhoneIcon />
             {hotline}
           </a>
         )}
         {zaloUrl && (
-          <a href={zaloUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3 font-semibold transition hover:border-yellow hover:text-yellow">
+          <a href={zaloUrl} target="_blank" rel="noreferrer" className="btn line !border-white/40 !text-white">
             {t("course.zalo")}
           </a>
         )}

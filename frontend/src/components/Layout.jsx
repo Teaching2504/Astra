@@ -2,21 +2,45 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router";
 import Header from "./Header";
 import Footer from "./Footer";
+import FloatingContact from "./FloatingContact";
+import { LeadModalProvider } from "../contexts/LeadModalContext";
+
+const scrollToHash = (hash) => {
+  let tries = 0;
+  const attempt = () => {
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (target) {
+      target.scrollIntoView({ block: "start" });
+    } else if (tries < 20) {
+      tries += 1;
+      setTimeout(attempt, 100);
+    }
+  };
+  attempt();
+};
 
 export default function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const isHome = pathname === "/";
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (hash) {
+      scrollToHash(hash);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
-      <main className="grow">
-        <Outlet />
-      </main>
-      <Footer />
-    </div>
+    <LeadModalProvider>
+      <div className="flex min-h-screen flex-col">
+        <Header />
+        <main className={`grow ${isHome ? "" : "pb-24 pt-[78px]"}`}>
+          <Outlet />
+        </main>
+        <Footer />
+        <FloatingContact />
+      </div>
+    </LeadModalProvider>
   );
 }

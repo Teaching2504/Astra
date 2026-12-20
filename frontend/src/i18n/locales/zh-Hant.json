@@ -4,7 +4,11 @@
     "courses": "課程",
     "menu": "打開選單",
     "close": "關閉選單",
-    "call": "電話諮詢"
+    "call": "電話諮詢",
+    "allCourses": "全部課程",
+    "activities": "活動",
+    "careers": "招聘",
+    "contact": "聯繫我們"
   },
   "language": {
     "label": "語言",
@@ -32,7 +36,14 @@
     "featured": "ASTRA 課程",
     "featuredText": "選擇適合您年齡和目標的課程。",
     "seeAll": "查看全部課程",
-    "groups": "課程分類"
+    "groups": "課程分類",
+    "activities": "活動與事件",
+    "activitiesText": "ASTRA 師生近期的活動。",
+    "careers": "加入 ASTRA",
+    "careersText": "與學員一同成長。請透過電子郵件寄送履歷應徵。",
+    "contactTitle": "聯繫 ASTRA",
+    "contactText": "歡迎來訪、撥打熱線或留下資料取得諮詢。",
+    "address": "地址"
   },
   "courses": {
     "title": "課程",
@@ -69,7 +80,8 @@
     "follow": "關注 ASTRA",
     "taxCode": "統一編號",
     "map": "查看地圖",
-    "rights": "版權所有。"
+    "rights": "版權所有。",
+    "links": "連結"
   },
   "common": {
     "loading": "載入中…",
@@ -80,5 +92,58 @@
     "title": "找不到頁面",
     "text": "您造訪的頁面不存在或已被移動。",
     "home": "返回首頁"
+  },
+  "lead": {
+    "cta": "免費諮詢",
+    "title": "預約免費諮詢",
+    "text": "留下您的資料，ASTRA 將回電為您推薦合適的課程。",
+    "name": "姓名",
+    "phone": "電話號碼",
+    "email": "電子郵件",
+    "course": "感興趣的課程",
+    "anyCourse": "尚未確定 / 需要諮詢",
+    "message": "留言",
+    "submit": "送出",
+    "sending": "正在送出…",
+    "thanks": "謝謝您！ASTRA 將盡快與您聯繫。",
+    "failed": "送出失敗，請重試或撥打熱線。",
+    "required": "請輸入姓名和電話號碼。",
+    "close": "關閉"
+  },
+  "fab": {
+    "map": "查看地圖",
+    "call": "撥打"
+  },
+  "banner": {
+    "label": "ASTRA 介紹",
+    "introLead": "外語中心",
+    "introQuote": "用外語和資訊科技開啟未來——快樂學習，進步看得見。",
+    "planetHint": "點擊星球查看課程",
+    "planetTitle": "ASTRA 課程",
+    "newBadge": "最新上線",
+    "newLead": "課程",
+    "newTitle": "正在招生",
+    "chipNew": "正在招生",
+    "chipFree": "免費諮詢",
+    "viewCategory": "查看課程",
+    "prev": "上一頁",
+    "next": "下一頁",
+    "english": {
+      "lead": "課程",
+      "text": "依年齡與目標設計的英語課程：幼兒、兒童、備考與溝通。"
+    },
+    "chinese": {
+      "lead": "課程",
+      "text": "從零開始學中文，發音標準，漢字易記。"
+    },
+    "computer": {
+      "lead": "課程",
+      "text": "兒童電腦課：認識電腦、安全上網與邏輯思維。"
+    }
+  },
+  "postType": {
+    "activity": "活動",
+    "event": "事件",
+    "recruitment": "招聘"
   }
 }

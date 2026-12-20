@@ -4,7 +4,11 @@
     "courses": "课程",
     "menu": "打开菜单",
     "close": "关闭菜单",
-    "call": "电话咨询"
+    "call": "电话咨询",
+    "allCourses": "全部课程",
+    "activities": "活动",
+    "careers": "招聘",
+    "contact": "联系我们"
   },
   "language": {
     "label": "语言",
@@ -32,7 +36,14 @@
     "featured": "ASTRA 课程",
     "featuredText": "选择适合您年龄和目标的课程。",
     "seeAll": "查看全部课程",
-    "groups": "课程分类"
+    "groups": "课程分类",
+    "activities": "活动与事件",
+    "activitiesText": "ASTRA 师生近期的活动。",
+    "careers": "加入 ASTRA",
+    "careersText": "与学员一同成长。请通过电子邮件发送简历申请。",
+    "contactTitle": "联系 ASTRA",
+    "contactText": "欢迎到访、拨打热线或留下信息获取咨询。",
+    "address": "地址"
   },
   "courses": {
     "title": "课程",
@@ -69,7 +80,8 @@
     "follow": "关注 ASTRA",
     "taxCode": "税号",
     "map": "查看地图",
-    "rights": "版权所有。"
+    "rights": "版权所有。",
+    "links": "链接"
   },
   "common": {
     "loading": "加载中…",
@@ -80,5 +92,58 @@
     "title": "页面不存在",
     "text": "您访问的页面不存在或已被移动。",
     "home": "返回首页"
+  },
+  "lead": {
+    "cta": "免费咨询",
+    "title": "预约免费咨询",
+    "text": "留下您的信息，ASTRA 将回电为您推荐合适的课程。",
+    "name": "姓名",
+    "phone": "电话号码",
+    "email": "电子邮件",
+    "course": "感兴趣的课程",
+    "anyCourse": "尚未确定 / 需要咨询",
+    "message": "留言",
+    "submit": "提交",
+    "sending": "正在提交…",
+    "thanks": "谢谢您！ASTRA 将尽快与您联系。",
+    "failed": "提交失败，请重试或拨打热线。",
+    "required": "请输入姓名和电话号码。",
+    "close": "关闭"
+  },
+  "fab": {
+    "map": "查看地图",
+    "call": "拨打"
+  },
+  "banner": {
+    "label": "ASTRA 介绍",
+    "introLead": "外语中心",
+    "introQuote": "用外语和信息技术开启未来——快乐学习，进步看得见。",
+    "planetHint": "点击星球查看课程",
+    "planetTitle": "ASTRA 课程",
+    "newBadge": "最新上线",
+    "newLead": "课程",
+    "newTitle": "正在招生",
+    "chipNew": "正在招生",
+    "chipFree": "免费咨询",
+    "viewCategory": "查看课程",
+    "prev": "上一页",
+    "next": "下一页",
+    "english": {
+      "lead": "课程",
+      "text": "按年龄和目标设计的英语课程：幼儿、少儿、备考与交际。"
+    },
+    "chinese": {
+      "lead": "课程",
+      "text": "从零开始学中文，发音标准，汉字易记。"
+    },
+    "computer": {
+      "lead": "课程",
+      "text": "少儿电脑课：认识电脑、安全上网与逻辑思维。"
+    }
+  },
+  "postType": {
+    "activity": "活动",
+    "event": "事件",
+    "recruitment": "招聘"
   }
 }
