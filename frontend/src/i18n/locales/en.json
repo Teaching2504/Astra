@@ -368,19 +368,19 @@
       "book": "Book a visit",
       "dusk": {
         "title": "As the sun sets",
-        "text": "After school and after work, learners come to ASTRA for IELTS, APTIS ESOL and Chinese classes."
+        "text": "Sunset paints the facade orange. Every star a learner collects, for good results or for a kind gesture, can be exchanged for a gift."
       },
       "night": {
         "title": "ASTRA lights up",
-        "text": "The street is dark but our classrooms still glow. See you at ASTRA!"
+        "text": "The street lights up and the ASTRA sign glows on N1 Street, Tran Bien Ward. Drop by ASTRA for advice on the learning path that suits you."
       },
       "morning": {
         "title": "Morning at ASTRA",
-        "text": "The sun is up and young learners arrive for English, Chinese and computer classes, full of energy."
+        "text": "Early sunlight touches the ASTRA dome. Inside, the Lego tables are ready for young learners of English, Chinese and computing."
       },
       "noon": {
         "title": "A sunny afternoon",
-        "text": "Classrooms use 65-inch interactive screens, and the ASTRA library holds over 2,000 foreign-language books."
+        "text": "The sun climbs high. In class, 65-inch interactive screens bring lessons to life; in the library, over 2,000 foreign-language books are waiting to be opened."
       }
     }
   }
