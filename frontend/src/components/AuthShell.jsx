@@ -10,7 +10,7 @@ import stars from "../assets/astra/stars.svg";
 
 export const safeNext = (value) => (value && value.startsWith("/") && !value.startsWith("//") ? value : "/");
 
-export default function AuthShell({ title, text, children }) {
+export default function AuthShell({ title, text, children, quote = true }) {
   const { t } = useTranslation();
 
   return (
@@ -36,11 +36,13 @@ export default function AuthShell({ title, text, children }) {
           {children}
         </div>
 
-        <blockquote className="pointer-events-auto mt-4 w-full max-w-[27rem] rounded-e-2xl border-s-4 border-yellow bg-white/85 py-3 pe-4 ps-5 text-[12px] leading-relaxed backdrop-blur-sm lg:bg-transparent lg:py-0 lg:pe-0 lg:backdrop-blur-none dark:bg-night-surface/70 lg:dark:bg-transparent">
-          <p>{t("auth.quoteIntro")}</p>
-          <p className="my-1 font-display text-[14px] font-bold text-navy dark:text-yellow">“Astra inclinant, sed non obligant”</p>
-          <p>{t("auth.quoteText")}</p>
-        </blockquote>
+        {quote && (
+          <blockquote className="pointer-events-auto mt-4 w-full max-w-[27rem] rounded-e-2xl border-s-4 border-yellow bg-white/85 py-3 pe-4 ps-5 text-[12px] leading-relaxed backdrop-blur-sm lg:bg-transparent lg:py-0 lg:pe-0 lg:backdrop-blur-none dark:bg-night-surface/70 lg:dark:bg-transparent">
+            <p>{t("auth.quoteIntro")}</p>
+            <p className="my-1 font-display text-[14px] font-bold text-navy dark:text-yellow">“Astra inclinant, sed non obligant”</p>
+            <p>{t("auth.quoteText")}</p>
+          </blockquote>
+        )}
       </main>
     </div>
   );

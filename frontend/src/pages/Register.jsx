@@ -62,7 +62,7 @@ export default function Register() {
   const sending = status.state === "sending";
 
   return (
-    <AuthShell title={t("auth.registerTitle")} text={t("auth.registerText")}>
+    <AuthShell title={t("auth.registerTitle")} text={t("auth.registerText")} quote={false}>
       <form onSubmit={submit} noValidate className="mt-7 grid gap-4">
         <AuthField label={t("auth.fullName")} name="full_name" error={error("full_name")}>
           <input {...inputProps("full_name")} autoComplete="name" maxLength={100} autoFocus />
