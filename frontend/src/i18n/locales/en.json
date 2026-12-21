@@ -120,24 +120,31 @@
     "planetHint": "Tap to explore",
     "planetTitle": "Choose your star",
     "newBadge": "Newest",
-    "newLead": "Programs",
-    "newTitle": "now enrolling",
-    "chipNew": "Now enrolling",
-    "chipFree": "Free consultation",
-    "viewCategory": "View courses",
+    "newLead": "Our newest",
+    "newTitle": "courses",
     "prev": "Previous",
     "next": "Next",
     "english": {
-      "lead": "Programs",
-      "text": "English for every age and goal: preschool, kids, exam preparation and communication."
+      "lead": "Courses in",
+      "text": "From preschool to IELTS, every pathway fits the learner’s age and goals.",
+      "primary": "Choose a course",
+      "chip1": "From preschool to IELTS",
+      "chip2": "A pathway for every age"
     },
     "chinese": {
-      "lead": "Programs",
-      "text": "Chinese from the basics, with clear pronunciation and easy-to-remember characters."
+      "lead": "Courses in",
+      "text": "Games, stories and character writing help children remember longer and speak up from the very first lessons.",
+      "primary": "View courses",
+      "secondary": "Free trial class",
+      "chip1": "Learning through play",
+      "chip2": "Writing Chinese characters"
     },
     "computer": {
-      "lead": "Programs",
-      "text": "Computer skills for kids: getting started, safe digital habits and logical thinking."
+      "lead": "Courses in",
+      "text": "Master computers and office skills with hands-on practice and a teacher at your side.",
+      "primary": "Ask for start dates",
+      "chip1": "Hands-on at the computer",
+      "chip2": "Teacher at your side"
     },
     "latin": "In Latin, ASTRA means “the stars”, inspired by the proverb",
     "mottoText": "The stars may influence us, but they do not decide our destiny.",
@@ -154,7 +161,10 @@
       "communication": "Speaking",
       "chinese": "Chinese",
       "computer": "Computing"
-    }
+    },
+    "viewCourse": "View {{title}}",
+    "reserve": "Reserve a seat",
+    "dustHint": "Move your mouse to brush away the stardust"
   },
   "postType": {
     "activity": "Activity",

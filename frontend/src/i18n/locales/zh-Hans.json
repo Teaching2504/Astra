@@ -120,24 +120,31 @@
     "planetHint": "点击探索",
     "planetTitle": "选择你的星星",
     "newBadge": "最新",
-    "newLead": "课程",
-    "newTitle": "正在招生",
-    "chipNew": "正在招生",
-    "chipFree": "免费咨询",
-    "viewCategory": "查看课程",
+    "newLead": "最新",
+    "newTitle": "课程",
     "prev": "上一页",
     "next": "下一页",
     "english": {
       "lead": "课程",
-      "text": "按年龄和目标设计的英语课程：幼儿、少儿、备考与交际。"
+      "text": "从幼儿到雅思，每条学习路线都贴合学员的年龄与目标。",
+      "primary": "选择课程",
+      "chip1": "从幼儿到雅思",
+      "chip2": "每个年龄一条路线"
     },
     "chinese": {
       "lead": "课程",
-      "text": "从零开始学中文，发音标准，汉字易记。"
+      "text": "通过游戏、讲故事和练写汉字，让孩子记得牢，从第一节课起就敢开口。",
+      "primary": "查看课程",
+      "secondary": "预约试听",
+      "chip1": "寓教于乐",
+      "chip2": "练写汉字"
     },
     "computer": {
       "lead": "课程",
-      "text": "少儿电脑课：认识电脑、安全上网与逻辑思维。"
+      "text": "熟练操作电脑与办公软件，上机实操，老师全程陪练。",
+      "primary": "咨询开课时间",
+      "chip1": "上机实操",
+      "chip2": "老师陪练"
     },
     "latin": "在拉丁语中，ASTRA 意为“群星”，灵感源自一句谚语",
     "mottoText": "星辰可以影响我们，但不能决定我们的命运。",
@@ -154,7 +161,10 @@
       "communication": "口语交际",
       "chinese": "中文",
       "computer": "信息技术"
-    }
+    },
+    "viewCourse": "查看{{title}}",
+    "reserve": "预留名额",
+    "dustHint": "移动鼠标，拂去星尘"
   },
   "postType": {
     "activity": "活动",

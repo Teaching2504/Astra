@@ -120,24 +120,31 @@
     "planetHint": "Bấm để khám phá",
     "planetTitle": "Chọn ngôi sao của bạn",
     "newBadge": "Mới nhất",
-    "newLead": "Chương trình",
-    "newTitle": "đang tuyển sinh",
-    "chipNew": "Đang tuyển sinh",
-    "chipFree": "Tư vấn miễn phí",
-    "viewCategory": "Xem khóa học",
+    "newLead": "Các khóa học",
+    "newTitle": "mới",
     "prev": "Trang trước",
     "next": "Trang sau",
     "english": {
-      "lead": "Chương trình",
-      "text": "Tiếng Anh theo từng độ tuổi và mục tiêu: từ mầm non, thiếu nhi đến luyện thi và giao tiếp."
+      "lead": "Khóa học",
+      "text": "Từ mầm non đến IELTS, mỗi lộ trình phù hợp từng độ tuổi và mục tiêu của học viên.",
+      "primary": "Chọn khóa học",
+      "chip1": "Từ mầm non đến IELTS",
+      "chip2": "Mỗi độ tuổi một lộ trình"
     },
     "chinese": {
-      "lead": "Chương trình",
-      "text": "Tiếng Trung từ cơ bản, phát âm chuẩn, học chữ Hán dễ nhớ."
+      "lead": "Khóa học",
+      "text": "Học qua trò chơi, kể chuyện và tập viết chữ Hán để trẻ nhớ lâu, dám nói ngay từ những buổi đầu.",
+      "primary": "Xem khóa học",
+      "secondary": "Học thử",
+      "chip1": "Học qua trò chơi",
+      "chip2": "Tập viết chữ Hán"
     },
     "computer": {
-      "lead": "Chương trình",
-      "text": "Tin học cho thiếu nhi: làm quen máy tính, kỹ năng số an toàn và tư duy logic."
+      "lead": "Khóa học",
+      "text": "Vững thao tác máy tính và tin học văn phòng, thực hành trực tiếp trên máy với giáo viên kèm.",
+      "primary": "Hỏi lịch khai giảng",
+      "chip1": "Thực hành trực tiếp trên máy",
+      "chip2": "Giáo viên kèm"
     },
     "latin": "Trong tiếng Latin, ASTRA có nghĩa là “những vì sao”, lấy cảm hứng từ câu ngạn ngữ",
     "mottoText": "Những vì sao có thể ảnh hưởng, nhưng không quyết định số phận của chúng ta.",
@@ -154,7 +161,10 @@
       "communication": "Giao tiếp",
       "chinese": "Tiếng Hoa",
       "computer": "Tin học"
-    }
+    },
+    "viewCourse": "Xem {{title}}",
+    "reserve": "Giữ chỗ",
+    "dustHint": "Rê chuột để phủi bụi sao"
   },
   "postType": {
     "activity": "Hoạt động",

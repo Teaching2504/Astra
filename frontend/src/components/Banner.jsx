@@ -2,18 +2,22 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import Cosmos from "./Cosmos";
-import girl from "../assets/astra/girl.webp";
+import StardustPhoto from "./StardustPhoto";
 import ufoAstronaut from "../assets/astra/ufo-astronaut.svg";
 import nihao from "../assets/astra/nihao.svg";
+import hi from "../assets/astra/hi.svg";
 import computerKid from "../assets/astra/computer-kid.webp";
+import playtime from "../assets/astra/students-1.jpg";
+import reading from "../assets/astra/students-2.jpg";
+import teens from "../assets/astra/students-3.jpg";
 import { useLeadModal } from "../contexts/LeadModalContext";
 
 const DURATION = 6500;
 
 const CATEGORY_SLIDES = [
-  { category: "english", glyph: "A+", art: girl },
-  { category: "chinese", glyph: "中文", badge: nihao },
-  { category: "computer", glyph: "</>", image: computerKid },
+  { category: "english", photo: teens, badge: hi, badgeAt: "tl", extra: "ielts" },
+  { category: "chinese", photo: reading, badge: nihao, badgeAt: "tr", extra: "trial" },
+  { category: "computer", photo: computerKid, badge: ufoAstronaut, badgeAt: "br", primary: "lead" },
 ];
 
 const CONSTELLATION = [
@@ -336,66 +340,95 @@ export default function Banner({ courses }) {
           {planetOpen && <PlanetInfo courses={newest.concat(courses.filter((course) => !newest.includes(course)))} onClose={() => setPlanetOpen(false)} />}
         </div>
 
-        {newest.length > 0 && (
-          <div className="slide" {...slideProps(position++)}>
-            <div className="slide-wrap">
-              <div>
-                <h2 className="mb-5 text-[clamp(26px,3.5vw,46px)] font-medium">
-                  {t("banner.newLead")}
-                  <b className="block text-[1.2em] font-bold">{t("banner.newTitle")}</b>
-                </h2>
-                <div className="newlist">
-                  {newest.map((course) => (
-                    <Link key={course.id} to={`/khoa-hoc/${course.slug}`}>
-                      {course.title}
-                      <small>{course.age_group ? t("courses.age", { age: course.age_group }) : t(`category.${course.category}`)}</small>
-                    </Link>
-                  ))}
+        {newest.length > 0 &&
+          (() => {
+            const slot = position++;
+            return (
+              <div className="slide" {...slideProps(slot)}>
+                <div className="slide-wrap">
+                  <div>
+                    <h2 className="mb-5 text-[clamp(30px,4.2vw,58px)] font-bold leading-[1.1]">
+                      {t("banner.newLead")} <span className="block">{t("banner.newTitle")}</span>
+                    </h2>
+                    <div className="newlist">
+                      {newest.map((course) => (
+                        <Link key={course.id} to={`/khoa-hoc/${course.slug}`}>
+                          {course.title}
+                          <small>{course.summary || (course.age_group ? t("courses.age", { age: course.age_group }) : t(`category.${course.category}`))}</small>
+                        </Link>
+                      ))}
+                    </div>
+                    <div className="flex flex-wrap gap-3">
+                      <Link to={`/khoa-hoc/${newest[0].slug}`} className="btn">
+                        {t("banner.viewCourse", { title: newest[0].title })}
+                      </Link>
+                      <button type="button" className="btn line" onClick={() => openLead(newest[0].id)}>
+                        {t("banner.reserve")}
+                      </button>
+                    </div>
+                  </div>
+                  <Composition photo={playtime} active={index === slot} hint={t("banner.dustHint")} chips={newest.slice(0, 2).map((course) => course.title)} />
                 </div>
-                <Link to="/khoa-hoc" className="btn">
-                  {t("home.seeAll")}
-                </Link>
               </div>
-              <Composition art={ufoAstronaut} chips={[t("banner.chipNew"), t("banner.chipFree")]} />
-            </div>
-          </div>
-        )}
+            );
+          })()}
 
-        {categorySlides.map((slide) => (
-          <div key={slide.category} className="slide" {...slideProps(position++)}>
-            <div className="slide-wrap">
-              <div>
-                <h2 className="mb-5 text-[clamp(26px,3.5vw,46px)] font-medium">
-                  {t(`banner.${slide.category}.lead`)}
-                  <b className="block text-[1.2em] font-bold">{t(`category.${slide.category}`)}</b>
-                </h2>
-                <p>{t(`banner.${slide.category}.text`)}</p>
-                {slide.courses.length > 0 && (
-                  <ul className="tags">
-                    {slide.courses.slice(0, 5).map((course) => (
-                      <li key={course.id}>{course.title}</li>
-                    ))}
-                  </ul>
-                )}
-                <div className="flex flex-wrap gap-3">
-                  <Link to={`/khoa-hoc?category=${slide.category}`} className="btn">
-                    {t("banner.viewCategory")}
-                  </Link>
-                  <button type="button" className="btn line" onClick={() => openLead()}>
-                    {t("lead.cta")}
-                  </button>
+        {categorySlides.map((slide) => {
+          const slot = position++;
+          const key = `banner.${slide.category}`;
+          const ielts = slide.extra === "ielts" && slide.courses.find((course) => course.slug === "ielts");
+          return (
+            <div key={slide.category} className="slide" {...slideProps(slot)}>
+              <div className="slide-wrap">
+                <div>
+                  <h2 className="mb-5 text-[clamp(26px,3.5vw,46px)] font-medium">
+                    {t(`${key}.lead`)}
+                    <b className="block text-[1.4em] font-bold leading-[1.1]">{t(`category.${slide.category}`)}</b>
+                  </h2>
+                  <p>{t(`${key}.text`)}</p>
+                  {slide.courses.length > 1 && (
+                    <ul className="tags">
+                      {slide.courses.slice(0, 8).map((course) => (
+                        <li key={course.id}>
+                          <Link to={`/khoa-hoc/${course.slug}`}>{course.title}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <div className="flex flex-wrap gap-3">
+                    {slide.primary === "lead" ? (
+                      <button type="button" className="btn" onClick={() => openLead(slide.courses[0]?.id || "")}>
+                        {t(`${key}.primary`)}
+                      </button>
+                    ) : (
+                      <Link to={`/khoa-hoc?category=${slide.category}`} className="btn">
+                        {t(`${key}.primary`)}
+                      </Link>
+                    )}
+                    {ielts && (
+                      <Link to={`/khoa-hoc/${ielts.slug}`} className="btn line">
+                        {ielts.title}
+                      </Link>
+                    )}
+                    {slide.extra === "trial" && (
+                      <button type="button" className="btn line" onClick={() => openLead(slide.courses[0]?.id || "")}>
+                        {t(`${key}.secondary`)}
+                      </button>
+                    )}
+                  </div>
                 </div>
+                <Composition
+                  photo={slide.photo}
+                  active={index === slot}
+                  hint={t("banner.dustHint")}
+                  badge={slide.badge}
+                  badgeAt={slide.badgeAt}
+                  chips={[t(`${key}.chip1`), t(`${key}.chip2`)]}
+                />
               </div>
-              <Composition
-                glyph={slide.glyph}
-                art={slide.art}
-                badge={slide.badge}
-                image={slide.courses.find((course) => course.cover_image)?.cover_image || slide.image}
-                chips={slide.courses.slice(0, 2).map((course) => course.title)}
-              />
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       <div className="ctrl">
@@ -427,18 +460,14 @@ export default function Banner({ courses }) {
   );
 }
 
-function Composition({ glyph, image, art, badge, chips = [] }) {
+function Composition({ photo, active, hint, badge, badgeAt = "tl", chips = [] }) {
   return (
     <div className="ph" aria-hidden="true">
       <span className="blob" />
       <span className="ring" />
-      {art ? (
-        <img src={art} alt="" className="art" />
-      ) : (
-        <div className="pic bg-gradient-to-br from-sky via-white to-lavender">{image ? <img src={image} alt="" /> : <span className="glyph">{glyph}</span>}</div>
-      )}
-      {badge && <img src={badge} alt="" className="badge" />}
       <span className="sparkle" />
+      <StardustPhoto src={photo} active={active} hint={hint} />
+      {badge && <img src={badge} alt="" className={`badge ${badgeAt}`} />}
       {chips[0] && (
         <span className="chip c1">
           <i>★</i>
