@@ -441,7 +441,6 @@ h1, h2, h3 {
 
 .ph .badge.tl { left: -4%; top: 0; }
 .ph .badge.tr { right: -6%; top: 0; }
-.ph .badge.br { right: 6%; bottom: 8%; width: 34%; }
 
 .ph .chip {
   position: absolute;
@@ -777,14 +776,6 @@ h1, h2, h3 {
 
 .slide.cosmic .mission span {
   color: var(--color-yellow);
-}
-
-.btn.line.dotted::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
 }
 
 .pinfo {

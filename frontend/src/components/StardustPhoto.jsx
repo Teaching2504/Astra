@@ -80,28 +80,28 @@ export default function StardustPhoto({ src, active, hint }) {
       ctx.clearRect(0, 0, w, h);
 
       if (photo.complete && photo.naturalWidth) {
-        ctx.filter = "blur(8px) saturate(0.35) brightness(1.1)";
+        ctx.filter = "blur(5px) saturate(0.6) brightness(1.05)";
         drawCover();
         ctx.filter = "none";
       }
 
       const dark = document.documentElement.classList.contains("dark");
       const veil = ctx.createLinearGradient(0, 0, w, h);
-      veil.addColorStop(0, dark ? "rgba(16, 31, 107, 0.82)" : "rgba(217, 230, 250, 0.8)");
-      veil.addColorStop(1, dark ? "rgba(11, 22, 80, 0.86)" : "rgba(230, 222, 248, 0.84)");
+      veil.addColorStop(0, dark ? "rgba(16, 31, 107, 0.5)" : "rgba(217, 230, 250, 0.45)");
+      veil.addColorStop(1, dark ? "rgba(11, 22, 80, 0.55)" : "rgba(230, 222, 248, 0.5)");
       ctx.fillStyle = veil;
       ctx.fillRect(0, 0, w, h);
 
       const colors = palette();
-      const specks = Math.round((w * h) / 650);
+      const specks = Math.round((w * h) / 1600);
       for (let i = 0; i < specks; i += 1) {
-        ctx.globalAlpha = 0.35 + Math.random() * 0.65;
+        ctx.globalAlpha = 0.25 + Math.random() * 0.5;
         ctx.fillStyle = pick(colors);
         ctx.beginPath();
         ctx.arc(Math.random() * w, Math.random() * h, 0.3 + Math.random() * 1.3, 0, Math.PI * 2);
         ctx.fill();
       }
-      for (let i = 0; i < specks / 45; i += 1) {
+      for (let i = 0; i < specks / 30; i += 1) {
         ctx.globalAlpha = 0.6 + Math.random() * 0.4;
         ctx.fillStyle = Math.random() < 0.5 ? "#ffffff" : "#ffca00";
         starPath(ctx, Math.random() * w, Math.random() * h, 2.5 + Math.random() * 3.5);
@@ -181,7 +181,7 @@ export default function StardustPhoto({ src, active, hint }) {
       } else {
         puff(x, y, r);
       }
-      scatter(x, y, r * 0.9, 3, 1.4);
+      scatter(x, y, r * 0.9, 2, 1.2);
       last = { x, y };
     }
 
@@ -203,7 +203,7 @@ export default function StardustPhoto({ src, active, hint }) {
       done = true;
       clearTimeout(timer);
       frame.classList.add("is-clear");
-      scatter(w / 2, h / 2, Math.max(w, h), 90, 1.8);
+      scatter(w / 2, h / 2, Math.max(w, h), 50, 1.6);
     }
 
     function onMove(event) {

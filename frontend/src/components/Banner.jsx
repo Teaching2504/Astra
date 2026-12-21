@@ -3,7 +3,6 @@ import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import Cosmos from "./Cosmos";
 import StardustPhoto from "./StardustPhoto";
-import ufoAstronaut from "../assets/astra/ufo-astronaut.svg";
 import nihao from "../assets/astra/nihao.svg";
 import hi from "../assets/astra/hi.svg";
 import computerKid from "../assets/astra/computer-kid.webp";
@@ -17,7 +16,7 @@ const DURATION = 6500;
 const CATEGORY_SLIDES = [
   { category: "english", photo: teens, badge: hi, badgeAt: "tl", extra: "ielts" },
   { category: "chinese", photo: reading, badge: nihao, badgeAt: "tr", extra: "trial" },
-  { category: "computer", photo: computerKid, badge: ufoAstronaut, badgeAt: "br", primary: "lead" },
+  { category: "computer", photo: computerKid, primary: "lead" },
 ];
 
 const CONSTELLATION = [
@@ -324,7 +323,7 @@ export default function Banner({ courses }) {
                 <Link to="/#ve-astra" className="btn">
                   {t("banner.about")}
                 </Link>
-                <button type="button" className="btn line dotted" onClick={() => openLead()}>
+                <button type="button" className="btn line" onClick={() => openLead()}>
                   {t("banner.consult")}
                 </button>
               </div>
