@@ -390,5 +390,22 @@
         "text": "The sun climbs high. In class, 65-inch interactive screens bring lessons to life; in the library, over 2,000 foreign-language books are waiting to be opened."
       }
     }
+  },
+  "chat": {
+    "open": "Ask the ASTRA assistant",
+    "close": "Close the chat",
+    "title": "ASTRA assistant",
+    "subtitle": "Quick answers about courses, start dates and fees",
+    "greeting": "Hello! I'm ASTRA's AI assistant.\nWhich course would you like to know about?",
+    "suggestions": [
+      "Which English courses do you offer?",
+      "When do the next classes start?",
+      "Where is the center?"
+    ],
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "typing": "The assistant is replying…",
+    "error": "No reply yet. Please try again later.",
+    "note": "The AI assistant can make mistakes; please confirm with ASTRA."
   }
 }

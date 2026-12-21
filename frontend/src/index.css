@@ -3857,3 +3857,9 @@ a.astra-scene-line {
   clear: both;
 }
 
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}

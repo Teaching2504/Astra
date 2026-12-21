@@ -390,5 +390,22 @@
         "text": "Nắng lên cao. Trong lớp, màn hình tương tác 65 inch làm giờ học thêm sinh động; ở thư viện, hơn 2000 đầu sách ngoại văn đang chờ được mở ra."
       }
     }
+  },
+  "chat": {
+    "open": "Hỏi trợ lý ASTRA",
+    "close": "Đóng khung trò chuyện",
+    "title": "Trợ lý ASTRA",
+    "subtitle": "Hỏi nhanh về khóa học, lịch khai giảng, học phí",
+    "greeting": "Xin chào! Mình là trợ lý AI của ASTRA.\nBạn muốn tìm hiểu khóa học nào?",
+    "suggestions": [
+      "Có những khóa tiếng Anh nào?",
+      "Lịch khai giảng sắp tới?",
+      "Trung tâm ở đâu?"
+    ],
+    "placeholder": "Nhập câu hỏi của bạn…",
+    "send": "Gửi",
+    "typing": "Trợ lý đang trả lời…",
+    "error": "Chưa nhận được trả lời. Vui lòng thử lại sau.",
+    "note": "Trợ lý AI có thể nhầm, hãy xác nhận lại với ASTRA."
   }
 }

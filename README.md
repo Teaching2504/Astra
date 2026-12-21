@@ -12,7 +12,7 @@ Dự án thực tập (10 tuần, 05/10/2026 – 13/12/2026), Khoa Công nghệ 
 | 2 | API Rails `/api/v1`: khóa học, lịch khai giảng, bài viết, tìm kiếm, cài đặt, biểu mẫu tư vấn (kiểm tra dữ liệu, giới hạn số lần gửi) | ✅ Xong |
 | 3 | Trang quản trị `/admin` (ActiveAdmin + Devise), giao diện theo màu ASTRA, chế độ Sáng/Tối | ✅ Xong |
 | 4 | Frontend React + Vite: trang chủ, danh sách khóa học (lọc nhóm, tìm kiếm, tải thêm), chi tiết khóa học + lịch khai giảng, bài viết, tìm kiếm, đăng nhập / đăng ký người dùng (`/dang-nhap`, `/dang-ky`, chế độ khách), 3 ngôn ngữ, Sáng/Tối | 🚧 Đang làm (xong phần khóa học) |
-| 5 | Chatbot AI (`POST /api/v1/chat`), hiệu ứng GSAP / Three.js | ⏳ Chưa làm |
+| 5 | Chatbot AI (`POST /api/v1/chat`, gọi Claude qua Rails, khung chat trên website); hiệu ứng GSAP / Three.js | 🚧 Xong chatbot, chưa làm GSAP / Three.js |
 
 ## Sơ đồ kiến trúc
 
@@ -48,8 +48,9 @@ astra/
 │   │   │   └── stylesheets/     # active_admin.css – giao diện admin (Tailwind, sáng/tối)
 │   │   ├── controllers/
 │   │   │   ├── admin/           # Tải ảnh cho trình soạn thảo (chỉ quản trị viên)
-│   │   │   └── api/v1/          # Endpoint công khai: courses, posts, search, settings, leads, auth
+│   │   │   └── api/v1/          # Endpoint công khai: courses, posts, search, settings, leads, chat, auth
 │   │   ├── helpers/             # rich_text_helper (lọc HTML bài viết), admin_helper
+│   │   ├── services/            # chat_assistant.rb – gọi Claude, ghép dữ liệu khóa học và cài đặt vào lời nhắc
 │   │   ├── models/              # Course, Post, *Translation, CourseSchedule, Lead, Setting, User, UserSession
 │   │   └── views/
 │   │       ├── active_admin/    # Trang đăng nhập admin, thẻ <head> admin
@@ -98,40 +99,116 @@ Quy ước: trang trong `pages/` chỉ lấy dữ liệu và ghép các khối; 
 
 ## Cài đặt và chạy
 
-### Yêu cầu
+Làm theo thứ tự dưới đây là chạy được website **có sẵn dữ liệu mẫu và ảnh bìa** trên máy của bạn.
 
-- Ruby 4.0 (Windows: RubyInstaller kèm Devkit), Bundler
-- MySQL 8+ đang chạy
-- Node.js 20+ và npm
+### Bước 1. Cài phần mềm cần có
 
-### Backend
+| Phần mềm | Phiên bản | Ghi chú |
+|---|---|---|
+| Git | bất kỳ | Để tải mã nguồn |
+| Ruby | 4.0.10 (xem `backend/.ruby-version`) | Windows: cài **RubyInstaller bản có Devkit** |
+| Bundler | đi kèm Ruby | Kiểm tra: `bundle -v` |
+| MySQL | 8 trở lên | Phải **đang chạy** (Windows: dịch vụ `MySQL80` trong Services) |
+| Node.js | 20 trở lên, kèm npm | Kiểm tra: `node -v` |
+
+### Bước 2. Tải mã nguồn
+
+```bash
+git clone https://github.com/Teaching2504/Astra.git
+cd Astra
+```
+
+### Bước 3. Tạo file `backend/.env`
+
+File này chứa mật khẩu nên **không** có trên Git, mỗi máy tự tạo từ file mẫu:
 
 ```bash
 cd backend
-cp .env.example .env          # rồi điền thông tin (xem bảng dưới)
-bundle install
-npm install                   # Tailwind cho giao diện admin
-npm run build:css             # Tailwind cho admin + chép CKEditor 5 vào app/assets/builds
+cp .env.example .env          # Windows (cmd/PowerShell): copy .env.example .env
+```
+
+Mở `backend/.env` và điền:
+
+| Biến | Ý nghĩa | Ví dụ |
+|---|---|---|
+| `DB_USERNAME`, `DB_PASSWORD`, `DB_HOST` | Tài khoản MySQL trên máy bạn | `root`, mật khẩu MySQL của bạn, `127.0.0.1` |
+| `MYSQL_DLL_DIR` | (Chỉ Windows) thư mục chứa `libmysql.dll` | `C:/Program Files/MySQL/MySQL Server 8.0/lib` |
+| `CORS_ORIGINS` | Tên miền frontend được gọi API, cách nhau dấu phẩy | `http://localhost:5173` |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Tài khoản quản trị được tạo khi chạy `db:seed` (mật khẩu 12–128 ký tự) | `admin@example.com` |
+| `FRONTEND_URL` | Địa chỉ nút "Về trang chủ website" ở trang đăng nhập admin | `http://localhost:5173` |
+| `ANTHROPIC_API_KEY` | Khóa API Claude cho chatbot (tạo ở Claude Console). Để trống thì chatbot trả `503`, phần còn lại vẫn chạy | `sk-ant-...` |
+
+Ví dụ một file `backend/.env` hoàn chỉnh (giá trị chỉ để minh họa, hãy thay bằng thông tin của máy bạn và **không** đưa file này lên Git):
+
+```dotenv
+DB_USERNAME=root
+DB_PASSWORD=mat_khau_mysql_cua_ban
+DB_HOST=127.0.0.1
+MYSQL_DLL_DIR=C:/Program Files/MySQL/MySQL Server 8.0/lib
+
+CORS_ORIGINS=http://localhost:5173
+FRONTEND_URL=http://localhost:5173
+
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=DoiMatKhauNay@2026
+
+ANTHROPIC_API_KEY=
+```
+
+`MYSQL_DLL_DIR` chỉ cần trên Windows: đó là thư mục chứa `libmysql.dll`. Trên macOS và Linux thì bỏ dòng này. `ADMIN_PASSWORD` phải dài 12–128 ký tự.
+
+### Bước 4. Chạy backend (cửa sổ terminal thứ nhất)
+
+```bash
+cd backend
+bundle install                # Cài gem Ruby
+npm install                   # Cài Tailwind và CKEditor cho trang admin
+npm run build:css             # Tạo CSS admin + chép CKEditor 5 vào app/assets/builds
 bin/rails db:create db:migrate db:seed
 bin/rails server              # http://localhost:3000
 ```
 
-Biến môi trường trong `backend/.env` (file này **không** đưa lên Git):
+`db:seed` nhập dữ liệu mẫu từ `backend/db/seeds/`: 8 khóa học (tiếng Anh, tiếng Trung, tin học) kèm nội dung tiếng Việt (một số khóa có thêm bản tiếng Anh, tiếng Trung), lịch khai giảng và học phí, 6 bài viết (hoạt động, tuyển dụng), thông tin chung của trung tâm, ảnh bìa (`backend/db/seeds/images/`) và tài khoản quản trị. Chạy lại `db:seed` nhiều lần không tạo bản trùng.
 
-| Biến | Ý nghĩa |
-|---|---|
-| `DB_USERNAME`, `DB_PASSWORD`, `DB_HOST` | Kết nối MySQL |
-| `MYSQL_DLL_DIR` | (Chỉ Windows) thư mục chứa `libmysql.dll` |
-| `CORS_ORIGINS` | Các tên miền frontend được gọi API, cách nhau bằng dấu phẩy, ví dụ `http://localhost:5173` |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Tài khoản quản trị tạo khi chạy `db:seed` (mật khẩu 12–128 ký tự) |
+Trên Windows, lệnh `bin/rails` có thể phải gõ là `ruby bin/rails`.
 
-### Frontend
+### Bước 5. Chạy frontend (cửa sổ terminal thứ hai)
 
 ```bash
 cd frontend
 npm install
 npm run dev                   # http://localhost:5173 (gọi API qua /api/v1 → localhost:3000)
 ```
+
+### Bước 6. Mở website
+
+| Địa chỉ | Nội dung |
+|---|---|
+| <http://localhost:5173> | Website ASTRA |
+| <http://localhost:3000/admin> | Trang quản trị, đăng nhập bằng `ADMIN_EMAIL` / `ADMIN_PASSWORD` trong `.env` |
+| <http://localhost:3000/api/v1/courses> | Thử API, phải thấy danh sách khóa học dạng JSON |
+
+Những lần sau chỉ cần bật MySQL, rồi chạy `bin/rails server` trong `backend` và `npm run dev` trong `frontend`.
+
+### Dữ liệu nào có khi clone về
+
+| Có sẵn trong Git | Không có trong Git |
+|---|---|
+| Mã nguồn, migration, dữ liệu mẫu (seed), ảnh bìa mẫu | `backend/.env`, `backend/config/master.key` (bí mật, mỗi máy tự tạo) |
+| | Nội dung thêm hoặc sửa qua `/admin` (nằm trong MySQL của máy đã nhập) |
+| | Ảnh tải lên qua `/admin` (`backend/storage/`) |
+
+### Lỗi thường gặp
+
+| Lỗi | Cách sửa |
+|---|---|
+| `Access denied for user 'root'` | Sai `DB_USERNAME` / `DB_PASSWORD` trong `backend/.env` |
+| `Can't connect to MySQL server` | MySQL chưa chạy, hoặc `DB_HOST` sai |
+| Windows: lỗi nạp `mysql2` / thiếu `libmysql.dll` | Đặt `MYSQL_DLL_DIR` trỏ đúng thư mục chứa `libmysql.dll` |
+| `Admin user: skipped` khi chạy seed | Chưa điền `ADMIN_EMAIL` / `ADMIN_PASSWORD`, điền xong chạy lại `bin/rails db:seed` |
+| Trang admin không có màu, thiếu trình soạn thảo | Chưa chạy `npm install` và `npm run build:css` trong `backend` |
+| Website hiện nhưng không có khóa học | Backend chưa chạy ở cổng 3000, hoặc chưa chạy `db:seed` |
+| Cổng 3000 hoặc 5173 đang bận | Tắt cửa sổ server cũ đang chạy rồi chạy lại |
 
 Trang hiện có:
 
@@ -174,6 +251,7 @@ bin/rubocop
 | GET | `/search` | Tìm khóa học và bài viết | `q`, `locale` |
 | GET | `/settings` | Thông tin chung (hotline, địa chỉ, email, mạng xã hội) dạng `{ key: value }` | |
 | POST | `/leads` | Gửi biểu mẫu tư vấn, trả `201 Created` | JSON: `full_name`, `phone`, `email`, `course_id`, `message`, `locale` |
+| POST | `/chat` | Hỏi đáp với chatbot AI (Claude Opus 5.5), trả `{ "reply": "..." }`; dịch vụ AI lỗi hoặc chưa có khóa thì trả `503` | JSON: `message` (tối đa 500 ký tự), `locale`, `history` (không bắt buộc, tối đa 10 lượt `{ role: "user" \| "assistant", content }`, bắt đầu bằng `user`, kết thúc bằng `assistant`) |
 | POST | `/auth/register` | Đăng ký tài khoản người dùng, trả `201 Created` kèm `token` (mỗi email chỉ một tài khoản) | JSON: `full_name`, `email`, `phone` (không bắt buộc), `password` (8–72 ký tự), `locale` |
 | POST | `/auth/login` | Đăng nhập bằng email hoặc số điện thoại, trả `token` (hạn 30 ngày) | JSON: `login`, `password`, `locale` |
 | GET | `/auth/me` | Thông tin người dùng đang đăng nhập | Header `Authorization: Bearer <token>` |
@@ -182,10 +260,10 @@ bin/rubocop
 Quy ước:
 
 - Danh sách: `{ "count": 25, "page": 1, "per_page": 8, "results": [ ... ] }`.
-- Lỗi: mã HTTP đúng (400, 401, 403, 404, 429) kèm `{ "error": "..." }` theo ngôn ngữ `locale`.
+- Lỗi: mã HTTP đúng (400, 401, 403, 404, 429, 503) kèm `{ "error": "..." }` theo ngôn ngữ `locale`.
 - Tài khoản người dùng: Gmail bỏ qua dấu chấm và phần `+...` khi so trùng (`a.b+x@gmail.com` = `ab@gmail.com`); token chỉ lưu dạng băm SHA-256; khóa tài khoản sẽ hủy mọi phiên đăng nhập.
 - Ảnh bìa trả về URL đầy đủ.
-- Giới hạn: mọi API 300 lần / 5 phút / IP; `POST /leads` 5 lần / 10 phút / IP; đăng nhập admin 5 lần / phút / IP; đăng ký 5 lần / giờ / IP; đăng nhập người dùng 10 lần / phút / IP và 10 lần / 15 phút / tài khoản.
+- Giới hạn: mọi API 300 lần / 5 phút / IP; `POST /leads` 5 lần / 10 phút / IP; `POST /chat` 10 lần / phút và 60 lần / giờ / IP; đăng nhập admin 5 lần / phút / IP; đăng ký 5 lần / giờ / IP; đăng nhập người dùng 10 lần / phút / IP và 10 lần / 15 phút / tài khoản.
 
 Ví dụ:
 
