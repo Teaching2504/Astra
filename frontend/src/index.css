@@ -1077,7 +1077,11 @@ h1, h2, h3 {
 }
 
 .dark .auth-astronaut {
-  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.75));
+  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 6px rgba(201, 207, 238, 0.45));
+}
+
+.dark .auth-stars {
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px rgba(255, 255, 255, 0.5)) brightness(1.15);
 }
 
 @media (min-width: 768px) {

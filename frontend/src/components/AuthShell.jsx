@@ -27,7 +27,7 @@ export default function AuthShell({ title, text, children, quote = true }) {
       </div>
 
       <main className="pointer-events-none relative z-10 flex min-h-screen flex-col items-center justify-center px-4 pb-8 pt-20 sm:px-8 md:pt-16 md:items-start md:ps-[6vw] lg:ps-[14vw]">
-        <div className="auth-card pointer-events-auto w-full max-w-[27rem] rounded-[1.75rem] bg-white px-6 py-7 shadow-[0_24px_60px_-20px_rgba(16,31,107,0.35)] sm:px-8 sm:py-8 dark:bg-night-surface dark:ring-1 dark:ring-white/10">
+        <div className="auth-card pointer-events-auto w-full max-w-[27rem] rounded-[1.75rem] bg-white px-6 py-7 shadow-[0_24px_60px_-20px_rgba(16,31,107,0.35)] sm:px-8 sm:py-8 dark:bg-[#1d2c70] dark:ring-1 dark:ring-white/20 dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)]">
           <Link to="/" aria-label={t("auth.backHome")} className="inline-block">
             <Logo className="h-11" />
           </Link>
