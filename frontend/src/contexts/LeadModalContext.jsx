@@ -6,13 +6,13 @@ const LeadModalContext = createContext(() => {});
 
 export function LeadModalProvider({ children }) {
   const { t } = useTranslation();
-  const [state, setState] = useState({ open: false, courseId: "" });
+  const [state, setState] = useState({ open: false, courseId: "", source: "form" });
   const dialogRef = useRef(null);
   const lastFocus = useRef(null);
 
-  const open = useCallback((courseId = "") => {
+  const open = useCallback((courseId = "", { source = "form" } = {}) => {
     lastFocus.current = document.activeElement;
-    setState({ open: true, courseId });
+    setState({ open: true, courseId, source });
   }, []);
 
   const close = useCallback(() => setState((current) => ({ ...current, open: false })), []);
@@ -56,7 +56,7 @@ export function LeadModalProvider({ children }) {
               {t("lead.title")}
             </h3>
             <p className="mx-auto mb-6 mt-4 max-w-[400px] text-center text-[13px] leading-relaxed">{t("lead.text")}</p>
-            <LeadForm compact defaultCourseId={state.courseId} onDone={close} />
+            <LeadForm compact defaultCourseId={state.courseId} source={state.source} onDone={close} />
           </div>
         </div>
       )}

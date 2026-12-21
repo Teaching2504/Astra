@@ -190,7 +190,7 @@ export default function ChatWidget() {
             </div>
             <div className="mt-2 flex items-center justify-between gap-2 text-[10.5px] text-navy/60">
               <span>{t("chat.note")}</span>
-              <button type="button" onClick={() => openLead()} className="shrink-0 font-bold text-navy underline decoration-yellow decoration-2 underline-offset-2">
+              <button type="button" onClick={() => openLead("", { source: "chatbot" })} className="shrink-0 font-bold text-navy underline decoration-yellow decoration-2 underline-offset-2">
                 {t("lead.cta")}
               </button>
             </div>

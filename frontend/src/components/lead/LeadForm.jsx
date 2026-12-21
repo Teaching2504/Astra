@@ -16,7 +16,7 @@ const fillFromUser = (values, user) =>
       }
     : values;
 
-export default function LeadForm({ defaultCourseId = "", onDone, compact = false }) {
+export default function LeadForm({ defaultCourseId = "", source = "form", onDone, compact = false }) {
   const { t, i18n } = useTranslation();
   const id = useId();
   const { courses } = useAllCourses(i18n.language);
@@ -39,7 +39,7 @@ export default function LeadForm({ defaultCourseId = "", onDone, compact = false
 
     setStatus({ state: "sending", message: "", fields: {} });
     try {
-      const payload = { ...values, full_name: values.full_name.trim(), phone: values.phone.trim(), email: values.email.trim() };
+      const payload = { ...values, source, full_name: values.full_name.trim(), phone: values.phone.trim(), email: values.email.trim() };
       if (!payload.course_id) delete payload.course_id;
       const res = await Apis.post(endpoints.leads, payload, { params: { locale: i18n.language } });
       setStatus({ state: "done", message: res.data.message || t("lead.thanks"), fields: {} });
