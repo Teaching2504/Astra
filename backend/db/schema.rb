@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_144128) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_090100) do
   create_table "active_storage_attachments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -135,10 +135,41 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_144128) do
     t.index ["key"], name: "index_settings_on_key", unique: true
   end
 
+  create_table "user_sessions", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "token_digest", limit: 64, null: false
+    t.datetime "expires_at", null: false
+    t.datetime "last_used_at"
+    t.string "ip_address", limit: 45
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["expires_at"], name: "index_user_sessions_on_expires_at"
+    t.index ["token_digest"], name: "index_user_sessions_on_token_digest", unique: true
+    t.index ["user_id"], name: "index_user_sessions_on_user_id"
+  end
+
+  create_table "users", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.string "full_name", limit: 100, null: false
+    t.string "email", null: false
+    t.string "email_canonical", null: false
+    t.string "phone", limit: 20
+    t.string "password_digest", null: false
+    t.string "locale", limit: 10, default: "vi", null: false
+    t.string "status", default: "active", null: false
+    t.datetime "last_sign_in_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email_canonical"], name: "index_users_on_email_canonical", unique: true
+    t.index ["phone"], name: "index_users_on_phone", unique: true
+    t.index ["status", "created_at"], name: "index_users_on_status_and_created_at"
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "course_schedules", "courses"
   add_foreign_key "course_translations", "courses", on_delete: :cascade
   add_foreign_key "leads", "courses", on_delete: :nullify
   add_foreign_key "post_translations", "posts", on_delete: :cascade
+  add_foreign_key "user_sessions", "users", on_delete: :cascade
 end

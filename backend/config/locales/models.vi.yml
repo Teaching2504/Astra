@@ -47,6 +47,8 @@ vi:
       post_translation: "Bản dịch bài viết"
       lead: "Phản hồi tư vấn"
       setting: "Cài đặt"
+      user: "Người dùng"
+      user_session: "Phiên đăng nhập"
     attributes:
       admin_user:
         email: "Email"
@@ -128,6 +130,19 @@ vi:
         pending: "Mới"
         contacted: "Đã gọi"
         enrolled: "Đã ghi danh"
+      user:
+        full_name: "Họ tên"
+        email: "Email"
+        phone: "Số điện thoại"
+        password: "Mật khẩu"
+        locale: "Ngôn ngữ"
+        status: "Trạng thái"
+        sessions: "Phiên đăng nhập"
+        last_sign_in_at: "Đăng nhập gần nhất"
+        created_at: "Ngày đăng ký"
+      user/status:
+        active: "Đang hoạt động"
+        locked: "Đã khóa"
       setting:
         key: "Khóa"
         value: "Giá trị"
