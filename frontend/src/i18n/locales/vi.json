@@ -407,6 +407,7 @@
     "typing": "Trợ lý đang trả lời…",
     "error": "Chưa nhận được trả lời. Vui lòng thử lại sau.",
     "note": "Trợ lý AI có thể nhầm, hãy xác nhận lại với ASTRA.",
-    "noteFaq": "Đang trả lời tự động theo dữ liệu trên website."
+    "noteFaq": "Đang trả lời tự động theo dữ liệu trên website.",
+    "label": "Hỏi ASTRA"
   }
 }

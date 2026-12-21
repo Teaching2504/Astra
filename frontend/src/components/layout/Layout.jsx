@@ -4,7 +4,6 @@ import Header from "./Header";
 import Footer from "./Footer";
 import FloatingContact from "./FloatingContact";
 import StarCursor from "./StarCursor";
-import ChatWidget from "./ChatWidget";
 import { LeadModalProvider } from "../../contexts/LeadModalContext";
 
 const scrollToHash = (hash) => {
@@ -42,7 +41,6 @@ export default function Layout() {
         </main>
         <Footer />
         <FloatingContact />
-        <ChatWidget />
         <StarCursor />
       </div>
     </LeadModalProvider>

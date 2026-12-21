@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { telHref, useSettings } from "../../contexts/SettingsContext";
 import { useLeadModal } from "../../contexts/LeadModalContext";
 import ufo from "../../assets/astra/ufo-astronaut.svg";
+import ChatWidget from "./ChatWidget";
 
 function UfoButton() {
   const { t } = useTranslation();
@@ -51,12 +52,22 @@ export default function FloatingContact() {
     },
   ].filter(Boolean);
 
-  if (items.length === 0) return <UfoButton />;
+  if (items.length === 0) {
+    return (
+      <>
+        <UfoButton />
+        <div className="fab-stack">
+          <ChatWidget />
+        </div>
+      </>
+    );
+  }
 
   return (
     <>
       <UfoButton />
       <div className="fab-stack">
+        <ChatWidget />
         {items.map((item, index) => (
           <a
             key={item.label}

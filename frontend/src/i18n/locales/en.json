@@ -407,6 +407,7 @@
     "typing": "The assistant is replying…",
     "error": "No reply yet. Please try again later.",
     "note": "The AI assistant can make mistakes; please confirm with ASTRA.",
-    "noteFaq": "Answering automatically from the website data."
+    "noteFaq": "Answering automatically from the website data.",
+    "label": "Ask ASTRA"
   }
 }

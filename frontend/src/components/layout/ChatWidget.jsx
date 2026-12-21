@@ -125,9 +125,16 @@ export default function ChatWidget() {
         aria-controls="astra-chat"
         aria-label={open ? t("chat.close") : t("chat.open")}
         title={open ? t("chat.close") : t("chat.open")}
-        className="fixed bottom-[calc(18px+env(safe-area-inset-bottom,0px))] left-3 z-40 grid h-14 w-14 place-items-center rounded-full bg-navy text-white shadow-[0_0_0_6px_rgba(255,202,0,0.35),0_6px_16px_rgba(0,0,0,0.25)] transition-transform hover:scale-105 focus-visible:scale-105 sm:left-5"
+        className="fab-btn text-navy"
+        style={{ "--tone": "#ffca00" }}
       >
+        {!open && <span className="fab-ring" aria-hidden="true" />}
         {open ? <span className="text-3xl leading-none">×</span> : <ChatIcon />}
+        {!open && (
+          <span className="pointer-events-none absolute right-[calc(100%+14px)] hidden whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-bold text-navy shadow-[0_4px_14px_rgba(16,31,107,0.25)] lg:block">
+            {t("chat.label")}
+          </span>
+        )}
       </button>
 
       {open && (
@@ -135,7 +142,7 @@ export default function ChatWidget() {
           id="astra-chat"
           role="dialog"
           aria-labelledby="astra-chat-title"
-          className="fixed bottom-[calc(86px+env(safe-area-inset-bottom,0px))] left-3 z-40 flex h-[min(560px,calc(100dvh-120px))] w-[min(380px,calc(100vw-24px))] flex-col overflow-hidden rounded-3xl border-4 border-yellow bg-white text-navy shadow-[0_10px_40px_rgba(16,31,107,0.3)] motion-safe:animate-[chat-in_0.2s_ease-out] sm:left-5"
+          className="fixed bottom-[calc(12px+env(safe-area-inset-bottom,0px))] right-3 z-40 flex h-[min(560px,calc(100dvh-96px))] w-[calc(100vw-24px)] flex-col overflow-hidden rounded-3xl border-4 border-yellow bg-white text-navy shadow-[0_10px_40px_rgba(16,31,107,0.3)] motion-safe:animate-[chat-in_0.2s_ease-out] sm:bottom-[calc(18px+env(safe-area-inset-bottom,0px))] sm:right-[76px] sm:w-[380px]"
         >
           <header className="flex items-center gap-3 bg-navy px-5 py-3 text-white">
             <ChatIcon />
@@ -145,6 +152,18 @@ export default function ChatWidget() {
               </h2>
               <p className="text-[11px] text-white/75">{t("chat.subtitle")}</p>
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                buttonRef.current?.focus();
+              }}
+              aria-label={t("chat.close")}
+              title={t("chat.close")}
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-2xl leading-none text-white hover:bg-white/15"
+            >
+              ×
+            </button>
           </header>
 
           <div ref={logRef} className="grow space-y-3 overflow-y-auto bg-paper px-4 py-4 text-[13px] leading-relaxed" aria-live="polite">
