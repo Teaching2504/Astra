@@ -418,9 +418,12 @@ h1, h2, h3 {
   border-radius: 999px;
   background: #fff;
   color: var(--color-navy);
+  width: max-content;
+  max-width: calc(100% - 28px);
   font-size: 11px;
   font-weight: 600;
-  white-space: nowrap;
+  line-height: 1.35;
+  text-align: center;
   pointer-events: none;
   box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.25), 0 0 0 22px rgba(255, 255, 255, 0.1);
   animation: dust-breathe 2.4s ease-in-out infinite;
@@ -435,6 +438,14 @@ h1, h2, h3 {
 @media (hover: none) {
   .dust-hint {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .dust-hint {
+    padding: 6px 10px;
+    font-size: 10px;
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.25);
   }
 }
 
