@@ -315,6 +315,13 @@
     "subtitle": "ASTRA 外语中心简介",
     "intro": "我们的使命是为学员提供有趣而高效的语言学习环境，帮助您突破学习和运用外语的障碍，把外语用在学习、工作和日常交流中。",
     "sign": "ASTRA 团队",
+    "stats": {
+      "label": "数字看 ASTRA",
+      "learners": "名学员在 ASTRA 取得成功",
+      "books": "册外文图书馆藏",
+      "skills": "培养准则",
+      "fields": "个领域：英语 · 中文 · 电脑"
+    },
     "photoAlt": "ASTRA 老师和学员在中心图书馆",
     "vision": {
       "title": "愿景",

@@ -315,6 +315,13 @@
     "subtitle": "A short introduction to ASTRA Language Center",
     "intro": "Our mission is to give learners an enjoyable and effective place to learn languages. We help you break through the barriers of picking up a foreign language and using it in school, at work and in everyday conversation.",
     "sign": "The ASTRA team",
+    "stats": {
+      "label": "ASTRA in numbers",
+      "learners": "learners have succeeded with ASTRA",
+      "books": "foreign-language books in our library",
+      "skills": "training principles",
+      "fields": "fields: English · Chinese · Computing"
+    },
     "photoAlt": "ASTRA teachers and students in the center library",
     "vision": {
       "title": "Vision",
