@@ -19,6 +19,21 @@ export default function AuthShell({ title, text, children, quote = true }) {
     <div className="auth-page">
       <div aria-hidden="true" className="auth-bg" style={{ backgroundImage: `url(${background})` }} />
       <div aria-hidden="true" className="auth-scene">
+        <div className="auth-night">
+          <i className="auth-dots" />
+          <i className="auth-dots auth-dots-2" />
+          <i className="auth-spark" style={{ left: "8%", top: "18%", "--s": "24px", animationDelay: "0s" }} />
+          <i className="auth-spark" style={{ left: "12%", top: "22%", "--s": "14px", animationDelay: "-1.2s" }} />
+          <i className="auth-spark" style={{ left: "46%", top: "10%", "--s": "16px", animationDelay: "-0.5s" }} />
+          <i className="auth-spark" style={{ left: "58%", top: "88%", "--s": "22px", animationDelay: "-2s" }} />
+          <i className="auth-spark" style={{ left: "92%", top: "48%", "--s": "26px", animationDelay: "-0.8s" }} />
+          <i className="auth-spark" style={{ left: "96%", top: "53%", "--s": "14px", animationDelay: "-1.6s" }} />
+          <i className="auth-spark" style={{ left: "30%", top: "70%", "--s": "12px", animationDelay: "-2.4s" }} />
+          <i className="auth-spark" style={{ left: "70%", top: "32%", "--s": "12px", animationDelay: "-1s" }} />
+          <i className="auth-meteor" style={{ left: "88%", top: "8%", animationDuration: "9s", animationDelay: "0.8s" }} />
+          <i className="auth-meteor" style={{ left: "62%", top: "4%", animationDuration: "13s", animationDelay: "5s" }} />
+          <i className="auth-meteor" style={{ left: "99%", top: "36%", animationDuration: "17s", animationDelay: "10s" }} />
+        </div>
         <img src={stars} alt="" className="auth-stars auth-stars-a" />
         <img src={stars} alt="" className="auth-stars auth-stars-b" />
         <Hero />
