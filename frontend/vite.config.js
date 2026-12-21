@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
+    allowedHosts: [".app.github.dev"],
     proxy: {
       "/api": "http://localhost:3000",
       "/rails": "http://localhost:3000",
