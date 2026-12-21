@@ -19,7 +19,7 @@ export default function Footer() {
       <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border-[46px] border-yellow/15" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1280px] gap-10 px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <div className="mb-4 inline-block rounded-full border-[3px] border-[#296dc7] bg-white px-4 py-1">
+          <div className="mb-4 inline-block">
             <Logo className="h-12" light />
           </div>
           {settings.company_name && (

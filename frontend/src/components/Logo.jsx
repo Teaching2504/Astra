@@ -1,8 +1,13 @@
 import logo from "../assets/astra-logo.svg";
+import logoDark from "../assets/astra-logo-dark.svg";
 
 export default function Logo({ className = "h-10", light = false }) {
-  const image = <img src={logo} alt="ASTRA" className={`${className} w-auto`} />;
-  if (light) return image;
+  if (light) return <img src={logoDark} alt="ASTRA" className={`${className} w-auto`} />;
 
-  return <span className="inline-flex dark:rounded-full dark:border-[3px] dark:border-[#296dc7] dark:bg-white dark:px-4 dark:py-1 dark:shadow-[0_4px_14px_rgba(0,0,0,0.25)]">{image}</span>;
+  return (
+    <>
+      <img src={logo} alt="ASTRA" className={`${className} w-auto dark:hidden`} />
+      <img src={logoDark} alt="ASTRA" className={`${className} hidden w-auto dark:block`} />
+    </>
+  );
 }
