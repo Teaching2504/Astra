@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import Apis, { endpoints } from "../configs/Apis";
-import PostCard, { PostCover, PostMeta } from "../components/PostCard";
+import PostCard, { NewTag, PostCover, PostMeta, isNewPost } from "../components/PostCard";
 import { ErrorMessage, Spinner } from "../components/Status";
 import { useSettings } from "../contexts/SettingsContext";
 import usePosts from "../hooks/usePosts";
@@ -58,7 +58,10 @@ export default function PostDetail() {
       </Link>
 
       <div className="mx-auto mt-6 max-w-3xl">
-        <PostMeta post={post} />
+        <div className="flex flex-wrap items-center gap-3">
+          {isNewPost(post) && <NewTag />}
+          <PostMeta post={post} />
+        </div>
         <h1 className="mt-3 text-[clamp(24px,3.4vw,40px)] font-bold leading-tight">{post.title}</h1>
         {post.excerpt && <p className="mt-4 text-[15px] leading-relaxed">{post.excerpt}</p>}
         {post.locale !== i18n.language && <p className="mt-4 rounded-2xl bg-lemon px-5 py-3 text-[12.5px] text-navy">{t("posts.fallback")}</p>}

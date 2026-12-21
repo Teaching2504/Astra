@@ -193,7 +193,8 @@
     "applyText": "请通过邮件发送简历并注明职位，ASTRA 将与您联系。",
     "applySubject": "应聘",
     "jobsCtaTitle": "您是家长或学员吗？",
-    "jobsCtaText": "留下信息，ASTRA 将为您推荐合适的课程。"
+    "jobsCtaText": "留下信息，ASTRA 将为您推荐合适的课程。",
+    "new": "新"
   },
   "search": {
     "title": "搜索",

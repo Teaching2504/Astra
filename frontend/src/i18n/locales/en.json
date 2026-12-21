@@ -193,7 +193,8 @@
     "applyText": "Email your CV with the position name and ASTRA will get back to you.",
     "applySubject": "Application",
     "jobsCtaTitle": "Are you a parent or student?",
-    "jobsCtaText": "Leave your details and ASTRA will suggest a suitable course."
+    "jobsCtaText": "Leave your details and ASTRA will suggest a suitable course.",
+    "new": "New"
   },
   "search": {
     "title": "Search",

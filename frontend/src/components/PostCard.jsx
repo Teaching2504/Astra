@@ -3,6 +3,19 @@ import { useTranslation } from "react-i18next";
 import { formatDate } from "../utils/format";
 
 const TONES = ["bg-sky", "bg-lemon", "bg-lavender", "bg-rose", "bg-mint"];
+const NEW_DAYS = 7;
+const NEW_TYPES = ["activity", "event"];
+
+export const isNewPost = (post) => {
+  if (!NEW_TYPES.includes(post.post_type) || !post.published_at) return false;
+  const age = Date.now() - new Date(post.published_at).getTime();
+  return age >= 0 && age < NEW_DAYS * 24 * 60 * 60 * 1000;
+};
+
+export function NewTag() {
+  const { t } = useTranslation();
+  return <span className="new-tag">{t("posts.new")}</span>;
+}
 
 export const postPath = (post) => `/bai-viet/${post.slug}`;
 
@@ -35,8 +48,13 @@ export default function PostCard({ post, index = 0 }) {
 
   return (
     <Link to={postPath(post)} className="card group h-full !gap-0 overflow-hidden !p-0">
-      <div className="aspect-[16/9] overflow-hidden">
+      <div className="relative aspect-[16/9] overflow-hidden">
         <PostCover post={post} index={index} className="transition duration-500 group-hover:scale-105" />
+        {isNewPost(post) && (
+          <span className="absolute left-3 top-3">
+            <NewTag />
+          </span>
+        )}
       </div>
       <div className="flex grow flex-col gap-2 p-5">
         <PostMeta post={post} />
