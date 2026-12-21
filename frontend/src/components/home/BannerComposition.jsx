@@ -11,13 +11,13 @@ export default function Composition({ photo, active, hint, badge, badgeAt = "tl"
       {chips[0] && (
         <span className="chip c1">
           <i>★</i>
-          {chips[0]}
+          <span className="chip-text">{chips[0]}</span>
         </span>
       )}
       {chips[1] && (
         <span className="chip c2">
           <i>★</i>
-          {chips[1]}
+          <span className="chip-text">{chips[1]}</span>
         </span>
       )}
     </div>

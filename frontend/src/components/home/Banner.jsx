@@ -37,7 +37,7 @@ export default function Banner({ courses }) {
     courses: courses.filter((course) => course.category === slide.category),
   }));
 
-  const newest = [...courses].sort((a, b) => (b.id || 0) - (a.id || 0)).slice(0, 4);
+  const newest = [...courses].sort((a, b) => (b.id || 0) - (a.id || 0)).slice(0, 3);
   const total = 1 + (newest.length > 0 ? 1 : 0) + categorySlides.length;
   const stopped = paused || planetOpen || reduce;
 
@@ -149,14 +149,14 @@ export default function Banner({ courses }) {
                     <div className="newlist">
                       {newest.map((course) => (
                         <Link key={course.id} to={`/khoa-hoc/${course.slug}`}>
-                          {course.title}
+                          <span className="newlist-title">{course.title}</span>
                           <small>{course.summary || (course.age_group ? t("courses.age", { age: course.age_group }) : t(`category.${course.category}`))}</small>
                         </Link>
                       ))}
                     </div>
                     <div className="flex flex-wrap gap-3">
                       <Link to={`/khoa-hoc/${newest[0].slug}`} className="btn">
-                        {t("banner.viewCourse", { title: newest[0].title })}
+                        {t("banner.viewNewest")}
                       </Link>
                       <button type="button" className="btn line" onClick={() => openLead(newest[0].id)}>
                         {t("banner.reserve")}

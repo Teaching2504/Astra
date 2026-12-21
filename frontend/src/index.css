@@ -284,11 +284,19 @@ h1, h2, h3 {
   color: #fff;
 }
 
+.slide-wrap > * {
+  min-width: 0;
+}
+
 .newlist {
   display: grid;
   gap: 10px;
   margin: 0 0 26px;
   max-width: 32em;
+}
+
+.newlist a {
+  min-width: 0;
 }
 
 .newlist a {
@@ -313,6 +321,17 @@ h1, h2, h3 {
   font-weight: 400;
   color: var(--color-ink);
   font-size: 11px;
+}
+
+.newlist-title,
+.newlist small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.newlist-title {
+  display: block;
 }
 
 .dark .newlist a {
@@ -457,6 +476,10 @@ h1, h2, h3 {
   animation: fl 6s ease-in-out infinite alternate;
   white-space: nowrap;
   max-width: 70%;
+}
+
+.ph .chip .chip-text {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }

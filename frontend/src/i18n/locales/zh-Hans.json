@@ -163,7 +163,7 @@
       "chinese": "中文",
       "computer": "信息技术"
     },
-    "viewCourse": "查看{{title}}",
+    "viewNewest": "查看最新课程",
     "reserve": "预留名额",
     "dustHint": "移动鼠标，拂去星尘"
   },
