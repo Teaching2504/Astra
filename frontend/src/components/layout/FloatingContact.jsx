@@ -12,6 +12,7 @@ function UfoButton() {
       <span className="ufo-beam" aria-hidden="true" />
       <span className="ufo-glow" aria-hidden="true" />
       <img src={ufo} alt="" />
+      <span className="ufo-hit" aria-hidden="true" />
     </button>
   );
 }

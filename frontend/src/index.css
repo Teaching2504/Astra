@@ -2201,7 +2201,22 @@ h1, h2, h3 {
   border: 0;
   background: none;
   cursor: pointer;
+  pointer-events: none;
   animation: ufo-hover 4s ease-in-out infinite;
+}
+
+.ufo-fab > * {
+  pointer-events: none;
+}
+
+.ufo-fab > .ufo-hit {
+  position: absolute;
+  left: 6%;
+  top: 8%;
+  width: 88%;
+  height: 64%;
+  border-radius: 50%;
+  pointer-events: auto;
 }
 
 .ufo-fab img {
