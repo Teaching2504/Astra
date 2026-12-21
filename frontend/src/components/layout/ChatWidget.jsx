@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import Apis, { endpoints } from "../../configs/Apis";
 import { useLeadModal } from "../../contexts/LeadModalContext";
@@ -6,6 +7,25 @@ import { useLeadModal } from "../../contexts/LeadModalContext";
 const MAX_LENGTH = 500;
 const MAX_HISTORY = 10;
 const CHAT_TIMEOUT = 60000;
+
+const LINK_PATTERN = /(https?:\/\/[^\s]+|\/khoa-hoc\/[a-z0-9-]+)/g;
+
+function MessageText({ text }) {
+  return text.split(LINK_PATTERN).map((part, index) => {
+    if (index % 2 === 0) return part;
+    const external = part.startsWith("http");
+    const className = "font-semibold underline decoration-yellow decoration-2 underline-offset-2 break-all";
+    return external ? (
+      <a key={index} href={part} target="_blank" rel="noreferrer" className={className}>
+        {part}
+      </a>
+    ) : (
+      <Link key={index} to={part} className={className}>
+        {part}
+      </Link>
+    );
+  });
+}
 
 const recentHistory = (turns) => {
   const recent = turns.slice(-MAX_HISTORY);
@@ -32,6 +52,7 @@ export default function ChatWidget() {
   const [turns, setTurns] = useState([]);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
+  const [mode, setMode] = useState("");
   const logRef = useRef(null);
   const inputRef = useRef(null);
   const buttonRef = useRef(null);
@@ -68,7 +89,10 @@ export default function ChatWidget() {
         { timeout: CHAT_TIMEOUT },
       );
       setMessages((current) => [...current, { role: "assistant", text: data.reply }]);
-      setTurns((current) => [...current, { role: "user", content: message }, { role: "assistant", content: data.reply }]);
+      setMode(data.mode);
+      if (data.mode === "ai") {
+        setTurns((current) => [...current, { role: "user", content: message }, { role: "assistant", content: data.reply }]);
+      }
     } catch (error) {
       setMessages((current) => [...current, { role: "error", text: error.response?.data?.error || t("chat.error") }]);
     } finally {
@@ -152,7 +176,7 @@ export default function ChatWidget() {
                       : "max-w-[85%] whitespace-pre-line break-words rounded-2xl rounded-tl-sm bg-white px-4 py-2.5 shadow-sm"
                 }
               >
-                {item.text}
+                {item.role === "assistant" ? <MessageText text={item.text} /> : item.text}
               </p>
             ))}
 
@@ -189,7 +213,7 @@ export default function ChatWidget() {
               </button>
             </div>
             <div className="mt-2 flex items-center justify-between gap-2 text-[10.5px] text-navy/60">
-              <span>{t("chat.note")}</span>
+              <span>{mode === "faq" ? t("chat.noteFaq") : t("chat.note")}</span>
               <button type="button" onClick={() => openLead("", { source: "chatbot" })} className="shrink-0 font-bold text-navy underline decoration-yellow decoration-2 underline-offset-2">
                 {t("lead.cta")}
               </button>

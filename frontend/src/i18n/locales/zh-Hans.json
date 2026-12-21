@@ -396,7 +396,7 @@
     "close": "关闭聊天",
     "title": "ASTRA 助手",
     "subtitle": "快速了解课程、开课时间和学费",
-    "greeting": "您好！我是 ASTRA 的 AI 助手。\n您想了解哪门课程？",
+    "greeting": "您好！我是 ASTRA 助手。\n您想了解哪门课程？",
     "suggestions": [
       "有哪些英语课程？",
       "最近什么时候开课？",
@@ -406,6 +406,7 @@
     "send": "发送",
     "typing": "助手正在回复…",
     "error": "暂未收到回复，请稍后再试。",
-    "note": "AI 助手可能出错，请向 ASTRA 再次确认。"
+    "note": "AI 助手可能出错，请向 ASTRA 再次确认。",
+    "noteFaq": "正在根据网站数据自动回复。"
   }
 }

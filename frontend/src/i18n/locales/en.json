@@ -396,7 +396,7 @@
     "close": "Close the chat",
     "title": "ASTRA assistant",
     "subtitle": "Quick answers about courses, start dates and fees",
-    "greeting": "Hello! I'm ASTRA's AI assistant.\nWhich course would you like to know about?",
+    "greeting": "Hello! I'm the ASTRA assistant.\nWhich course would you like to know about?",
     "suggestions": [
       "Which English courses do you offer?",
       "When do the next classes start?",
@@ -406,6 +406,7 @@
     "send": "Send",
     "typing": "The assistant is replying…",
     "error": "No reply yet. Please try again later.",
-    "note": "The AI assistant can make mistakes; please confirm with ASTRA."
+    "note": "The AI assistant can make mistakes; please confirm with ASTRA.",
+    "noteFaq": "Answering automatically from the website data."
   }
 }

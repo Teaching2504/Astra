@@ -396,7 +396,7 @@
     "close": "Đóng khung trò chuyện",
     "title": "Trợ lý ASTRA",
     "subtitle": "Hỏi nhanh về khóa học, lịch khai giảng, học phí",
-    "greeting": "Xin chào! Mình là trợ lý AI của ASTRA.\nBạn muốn tìm hiểu khóa học nào?",
+    "greeting": "Xin chào! Mình là trợ lý của ASTRA.\nBạn muốn tìm hiểu khóa học nào?",
     "suggestions": [
       "Có những khóa tiếng Anh nào?",
       "Lịch khai giảng sắp tới?",
@@ -406,6 +406,7 @@
     "send": "Gửi",
     "typing": "Trợ lý đang trả lời…",
     "error": "Chưa nhận được trả lời. Vui lòng thử lại sau.",
-    "note": "Trợ lý AI có thể nhầm, hãy xác nhận lại với ASTRA."
+    "note": "Trợ lý AI có thể nhầm, hãy xác nhận lại với ASTRA.",
+    "noteFaq": "Đang trả lời tự động theo dữ liệu trên website."
   }
 }
