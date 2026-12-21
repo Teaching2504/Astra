@@ -91,7 +91,7 @@ astra/
             ├── posts/           # PostCard (+ nhãn MỚI)
             ├── lead/            # LeadForm – biểu mẫu tư vấn
             ├── auth/            # AuthShell – khung trang đăng nhập/đăng ký
-            └── common/          # PageHero, Status (Spinner, ErrorMessage), FacebookPage (khung fanpage)
+            └── common/          # PageHero, Status (Spinner, ErrorMessage), FacebookPage (khung fanpage), HopText (chữ nảy khi rê chuột)
 ```
 
 Quy ước: trang trong `pages/` chỉ lấy dữ liệu và ghép các khối; mỗi khối (`<section>`) nằm trong một file riêng ở `components/<khu vực>/`.

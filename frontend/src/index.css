@@ -2840,18 +2840,32 @@ h1, h2, h3 {
 }
 
 .letter-hop {
-  display: flex;
-  justify-content: center;
+  display: inline;
 }
 
-.letter-hop span {
+.hop-word {
+  display: inline-block;
+  white-space: pre;
+}
+
+.hop-letter {
   display: inline-block;
   transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1), color 0.25s;
 }
 
-.letter-hop span:hover {
-  color: #fff;
-  transform: translateY(-10px) rotate(-6deg);
+.hop-letter:hover {
+  color: var(--hop-color, var(--color-yellow));
+  transform: translateY(-0.14em) rotate(-6deg);
+}
+
+.about-cta-title {
+  --hop-color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hop-letter:hover {
+    transform: none;
+  }
 }
 
 .about-cta-lead {

@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import HopText from "../common/HopText";
 import logo from "../../assets/astra-logo.svg";
 import tranDuyenDuyen from "../../assets/about/tran-duyen-duyen.webp";
 import huynhNhuYenNhi from "../../assets/about/huynh-nhu-yen-nhi.webp";
@@ -47,7 +48,9 @@ export default function AboutTeam() {
       <div className="about-container">
         <header className="about-heading" data-reveal>
           <p className="about-eyebrow">{t("aboutPage.team.eyebrow")}</p>
-          <h2 id="about-team-title">{t("aboutPage.team.title")}</h2>
+          <h2 id="about-team-title">
+            <HopText text={t("aboutPage.team.title")} />
+          </h2>
         </header>
 
         <ul className="badge-grid">

@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import HopText from "../common/HopText";
 import teamPhoto from "../../assets/about/team-photo.webp";
 import smartClass from "../../assets/about/smart-class.webp";
 import physical from "../../assets/about/physical.webp";
@@ -28,7 +29,9 @@ export default function AboutCampus() {
             <article key={item.key} className={`about-facility ${index % 2 ? "flip" : ""}`}>
               <img src={item.image} alt={t(`aboutPage.campus.${item.key}.alt`)} loading="lazy" className="about-facility-shot" data-reveal={index % 2 ? "right" : "left"} />
               <div className="about-facility-text" data-reveal={index % 2 ? "left" : "right"}>
-                <h3>{t(`aboutPage.campus.${item.key}.title`)}</h3>
+                <h3>
+                  <HopText text={t(`aboutPage.campus.${item.key}.title`)} />
+                </h3>
                 <p>{t(`aboutPage.campus.${item.key}.text`)}</p>
               </div>
             </article>

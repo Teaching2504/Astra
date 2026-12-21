@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useLeadModal } from "../../contexts/LeadModalContext";
 import planet from "../../assets/about/planet.webp";
 import FacebookPage from "../common/FacebookPage";
+import HopText from "../common/HopText";
 
 export default function AboutCta() {
   const { t } = useTranslation();
@@ -14,12 +15,8 @@ export default function AboutCta() {
         <div className="about-cta" data-reveal="zoom">
           <img src={planet} alt="" aria-hidden="true" className="about-cta-planet" />
           <p className="about-cta-lead">{t("aboutPage.cta.lead")}</p>
-          <h2 id="about-cta-title" className="about-cta-title letter-hop" aria-label="ASTRA">
-            {"ASTRA".split("").map((letter, index) => (
-              <span key={index} aria-hidden="true">
-                {letter}
-              </span>
-            ))}
+          <h2 id="about-cta-title" className="about-cta-title">
+            <HopText text="ASTRA" />
           </h2>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button type="button" className="btn" onClick={() => openLead()}>
