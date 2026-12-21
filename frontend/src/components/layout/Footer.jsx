@@ -45,7 +45,7 @@ export default function Footer() {
       </svg>
 
       <div className="site-footer-body">
-        <img src={logoStacked} alt="ASTRA – Unlocks your future" className="mx-auto h-[110px] w-auto sm:h-[130px]" />
+        <img src={logoStacked} alt="ASTRA – Unlocks your future" className="site-footer-logo" />
 
         {settings.address && (
           <p className="site-footer-address">
