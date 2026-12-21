@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LOCALES } from "../utils/format";
 
-const CODES = { vi: "VI", en: "EN", "zh-Hans": "简", "zh-Hant": "繁" };
+const CODES = { vi: "VI", en: "EN", "zh-Hans": "中文" };
 
 function Flag({ locale }) {
   const clipId = useId();
@@ -32,25 +32,14 @@ function Flag({ locale }) {
       </svg>
     );
   }
-  if (locale === "zh-Hans") {
-    return (
-      <svg {...common}>
-        <rect width="30" height="20" fill="#EE1C25" />
-        <path fill="#FFFF00" d="M5 2.2l1.06 3.26h3.43l-2.77 2.02 1.06 3.26L5 8.72l-2.78 2.02 1.06-3.26L.5 5.46h3.43z" />
-        <circle cx="10.5" cy="2.2" r=".75" fill="#FFFF00" />
-        <circle cx="12.3" cy="4.3" r=".75" fill="#FFFF00" />
-        <circle cx="12.3" cy="7.1" r=".75" fill="#FFFF00" />
-        <circle cx="10.5" cy="9.1" r=".75" fill="#FFFF00" />
-      </svg>
-    );
-  }
   return (
     <svg {...common}>
-      <rect width="30" height="20" fill="#FE0000" />
-      <rect width="15" height="10" fill="#000095" />
-      <circle cx="7.5" cy="5" r="2.6" fill="#fff" />
-      <circle cx="7.5" cy="5" r="1.7" fill="#000095" />
-      <circle cx="7.5" cy="5" r="1.35" fill="#fff" />
+      <rect width="30" height="20" fill="#EE1C25" />
+      <path fill="#FFFF00" d="M5 2.2l1.06 3.26h3.43l-2.77 2.02 1.06 3.26L5 8.72l-2.78 2.02 1.06-3.26L.5 5.46h3.43z" />
+      <circle cx="10.5" cy="2.2" r=".75" fill="#FFFF00" />
+      <circle cx="12.3" cy="4.3" r=".75" fill="#FFFF00" />
+      <circle cx="12.3" cy="7.1" r=".75" fill="#FFFF00" />
+      <circle cx="10.5" cy="9.1" r=".75" fill="#FFFF00" />
     </svg>
   );
 }
