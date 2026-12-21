@@ -159,7 +159,7 @@
     "stars": {
       "english": "English",
       "ielts": "IELTS",
-      "communication": "Speaking",
+      "aptis": "APTIS ESOL",
       "chinese": "Chinese",
       "computer": "Computing"
     },
@@ -368,7 +368,7 @@
       "book": "Book a visit",
       "dusk": {
         "title": "As the sun sets",
-        "text": "After school and after work, learners come to ASTRA for communication, IELTS and Chinese classes."
+        "text": "After school and after work, learners come to ASTRA for IELTS, APTIS ESOL and Chinese classes."
       },
       "night": {
         "title": "ASTRA lights up",

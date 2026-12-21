@@ -2338,7 +2338,7 @@ h1, h2, h3 {
   position: absolute;
   right: 3%;
   top: -10px;
-  width: clamp(110px, 14vw, 220px);
+  width: clamp(140px, 18vw, 290px);
   pointer-events: none;
   animation: fl 6s ease-in-out infinite alternate;
 }
@@ -2347,7 +2347,7 @@ h1, h2, h3 {
   position: absolute;
   left: 2%;
   top: 52%;
-  width: clamp(90px, 13vw, 200px);
+  width: clamp(110px, 16vw, 260px);
   pointer-events: none;
   animation: fl 7s ease-in-out infinite alternate-reverse;
 }
@@ -2933,14 +2933,18 @@ h1, h2, h3 {
 }
 
 @media (max-width: 480px) {
+  .about-hero {
+    padding-top: 128px;
+  }
+
   .about-hero-moon {
-    width: 72px;
+    width: 92px;
     top: -4px;
     right: 2px;
   }
 
   .about-hero-planet {
-    width: 70px;
+    width: 88px;
   }
 
   .badge-grid {

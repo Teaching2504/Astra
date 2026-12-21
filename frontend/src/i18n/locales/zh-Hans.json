@@ -159,7 +159,7 @@
     "stars": {
       "english": "英语",
       "ielts": "IELTS",
-      "communication": "口语交际",
+      "aptis": "APTIS ESOL",
       "chinese": "中文",
       "computer": "信息技术"
     },
@@ -368,7 +368,7 @@
       "book": "预约参观",
       "dusk": {
         "title": "夕阳西下",
-        "text": "放学后、下班后，学员们来到 ASTRA 学习口语、雅思和中文。"
+        "text": "放学后、下班后，学员们来到 ASTRA 学习雅思、APTIS ESOL 和中文。"
       },
       "night": {
         "title": "ASTRA 亮灯了",

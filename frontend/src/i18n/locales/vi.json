@@ -159,7 +159,7 @@
     "stars": {
       "english": "Anh ngữ",
       "ielts": "IELTS",
-      "communication": "Giao tiếp",
+      "aptis": "APTIS ESOL",
       "chinese": "Tiếng Hoa",
       "computer": "Tin học"
     },
@@ -368,7 +368,7 @@
       "book": "Đặt lịch tham quan",
       "dusk": {
         "title": "Hoàng hôn buông xuống",
-        "text": "Sau giờ học ở trường và giờ làm, học viên đến ASTRA học giao tiếp, IELTS và tiếng Trung."
+        "text": "Sau giờ học ở trường và giờ làm, học viên đến ASTRA học IELTS, APTIS ESOL và tiếng Trung."
       },
       "night": {
         "title": "ASTRA lên đèn",

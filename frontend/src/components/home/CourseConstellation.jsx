@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 const CONSTELLATION = [
   { key: "english", x: 4, y: 74, to: "/khoa-hoc?category=english" },
   { key: "ielts", x: 27, y: 30, slug: "ielts" },
-  { key: "communication", x: 50, y: 62, slug: "tieng-anh-giao-tiep" },
+  { key: "aptis", x: 50, y: 62, slug: "aptis-esol-online" },
   { key: "chinese", x: 73, y: 22, to: "/khoa-hoc?category=chinese" },
   { key: "computer", x: 96, y: 52, to: "/khoa-hoc?category=computer" },
 ];

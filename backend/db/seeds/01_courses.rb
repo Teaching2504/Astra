@@ -62,22 +62,19 @@ courses = [
     }
   },
   {
-    slug: "tieng-anh-giao-tiep", category: "english", age_group: nil, position: 6,
+    slug: "aptis-esol-online", category: "english", age_group: nil, position: 6,
     translations: {
       vi: {
-        title: "Tiếng Anh Giao Tiếp",
-        summary: "Tự tin là một phần trong những buổi hội thoại cùng bạn bè quốc tế.",
-        description: nil
-      }
-    }
-  },
-  {
-    slug: "tieng-anh-doanh-nghiep", category: "english", age_group: nil, position: 7,
-    translations: {
-      vi: {
-        title: "Tiếng Anh Doanh Nghiệp",
-        summary: "Hữu ích cho các tổ chức muốn nâng cấp nhân sự và xây dựng văn hóa chuyên nghiệp.",
-        description: nil
+        title: "Chinh phục APTIS ESOL B1/B2/C1 chỉ sau 12 buổi online",
+        summary: "Lộ trình độc quyền tại ASTRA Center cho người cần chứng chỉ tiếng Anh gấp để tốt nghiệp " \
+                 "hoặc phục vụ công việc nhưng đang mất gốc.",
+        description: "Cam kết đầu ra bằng văn bản, thưởng nóng tiền mặt khi đạt điểm cao. " \
+                     "Đăng ký tư vấn để nhận báo giá chính xác cho lớp ghép của bạn."
+      },
+      en: {
+        title: "APTIS ESOL B1/B2/C1 in just 12 online sessions",
+        summary: "An exclusive ASTRA Center pathway for learners who need an English certificate quickly " \
+                 "for graduation or work but are starting from scratch."
       }
     }
   },
@@ -96,6 +93,12 @@ courses = [
     }
   }
 ]
+
+RETIRED_COURSE_SLUGS = %w[tieng-anh-giao-tiep tieng-anh-doanh-nghiep].freeze
+
+Course.where(slug: RETIRED_COURSE_SLUGS).find_each do |course|
+  puts "Could not remove #{course.slug}: #{course.errors.full_messages.to_sentence}" unless course.destroy
+end
 
 courses.each do |data|
   course = Course.find_or_initialize_by(slug: data[:slug])
