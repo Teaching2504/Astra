@@ -15,9 +15,8 @@
       #preloader.done{opacity:0;visibility:hidden}
       #preloader .pl-sky{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 18%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 64% 72%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 80%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 90% 58%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 42% 12%,#ffca00 50%,transparent 51%),radial-gradient(1px 1px at 8% 60%,#fff 50%,transparent 51%);animation:pl-tw 2.4s ease-in-out infinite alternate}
       #preloader .pl-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:28px}
-      #preloader .pl-orbit{position:relative;width:132px;height:132px}
-      #preloader .pl-planet{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe27a,#ffca00 55%,#e0a800);box-shadow:0 0 40px rgba(255,202,0,.45)}
-      #preloader .pl-planet::after{content:"";position:absolute;left:-26px;right:-26px;top:50%;height:14px;margin-top:-7px;border:3px solid #aeb6e8;border-radius:50%;transform:rotate(-18deg)}
+      #preloader .pl-orbit{position:relative;width:150px;height:150px}
+      #preloader .pl-planet{position:absolute;left:50%;top:50%;width:150px;height:125px;margin:-62px 0 0 -75px;overflow:visible;animation:pl-float 3s ease-in-out infinite alternate}
       #preloader .pl-ring{position:absolute;inset:0;border:1px dashed rgba(174,182,232,.45);border-radius:50%;animation:pl-spin 2.2s linear infinite}
       #preloader .pl-ring::before{content:"\2726";position:absolute;top:-11px;left:50%;margin-left:-9px;font-size:18px;line-height:1;color:#ffca00;text-shadow:0 0 10px #ffca00}
       #preloader .pl-word{display:flex;gap:6px;font-size:28px;font-weight:800;letter-spacing:.12em}
@@ -32,6 +31,7 @@
       @keyframes pl-tw{to{opacity:.45}}
       @keyframes pl-up{to{opacity:1;transform:none}}
       @keyframes pl-load{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+      @keyframes pl-float{from{transform:translateY(-3px) rotate(-2deg)}to{transform:translateY(3px) rotate(2deg)}}
       @media (prefers-reduced-motion:reduce){#preloader *{animation:none!important}#preloader .pl-word span{opacity:1;transform:none}#preloader{transition:none}}
     </style>
     <script>
@@ -46,7 +46,32 @@
     <div id="preloader" role="status" aria-label="Đang tải trang">
       <div class="pl-sky"></div>
       <div class="pl-box">
-        <div class="pl-orbit"><div class="pl-ring"></div><div class="pl-planet"></div></div>
+        <div class="pl-orbit"><div class="pl-ring"></div><svg class="pl-planet" viewBox="0 0 240 200" aria-hidden="true">
+            <defs>
+              <radialGradient id="pl-glow"><stop offset=".45" stop-color="#ffca00" stop-opacity=".45"/><stop offset="1" stop-color="#ffca00" stop-opacity="0"/></radialGradient>
+              <radialGradient id="pl-body" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#fff4b8"/><stop offset=".3" stop-color="#ffd42a"/><stop offset=".7" stop-color="#ffbe00"/><stop offset="1" stop-color="#d98f00"/></radialGradient>
+              <radialGradient id="pl-shade" cx="35%" cy="30%" r="75%"><stop offset=".6" stop-color="#8a4b00" stop-opacity="0"/><stop offset="1" stop-color="#8a4b00" stop-opacity=".35"/></radialGradient>
+              <radialGradient id="pl-shine" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <linearGradient id="pl-ringc" x1="0" x2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".5" stop-color="#e8b93c"/><stop offset="1" stop-color="#ffe58a"/></linearGradient>
+              <clipPath id="pl-clip"><circle cx="120" cy="100" r="70"/></clipPath>
+            </defs>
+            <circle cx="120" cy="100" r="100" fill="url(#pl-glow)"/>
+            <g transform="rotate(-12 120 100)"><ellipse cx="120" cy="100" rx="112" ry="26" fill="none" stroke="url(#pl-ringc)" stroke-width="11" opacity=".75"/></g>
+            <circle cx="120" cy="100" r="70" fill="url(#pl-body)"/>
+            <g clip-path="url(#pl-clip)" transform="rotate(-12 120 100)">
+              <rect x="40" y="62" width="160" height="12" fill="#e9a400" opacity=".35"/>
+              <rect x="40" y="84" width="160" height="7" fill="#fff3b0" opacity=".4"/>
+              <rect x="40" y="112" width="160" height="15" fill="#e09a00" opacity=".35"/>
+              <rect x="40" y="136" width="160" height="6" fill="#fff3b0" opacity=".35"/>
+              <rect x="40" y="148" width="160" height="12" fill="#d48a00" opacity=".3"/>
+            </g>
+            <circle cx="95" cy="78" r="11" fill="#c98200" opacity=".3"/>
+            <circle cx="160" cy="88" r="7" fill="#c98200" opacity=".28"/>
+            <circle cx="140" cy="140" r="13" fill="#c98200" opacity=".22"/>
+            <circle cx="120" cy="100" r="70" fill="url(#pl-shade)"/>
+            <ellipse cx="98" cy="66" rx="24" ry="15" fill="url(#pl-shine)"/>
+            <g transform="rotate(-12 120 100)"><path d="M8 100A112 26 0 0 0 232 100" fill="none" stroke="url(#pl-ringc)" stroke-width="11" stroke-linecap="round"/></g>
+          </svg></div>
         <div class="pl-word" aria-hidden="true"><span>A</span><span>S</span><span>T</span><span>R</span><span>A</span></div>
         <div class="pl-bar"><i></i></div>
       </div>
