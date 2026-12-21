@@ -250,7 +250,7 @@ bin/rubocop
 | GET | `/posts/:slug` | Chi tiết bài viết | `locale` |
 | GET | `/search` | Tìm khóa học và bài viết | `q`, `locale` |
 | GET | `/settings` | Thông tin chung (hotline, địa chỉ, email, mạng xã hội) dạng `{ key: value }` | |
-| POST | `/leads` | Gửi biểu mẫu tư vấn, trả `201 Created` | JSON: `full_name`, `phone`, `email`, `course_id`, `message`, `locale` |
+| POST | `/leads` | Gửi biểu mẫu tư vấn, trả `201 Created` | JSON: `full_name`, `phone`, `email`, `course_id`, `message`, `locale`, `source` (`chatbot` khi mở từ khung chat, giá trị khác lưu là `form`) |
 | POST | `/chat` | Hỏi đáp với chatbot AI (Claude Opus 5.5), trả `{ "reply": "..." }`; dịch vụ AI lỗi hoặc chưa có khóa thì trả `503` | JSON: `message` (tối đa 500 ký tự), `locale`, `history` (không bắt buộc, tối đa 10 lượt `{ role: "user" \| "assistant", content }`, bắt đầu bằng `user`, kết thúc bằng `assistant`) |
 | POST | `/auth/register` | Đăng ký tài khoản người dùng, trả `201 Created` kèm `token` (mỗi email chỉ một tài khoản) | JSON: `full_name`, `email`, `phone` (không bắt buộc), `password` (8–72 ký tự), `locale` |
 | POST | `/auth/login` | Đăng nhập bằng email hoặc số điện thoại, trả `token` (hạn 30 ngày) | JSON: `login`, `password`, `locale` |

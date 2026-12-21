@@ -54,9 +54,17 @@ module Api
       end
 
       test "ignores fields that clients must not set" do
-        post_lead(full_name: "Trần Bình", phone: "0909911922", status: "enrolled", source: "chatbot")
+        post_lead(full_name: "Trần Bình", phone: "0909911922", status: "enrolled")
 
         assert_equal [ "pending", "form" ], [ Lead.last.status, Lead.last.source ]
+      end
+
+      test "records leads sent from the chatbot and treats unknown sources as the form" do
+        post_lead(full_name: "Trần Bình", phone: "0909911922", source: "chatbot")
+        assert_equal "chatbot", Lead.last.source
+
+        post_lead(full_name: "Trần Bình", phone: "0909911922", source: "admin")
+        assert_equal "form", Lead.last.source
       end
 
       test "pretends success but stores nothing when the honeypot is filled" do

@@ -4,7 +4,7 @@ module Api
       def create
         return render_created if params[:website].present?
 
-        lead = Lead.new(lead_params.merge(locale: @locale, source: "form"))
+        lead = Lead.new(lead_params.merge(locale: @locale, source: source_param))
 
         if lead.save
           render_created
@@ -20,6 +20,10 @@ module Api
 
       def lead_params
         params.permit(:full_name, :phone, :email, :course_id, :message).to_h.transform_values(&:to_s)
+      end
+
+      def source_param
+        params[:source].to_s == "chatbot" ? "chatbot" : "form"
       end
 
       def render_created
