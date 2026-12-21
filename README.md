@@ -11,8 +11,17 @@ Dự án thực tập (10 tuần, 05/10/2026 – 13/12/2026), Khoa Công nghệ 
 | 1 | Cơ sở dữ liệu MySQL: migration + dữ liệu mẫu (seed) | ✅ Xong |
 | 2 | API Rails `/api/v1`: khóa học, lịch khai giảng, bài viết, tìm kiếm, cài đặt, biểu mẫu tư vấn (kiểm tra dữ liệu, giới hạn số lần gửi) | ✅ Xong |
 | 3 | Trang quản trị `/admin` (ActiveAdmin + Devise), giao diện theo màu ASTRA, chế độ Sáng/Tối | ✅ Xong |
-| 4 | Frontend React + Vite: trang chủ, danh sách khóa học (lọc nhóm, tìm kiếm, tải thêm), chi tiết khóa học + lịch khai giảng, bài viết, tìm kiếm, đăng nhập / đăng ký người dùng (`/dang-nhap`, `/dang-ky`, chế độ khách), 4 ngôn ngữ, Sáng/Tối | 🚧 Đang làm (xong phần khóa học) |
+| 4 | Frontend React + Vite: trang chủ, danh sách khóa học (lọc nhóm, tìm kiếm, tải thêm), chi tiết khóa học + lịch khai giảng, bài viết, tìm kiếm, đăng nhập / đăng ký người dùng (`/dang-nhap`, `/dang-ky`, chế độ khách), 3 ngôn ngữ, Sáng/Tối | 🚧 Đang làm (xong phần khóa học) |
 | 5 | Chatbot AI (`POST /api/v1/chat`), hiệu ứng GSAP / Three.js | ⏳ Chưa làm |
+
+## Sơ đồ kiến trúc
+
+![Sơ đồ kiến trúc website ASTRA](.github/assets/architecture.svg)
+
+- **Trình duyệt** tải giao diện React. React gọi API `/api/v1` bằng axios (kèm `locale`), khi phát triển thì đi qua proxy của Vite tới Rails cổng 3000.
+- Mọi yêu cầu API qua **rack-cors** (chỉ tên miền khai báo) và **rack-attack** (giới hạn số lần gọi) rồi mới tới controller; controller trả JSON bằng jbuilder.
+- Người dùng đăng nhập nhận token Bearer (máy chủ chỉ lưu bản băm SHA-256). Quản trị viên vào `/admin` bằng Devise (cookie phiên).
+- Active Record đọc ghi MySQL; ảnh bìa lưu bằng Active Storage trên ổ đĩa máy chủ (`backend/storage`), API trả về URL đầy đủ.
 
 ## Công nghệ
 
@@ -23,7 +32,7 @@ Dự án thực tập (10 tuần, 05/10/2026 – 13/12/2026), Khoa Công nghệ 
 | Quản trị | ActiveAdmin 4 (beta) + Devise, Tailwind CSS v4, Active Storage (ảnh bìa) |
 | Bảo mật API | `rack-cors` (chỉ cho phép tên miền khai báo), `rack-attack` (giới hạn số lần gọi) |
 | Đa ngôn ngữ | `vi`, `en`, `zh-Hans` (bảng `*_translations`, không có bản dịch thì trả bản `vi`) |
-| Frontend | React + Vite + React Router, Tailwind CSS, i18next, axios |
+| Frontend | React 19, Vite 8, React Router, Tailwind CSS v4 (Sáng/Tối), i18next, axios |
 | Kiểm thử | Minitest (integration test cho API và admin), RuboCop |
 
 ## Cấu trúc thư mục
@@ -78,6 +87,9 @@ Trang hiện có:
 | `/` | Trang chủ: chữ ASTRA lớn, dải chữ chạy tên khóa học, khóa học nổi bật, nhóm khóa học |
 | `/khoa-hoc` | Danh sách khóa học: lọc nhóm (`?category=`), tìm kiếm (chờ 500 ms sau khi ngừng gõ), nút "Tải thêm" |
 | `/khoa-hoc/:slug` | Chi tiết khóa học, lịch khai giảng, học phí, hotline / Zalo |
+| `/hoat-dong` | Hoạt động và sự kiện; bài đăng trong 7 ngày gần nhất có nhãn **MỚI** |
+| `/tuyen-dung` | Tin tuyển dụng |
+| `/bai-viet/:slug` | Chi tiết bài viết |
 
 Header và footer lấy hotline, địa chỉ, email, mạng xã hội từ `GET /api/v1/settings`. Ngôn ngữ chọn ở header được lưu lại và gửi kèm `locale` khi gọi API.
 

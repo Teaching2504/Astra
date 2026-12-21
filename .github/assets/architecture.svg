@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 790" width="1100" height="790" font-family="Segoe UI, 'Noto Sans', Helvetica, Arial, sans-serif"><defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#101F6B"/></marker><marker id="ans" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#101F6B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D6336C"/></marker><marker id="ars" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D6336C"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2430"/></marker><marker id="aks" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2430"/></marker></defs><rect width="1100" height="790" fill="#ffffff"/>
+<text x="24" y="34" font-size="18" font-weight="700" fill="#101F6B">Kiến trúc website ASTRA</text>
+<text x="24" y="54" font-size="12" fill="#4a5470">Trình duyệt → React (Vite) → Rails API /api/v1 và trang quản trị /admin → MySQL, ổ đĩa lưu ảnh</text>
+<rect x="200" y="76" width="260" height="400" rx="10" fill="#EEF2FB" stroke="none"/>
+<text x="214" y="96" font-size="12" fill="#4a5470">Giao diện · React + Vite (:5173)</text>
+<rect x="500" y="76" width="580" height="500" rx="10" fill="#EEF2FB" stroke="none"/>
+<text x="514" y="96" font-size="12" fill="#4a5470">Máy chủ · Ruby on Rails 8.1 + Puma (:3000)</text>
+<rect x="500" y="600" width="580" height="120" rx="10" fill="#EEF2FB" stroke="none"/>
+<text x="514" y="620" font-size="12" fill="#4a5470">Dữ liệu</text>
+<rect x="20" y="250" width="150" height="64" rx="7" fill="#ffffff" stroke="#1f2430" stroke-width="2"/>
+<text x="95.0" y="279.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">Trình duyệt</text>
+<text x="95.0" y="296.0" text-anchor="middle" font-size="11.5" fill="#4a5470">học viên, phụ huynh, khách</text>
+<rect x="20" y="520" width="150" height="64" rx="7" fill="#ffffff" stroke="#1f2430" stroke-width="2"/>
+<text x="95.0" y="549.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">Quản trị viên</text>
+<text x="95.0" y="566.0" text-anchor="middle" font-size="11.5" fill="#4a5470">trình duyệt, vào /admin</text>
+<rect x="215" y="108" width="230" height="56" rx="7" fill="#101F6B" stroke="#101F6B" stroke-width="1.5"/>
+<text x="330.0" y="133.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">React 19 SPA</text>
+<text x="330.0" y="150.0" text-anchor="middle" font-size="11.5" fill="#d9e6fa">React Router · đường dẫn sạch</text>
+<rect x="215" y="178" width="230" height="56" rx="7" fill="#D9E6FA" stroke="#101F6B" stroke-width="1.5"/>
+<text x="330.0" y="203.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">i18next</text>
+<text x="330.0" y="220.0" text-anchor="middle" font-size="11.5" fill="#4a5470">vi · en · zh-Hans</text>
+<rect x="215" y="248" width="230" height="56" rx="7" fill="#D9E6FA" stroke="#101F6B" stroke-width="1.5"/>
+<text x="330.0" y="273.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">Tailwind CSS v4</text>
+<text x="330.0" y="290.0" text-anchor="middle" font-size="11.5" fill="#4a5470">giao diện Sáng / Tối</text>
+<rect x="215" y="318" width="230" height="56" rx="7" fill="#D9E6FA" stroke="#101F6B" stroke-width="1.5"/>
+<text x="330.0" y="343.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">axios</text>
+<text x="330.0" y="360.0" text-anchor="middle" font-size="11.5" fill="#4a5470">gọi /api/v1 kèm locale</text>
+<rect x="215" y="400" width="230" height="56" rx="7" fill="#D9E6FA" stroke="#101F6B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="330.0" y="425.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">Vite proxy</text>
+<text x="330.0" y="442.0" text-anchor="middle" font-size="11.5" fill="#4a5470">/api, /rails → :3000</text>
+<rect x="520" y="140" width="190" height="58" rx="7" fill="#FFF1B8" stroke="#b38a00" stroke-width="1.5"/>
+<text x="615.0" y="166.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">rack-cors</text>
+<text x="615.0" y="183.0" text-anchor="middle" font-size="11.5" fill="#5c4600">chỉ cho tên miền khai báo</text>
+<rect x="520" y="222" width="190" height="58" rx="7" fill="#FFF1B8" stroke="#b38a00" stroke-width="1.5"/>
+<text x="615.0" y="248.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">rack-attack</text>
+<text x="615.0" y="265.0" text-anchor="middle" font-size="11.5" fill="#5c4600">giới hạn số lần gọi (429)</text>
+<rect x="760" y="104" width="300" height="74" rx="7" fill="#101F6B" stroke="#101F6B" stroke-width="1.5"/>
+<text x="910.0" y="130.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">API /api/v1</text>
+<text x="910.0" y="147.0" text-anchor="middle" font-size="11.5" fill="#d9e6fa">controller + jbuilder (JSON)</text>
+<text x="910.0" y="164.0" text-anchor="middle" font-size="11.5" fill="#d9e6fa">courses · posts · search · settings · leads · auth</text>
+<rect x="760" y="196" width="300" height="56" rx="7" fill="#ffffff" stroke="#1f2430" stroke-width="2"/>
+<text x="910.0" y="221.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">Xác thực người dùng</text>
+<text x="910.0" y="238.0" text-anchor="middle" font-size="11.5" fill="#4a5470">bcrypt · token Bearer (băm SHA-256)</text>
+<rect x="760" y="278" width="300" height="56" rx="7" fill="#ffffff" stroke="#1f2430" stroke-width="2"/>
+<text x="910.0" y="303.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">ActiveAdmin 4 + Devise</text>
+<text x="910.0" y="320.0" text-anchor="middle" font-size="11.5" fill="#4a5470">/admin · một tài khoản quản trị</text>
+<rect x="760" y="372" width="300" height="56" rx="7" fill="#ffffff" stroke="#1f2430" stroke-width="2"/>
+<text x="910.0" y="397.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">Active Record</text>
+<text x="910.0" y="414.0" text-anchor="middle" font-size="11.5" fill="#4a5470">model · migration · seed</text>
+<rect x="760" y="470" width="300" height="56" rx="7" fill="#ffffff" stroke="#1f2430" stroke-width="2"/>
+<text x="910.0" y="495.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">Active Storage</text>
+<text x="910.0" y="512.0" text-anchor="middle" font-size="11.5" fill="#4a5470">ảnh bìa · image_processing</text>
+<rect x="520" y="634" width="340" height="74" rx="7" fill="#D6F5EA" stroke="#2f8f6b" stroke-width="1.5"/>
+<text x="690.0" y="660.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">MySQL 8</text>
+<text x="690.0" y="677.0" text-anchor="middle" font-size="11.5" fill="#2c5e4c">courses, course_translations, course_schedules,</text>
+<text x="690.0" y="694.0" text-anchor="middle" font-size="11.5" fill="#2c5e4c">posts, post_translations, leads, settings, users, …</text>
+<rect x="880" y="634" width="180" height="74" rx="7" fill="#D6F5EA" stroke="#2f8f6b" stroke-width="1.5"/>
+<text x="970.0" y="660.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">Ổ đĩa máy chủ</text>
+<text x="970.0" y="677.0" text-anchor="middle" font-size="11.5" fill="#2c5e4c">backend/storage</text>
+<text x="970.0" y="694.0" text-anchor="middle" font-size="11.5" fill="#2c5e4c">file ảnh bìa</text>
+<polyline points="95,250 95,136 213,136" fill="none" stroke="#101F6B" stroke-width="1.8" marker-end="url(#an)"/>
+<text x="102" y="128" text-anchor="start" font-size="11.5" fill="#101F6B">tải giao diện</text>
+<polyline points="330,374 330,398" fill="none" stroke="#101F6B" stroke-width="1.8" marker-end="url(#an)"/>
+<polyline points="445,428 482,428 482,169 518,169" fill="none" stroke="#101F6B" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#an)"/>
+<text x="449" y="446" text-anchor="start" font-size="11.5" fill="#101F6B">JSON</text>
+<polyline points="615,198 615,220" fill="none" stroke="#101F6B" stroke-width="1.8" marker-end="url(#an)"/>
+<polyline points="710,251 735,251 735,141 758,141" fill="none" stroke="#101F6B" stroke-width="1.8" marker-end="url(#an)"/>
+<text x="716" y="133" text-anchor="start" font-size="11.5" fill="#101F6B">hợp lệ</text>
+<polyline points="910,178 910,194" fill="none" stroke="#D6336C" stroke-width="1.8" marker-end="url(#ar)" marker-start="url(#ars)"/>
+<text x="918" y="190" font-size="11" fill="#D6336C">kiểm tra token</text>
+<polyline points="170,552 472,552 472,306 758,306" fill="none" stroke="#D6336C" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="180" y="544" text-anchor="start" font-size="11.5" fill="#D6336C">đăng nhập (cookie phiên Devise)</text>
+<line x1="1060" y1="141" x2="1072" y2="141" stroke="#1f2430" stroke-width="1.8"/>
+<line x1="1060" y1="224" x2="1072" y2="224" stroke="#1f2430" stroke-width="1.8"/>
+<line x1="1060" y1="306" x2="1072" y2="306" stroke="#1f2430" stroke-width="1.8"/>
+<polyline points="1072,141 1072,400 1062,400" fill="none" stroke="#1f2430" stroke-width="1.8" marker-end="url(#ak)"/>
+<text x="1064" y="356" text-anchor="end" font-size="11.5" fill="#1f2430">đọc / ghi</text>
+<polyline points="758,400 690,400 690,632" fill="none" stroke="#1f2430" stroke-width="1.8" marker-end="url(#ak)"/>
+<text x="698" y="600" text-anchor="start" font-size="11.5" fill="#1f2430">SQL</text>
+<polyline points="970,526 970,632" fill="none" stroke="#1f2430" stroke-width="1.8" marker-end="url(#ak)"/>
+<text x="978" y="590" text-anchor="start" font-size="11.5" fill="#1f2430">lưu file</text>
+<polyline points="910,470 910,430" fill="none" stroke="#1f2430" stroke-width="1.8" marker-end="url(#ak)"/>
+<text x="918" y="455" text-anchor="start" font-size="11.5" fill="#1f2430">thông tin file</text>
+<rect x="24" y="731" width="22" height="14" rx="3" fill="#101F6B" stroke="#101F6B" stroke-width="1.5"/>
+<text x="54" y="742" font-size="12" fill="#1f2430">Thành phần chính</text>
+<rect x="197.2" y="731" width="22" height="14" rx="3" fill="#D9E6FA" stroke="#101F6B" stroke-width="1.5"/>
+<text x="227.2" y="742" font-size="12" fill="#1f2430">Frontend</text>
+<rect x="312.79999999999995" y="731" width="22" height="14" rx="3" fill="#ffffff" stroke="#1f2430" stroke-width="1.5"/>
+<text x="342.79999999999995" y="742" font-size="12" fill="#1f2430">Backend Rails</text>
+<rect x="464.4" y="731" width="22" height="14" rx="3" fill="#FFF1B8" stroke="#b38a00" stroke-width="1.5"/>
+<text x="494.4" y="742" font-size="12" fill="#1f2430">Bảo vệ API</text>
+<rect x="594.4" y="731" width="22" height="14" rx="3" fill="#D6F5EA" stroke="#2f8f6b" stroke-width="1.5"/>
+<text x="624.4" y="742" font-size="12" fill="#1f2430">Lưu trữ</text>
+<line x1="24" y1="766" x2="54" y2="766" stroke="#101F6B" stroke-width="2"/>
+<text x="62" y="770" font-size="12" fill="#1f2430">gọi API</text>
+<line x1="135" y1="766" x2="165" y2="766" stroke="#D6336C" stroke-width="2"/>
+<text x="173" y="770" font-size="12" fill="#1f2430">đăng nhập, token</text>
+<line x1="309" y1="766" x2="339" y2="766" stroke="#1f2430" stroke-width="2"/>
+<text x="347" y="770" font-size="12" fill="#1f2430">dữ liệu</text>
+<line x1="420" y1="766" x2="450" y2="766" stroke="#101F6B" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="458" y="770" font-size="12" fill="#1f2430">chỉ khi phát triển</text></svg>
