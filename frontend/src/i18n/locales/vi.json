@@ -117,10 +117,9 @@
   "banner": {
     "label": "Giới thiệu ASTRA",
     "introLead": "Trung tâm Ngoại ngữ",
-    "introQuote": "Ngôn ngữ là chiếc chìa khóa mở cánh cửa tương lai tới những cơ hội tốt đẹp.",
-    "planetHint": "Chạm hành tinh để xem khóa học",
-    "planetTitle": "Khóa học tại ASTRA",
-    "newBadge": "Mới cập nhật",
+    "planetHint": "Bấm để khám phá",
+    "planetTitle": "Chọn ngôi sao của bạn",
+    "newBadge": "Mới nhất",
     "newLead": "Chương trình",
     "newTitle": "đang tuyển sinh",
     "chipNew": "Đang tuyển sinh",
@@ -139,6 +138,22 @@
     "computer": {
       "lead": "Chương trình",
       "text": "Tin học cho thiếu nhi: làm quen máy tính, kỹ năng số an toàn và tư duy logic."
+    },
+    "latin": "Trong tiếng Latin, ASTRA có nghĩa là “những vì sao”, lấy cảm hứng từ câu ngạn ngữ",
+    "mottoText": "Những vì sao có thể ảnh hưởng, nhưng không quyết định số phận của chúng ta.",
+    "mission": "Chúng tôi hướng đến môi trường đào tạo đa ngôn ngữ với đầy sự hứng khởi và hiệu quả, để học viên tự tin bước đi trên hành trình khám phá thế giới và chinh phục ước mơ",
+    "about": "Về Astra",
+    "consult": "Nhận tư vấn",
+    "planetSub": "Mỗi khóa học là một ngôi sao – bấm để khám phá.",
+    "planetNote": "Với Astra, mỗi học sinh đều là một ngôi sao mang trong mình những tiềm năng riêng. Thông qua giáo dục, Astra mong muốn cùng các em mở khóa tri thức, khám phá tiềm năng và tự tin chắp cánh cho tương lai.",
+    "planetAll": "Xem các khóa học",
+    "constellation": "Chòm sao ASTRA",
+    "stars": {
+      "english": "Anh ngữ",
+      "ielts": "IELTS",
+      "communication": "Giao tiếp",
+      "chinese": "Tiếng Hoa",
+      "computer": "Tin học"
     }
   },
   "postType": {

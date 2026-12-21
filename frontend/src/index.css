@@ -196,6 +196,7 @@ h1, h2, h3 {
 }
 
 .slide.cosmic h1 {
+  text-wrap: balance;
   color: #fff;
   text-transform: uppercase;
   font-size: clamp(30px, 4.2vw, 60px);
@@ -386,24 +387,6 @@ h1, h2, h3 {
   animation-delay: -2s;
 }
 
-.dangler {
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  left: 46%;
-  width: clamp(54px, 6vw, 86px);
-  pointer-events: none;
-  transform-origin: top center;
-  animation: sway 6s ease-in-out infinite alternate;
-  filter: invert(1) brightness(1.4);
-  opacity: 0.85;
-}
-
-@keyframes sway {
-  from { transform: rotate(-4deg); }
-  to { transform: rotate(4deg); }
-}
-
 .ph .chip {
   position: absolute;
   display: flex;
@@ -450,10 +433,10 @@ h1, h2, h3 {
 .yplanet {
   position: absolute;
   z-index: 3;
-  right: 12%;
-  top: 22%;
-  width: clamp(120px, 15vw, 220px);
-  aspect-ratio: 1;
+  right: 17%;
+  top: 19%;
+  width: clamp(200px, 24vw, 470px);
+  aspect-ratio: 240 / 200;
   border: 0;
   padding: 0;
   background: none;
@@ -464,64 +447,368 @@ h1, h2, h3 {
 .yplanet svg {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 40px rgba(255, 202, 0, 0.45));
-  transition: transform 0.3s;
+  overflow: visible;
+  filter: drop-shadow(0 0 30px rgba(255, 202, 0, 0.35));
+  transition: transform 0.35s;
 }
 
 .yplanet:hover svg {
-  transform: scale(1.06) rotate(-4deg);
+  transform: scale(1.05) rotate(-3deg);
 }
 
 .yplanet .yhint {
   position: absolute;
   left: 50%;
-  bottom: -30px;
+  top: 102%;
   transform: translateX(-50%);
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.8);
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--color-navy);
+  font-size: 12px;
+  font-weight: 700;
   white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s;
+}
+
+.yplanet:hover .yhint {
+  transform: translateX(-50%) translateY(-3px);
+}
+
+.cz-blue {
+  position: absolute;
+  z-index: 2;
+  right: 7%;
+  top: 14%;
+  width: clamp(90px, 8vw, 160px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.cz-blue svg {
+  position: absolute;
+  inset: 25%;
+  width: 50%;
+  animation: fl 7s ease-in-out infinite alternate;
+}
+
+.cz-blue .orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgba(174, 182, 232, 0.4);
+  border-radius: 50%;
+  animation: spin 16s linear infinite;
+}
+
+.cz-blue .orbit i {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.cz-peach {
+  position: absolute;
+  z-index: 2;
+  left: 56%;
+  top: 60%;
+  width: clamp(90px, 8.5vw, 170px);
+  pointer-events: none;
+  filter: drop-shadow(0 0 24px rgba(240, 167, 124, 0.3));
+  animation: fl 9s ease-in-out infinite alternate;
+  animation-delay: -3s;
+}
+
+.cz-const {
+  position: absolute;
+  z-index: 2;
+  left: 44%;
+  top: 27%;
+  width: clamp(110px, 8vw, 170px);
+  aspect-ratio: 200 / 140;
+  pointer-events: none;
+}
+
+.cz-const svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cz-const path {
+  fill: none;
+  stroke: rgba(200, 212, 255, 0.35);
+  stroke-width: 1.2;
+}
+
+.cz-const circle {
+  fill: rgba(220, 228, 255, 0.7);
+}
+
+.cz-const i {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  animation: czspark 2.8s ease-in-out infinite alternate;
+}
+
+.cz-const i::before {
+  content: "";
+  position: absolute;
+  inset: -70%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 212, 255, 0.3) 0%, rgba(200, 212, 255, 0.1) 45%, transparent 70%);
+}
+
+.cz-const i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  filter: drop-shadow(0 0 4px #fff);
+}
+
+@keyframes czspark {
+  from { transform: scale(0.7) rotate(0); opacity: 0.6; }
+  to { transform: scale(1.08) rotate(18deg); opacity: 1; }
+}
+
+.cz-astra {
+  position: absolute;
+  z-index: 4;
+  right: max(6%, 100px);
+  bottom: 96px;
+  width: clamp(380px, 33vw, 640px);
+}
+
+.cz-astra p {
+  position: absolute;
+  right: 0;
+  top: -62px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(223, 228, 255, 0.6);
+}
+
+.cz-astra .field {
+  position: relative;
+  height: 80px;
+}
+
+.cz-astra svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cz-astra polyline {
+  fill: none;
+  stroke: rgba(200, 212, 255, 0.45);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.cz-astra a {
+  position: absolute;
+  width: 0;
+  height: 0;
+  color: rgba(223, 228, 255, 0.85);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.cz-astra a i {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  background: var(--color-yellow);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 6px rgba(255, 202, 0, 0.8));
+  transition: transform 0.25s;
+  animation: tw 3s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+.cz-astra a span {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.cz-astra a.up span {
+  top: auto;
+  bottom: 14px;
+}
+
+.cz-astra a:hover span,
+.cz-astra a:focus-visible span {
+  color: var(--color-yellow);
+}
+
+.cz-astra a:hover i,
+.cz-astra a:focus-visible i {
+  transform: scale(1.5) rotate(45deg);
+}
+
+.slide.cosmic h1 b.astra-word {
+  position: relative;
+  width: fit-content;
+  cursor: pointer;
+  animation: astra-wipe 1.3s cubic-bezier(0.65, 0, 0.25, 1) both;
+}
+
+.astra-word::after {
+  content: "";
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  left: 0;
+  width: 6px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 0 18px 6px rgba(255, 226, 122, 0.85);
+  opacity: 0;
+  animation: astra-beam 1.3s cubic-bezier(0.65, 0, 0.25, 1) both;
+}
+
+@keyframes astra-wipe {
+  from { clip-path: inset(-30% 100% -30% -10%); }
+  to { clip-path: inset(-30% -10% -30% -10%); }
+}
+
+@keyframes astra-beam {
+  0% { left: 0; opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.slide.cosmic .latin {
+  margin-bottom: 16px;
+  color: #dfe4ff;
+}
+
+.cosmic .quote.motto b {
+  color: var(--color-yellow);
+}
+
+.cosmic .quote.motto span {
+  color: #fff;
+  font-size: clamp(12px, 1vw, 14px);
+}
+
+.slide.cosmic .mission span {
+  color: var(--color-yellow);
+}
+
+.btn.line.dotted::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .pinfo {
   position: absolute;
-  z-index: 5;
+  z-index: 7;
   right: 6%;
   top: 50%;
   transform: translateY(-50%);
-  width: min(400px, calc(100% - 40px));
-  max-height: calc(100% - 180px);
+  width: min(460px, calc(100% - 40px));
+  max-height: calc(100% - 140px);
   overflow: auto;
-  padding: 24px;
-  border-radius: 22px;
-  background: rgba(10, 18, 70, 0.82);
+  padding: 26px 24px 24px;
+  border-radius: 24px;
+  background: rgba(10, 18, 70, 0.88);
   backdrop-filter: blur(12px);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 20px 60px rgba(0, 0, 0, 0.35);
   color: #dfe4ff;
+  animation: pinfo-in 0.35s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+@keyframes pinfo-in {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 .pinfo h3 {
   color: var(--color-yellow);
-  font-size: 17px;
-  margin-bottom: 12px;
-  padding-right: 30px;
+  font-size: clamp(17px, 1.3vw, 21px);
+  margin-bottom: 8px;
+  padding-right: 40px;
+}
+
+.pinfo .psub {
+  margin: 0 0 18px;
+  max-width: none;
+  color: #fff;
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .pinfo .close {
   position: absolute;
-  right: 14px;
-  top: 10px;
+  right: 16px;
+  top: 16px;
+  width: 36px;
+  height: 36px;
   border: 0;
-  background: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
   color: #fff;
-  font-size: 26px;
+  font-size: 22px;
+  line-height: 1;
   cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pinfo .close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.pinfo hr {
+  margin: 18px 0 14px;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pinfo .pnote {
+  max-width: none;
+  margin: 0 0 16px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #dfe4ff;
 }
 
 .pnew {
   position: relative;
   display: block;
-  margin: 0 0 12px;
-  padding: 12px 40px 12px 14px;
+  margin: 0 0 14px;
+  padding: 14px 44px 14px 16px;
   border-radius: 14px;
   background: var(--color-yellow);
   color: var(--color-navy);
@@ -548,14 +835,17 @@ h1, h2, h3 {
 
 .pnew strong {
   display: block;
-  font-size: 13.5px;
+  font-size: 15px;
 }
 
 .pnew small {
-  display: block;
-  font-size: 11px;
-  opacity: 0.8;
-  margin-top: 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 11.5px;
+  opacity: 0.85;
+  margin-top: 4px;
 }
 
 .pnew span {
@@ -575,7 +865,7 @@ h1, h2, h3 {
 }
 
 .pc {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   position: relative;
   padding: 9px 13px 9px 26px;
@@ -624,7 +914,11 @@ h1, h2, h3 {
 .dots {
   display: flex;
   gap: 8px;
-  flex: 1;
+  flex: 0 1 460px;
+}
+
+.ctrl .arrow.next {
+  margin-left: auto;
 }
 
 .dot {
@@ -805,26 +1099,29 @@ h1, h2, h3 {
   }
 
   .yplanet .yhint {
-    left: auto;
-    right: 0;
-    transform: none;
-    width: 120px;
-    white-space: normal;
-    text-align: right;
-    line-height: 1.4;
-    bottom: -40px;
+    padding: 6px 12px;
+    font-size: 11px;
   }
 
   .ph .chip,
   .ph .badge,
-  .dangler {
+  .cz-const,
+  .cz-peach,
+  .cz-astra {
     display: none;
   }
 
   .yplanet {
-    right: 6%;
+    right: 4%;
     top: 96px;
-    width: 96px;
+    width: 150px;
+  }
+
+  .cz-blue {
+    right: 3%;
+    top: auto;
+    bottom: 110px;
+    width: 80px;
   }
 
   .ctrl .arrow {
@@ -884,6 +1181,19 @@ h1, h2, h3 {
     display: none;
   }
 
+  .yplanet {
+    width: 100px;
+    top: 84px;
+  }
+
+  .cz-blue {
+    display: none;
+  }
+
+  .slide.cosmic .mission {
+    display: none;
+  }
+
   .ctrl .inner {
     padding-right: 72px;
   }
@@ -898,6 +1208,31 @@ h1, h2, h3 {
 
   .slide h1 b {
     font-size: 1.1em;
+  }
+}
+
+@media (max-height: 820px) and (min-width: 981px) {
+  .slide.cosmic h1 {
+    font-size: clamp(28px, min(4.2vw, 6.2vh), 60px);
+    margin-bottom: 12px;
+  }
+
+  .slide.cosmic .latin {
+    display: none;
+  }
+
+  .slide.cosmic .quote {
+    margin-bottom: 14px;
+    padding: 10px 16px;
+  }
+
+  .slide.cosmic .mission {
+    margin-bottom: 16px;
+  }
+
+  .yplanet {
+    top: 15%;
+    width: clamp(200px, 22vw, 400px);
   }
 }
 

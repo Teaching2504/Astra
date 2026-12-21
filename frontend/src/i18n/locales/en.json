@@ -117,10 +117,9 @@
   "banner": {
     "label": "About ASTRA",
     "introLead": "Language Center",
-    "introQuote": "Language is the key that opens the door to a future full of opportunities.",
-    "planetHint": "Tap the planet to see courses",
-    "planetTitle": "Courses at ASTRA",
-    "newBadge": "Recently added",
+    "planetHint": "Tap to explore",
+    "planetTitle": "Choose your star",
+    "newBadge": "Newest",
     "newLead": "Programs",
     "newTitle": "now enrolling",
     "chipNew": "Now enrolling",
@@ -139,6 +138,22 @@
     "computer": {
       "lead": "Programs",
       "text": "Computer skills for kids: getting started, safe digital habits and logical thinking."
+    },
+    "latin": "In Latin, ASTRA means “the stars”, inspired by the proverb",
+    "mottoText": "The stars may influence us, but they do not decide our destiny.",
+    "mission": "We build an inspiring and effective multilingual learning environment so students can confidently explore the world and chase their dreams",
+    "about": "About Astra",
+    "consult": "Get advice",
+    "planetSub": "Every course is a star – tap to explore.",
+    "planetNote": "At Astra, every student is a star with their own potential. Through education, Astra hopes to help them unlock knowledge, discover their strengths and confidently spread their wings.",
+    "planetAll": "View courses",
+    "constellation": "ASTRA constellation",
+    "stars": {
+      "english": "English",
+      "ielts": "IELTS",
+      "communication": "Speaking",
+      "chinese": "Chinese",
+      "computer": "Computing"
     }
   },
   "postType": {

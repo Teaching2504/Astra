@@ -117,10 +117,9 @@
   "banner": {
     "label": "ASTRA 介绍",
     "introLead": "外语中心",
-    "introQuote": "语言是开启未来美好机遇之门的钥匙。",
-    "planetHint": "点击星球查看课程",
-    "planetTitle": "ASTRA 课程",
-    "newBadge": "最新上线",
+    "planetHint": "点击探索",
+    "planetTitle": "选择你的星星",
+    "newBadge": "最新",
     "newLead": "课程",
     "newTitle": "正在招生",
     "chipNew": "正在招生",
@@ -139,6 +138,22 @@
     "computer": {
       "lead": "课程",
       "text": "少儿电脑课：认识电脑、安全上网与逻辑思维。"
+    },
+    "latin": "在拉丁语中，ASTRA 意为“群星”，灵感源自一句谚语",
+    "mottoText": "星辰可以影响我们，但不能决定我们的命运。",
+    "mission": "我们致力于打造充满活力且高效的多语言学习环境，让学员自信地探索世界、实现梦想",
+    "about": "关于 Astra",
+    "consult": "获取咨询",
+    "planetSub": "每门课程都是一颗星——点击探索。",
+    "planetNote": "在 Astra，每位学生都是一颗拥有独特潜能的星星。通过教育，Astra 希望与孩子们一起开启知识之门、发掘潜能，自信地展翅飞向未来。",
+    "planetAll": "查看课程",
+    "constellation": "ASTRA 星座",
+    "stars": {
+      "english": "英语",
+      "ielts": "IELTS",
+      "communication": "口语交际",
+      "chinese": "中文",
+      "computer": "信息技术"
     }
   },
   "postType": {
