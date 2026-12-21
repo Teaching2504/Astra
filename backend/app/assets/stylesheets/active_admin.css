@@ -312,6 +312,191 @@ html.dark .status-tag {
   }
 }
 
+body.astra-login {
+  background-color: #f4f4f2;
+  overflow-x: hidden;
+}
+
+html.dark body.astra-login {
+  background-color: #070e33;
+}
+
+.astra-login-bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: top left;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+html.dark .astra-login-bg {
+  display: none;
+}
+
+html.dark body.astra-login {
+  background-image: radial-gradient(circle at 80% 10%, #1b2a80 0%, transparent 45%), radial-gradient(circle at 0% 100%, rgb(255 202 0 / 0.12) 0%, transparent 40%);
+}
+
+.astra-login-scene {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+
+.astra-login-astronaut {
+  position: absolute;
+  top: 0;
+  right: 22%;
+  height: min(62vh, 560px);
+  width: auto;
+  transform-origin: top center;
+  animation: astra-login-sway 6s ease-in-out infinite alternate;
+}
+
+.astra-login-stars {
+  position: absolute;
+  top: 16%;
+  right: calc(22% - 40px);
+  width: clamp(240px, 20vw, 360px);
+  animation: astra-login-twinkle 4s ease-in-out infinite alternate;
+}
+
+html.dark .astra-login-astronaut {
+  filter: invert(1) brightness(1.4);
+  opacity: 0.85;
+}
+
+@media (min-width: 1024px) {
+  .astra-login-scene {
+    display: block;
+  }
+}
+
+@keyframes astra-login-sway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+
+@keyframes astra-login-twinkle {
+  from { opacity: 0.7; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astra-login-astronaut,
+  .astra-login-stars {
+    animation: none;
+  }
+}
+
+.astra-login-label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-astra-navy);
+}
+
+html.dark .astra-login-label {
+  color: #fff;
+}
+
+.astra-login-input {
+  display: block;
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 1.1rem;
+  border: 2px solid transparent;
+  border-radius: 0.9rem;
+  background-color: #f3f3f3;
+  color: var(--color-astra-navy);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.astra-login-input:focus {
+  border-color: var(--color-astra-navy);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgb(255 202 0 / 0.35);
+}
+
+html.dark .astra-login-input {
+  background-color: rgb(255 255 255 / 0.07);
+  color: #fff;
+}
+
+html.dark .astra-login-input:focus {
+  border-color: var(--color-astra-yellow);
+  background-color: rgb(255 255 255 / 0.1);
+}
+
+.astra-login-check {
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 0.3rem;
+  accent-color: var(--color-astra-navy);
+}
+
+.astra-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  transition: transform 0.15s, background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.astra-login-btn:hover {
+  transform: translateY(-1px);
+}
+
+.astra-login-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgb(16 31 107 / 0.3);
+}
+
+.astra-login-btn-primary {
+  background-color: var(--color-astra-yellow);
+  color: var(--color-astra-navy);
+  box-shadow: 0 10px 24px -12px rgb(255 202 0 / 0.9);
+}
+
+.astra-login-btn-primary:hover {
+  background-color: #f0bd00;
+}
+
+.astra-login-btn-outline {
+  text-decoration: none;
+  border: 2px solid var(--color-astra-navy);
+  color: var(--color-astra-navy);
+  background-color: transparent;
+}
+
+.astra-login-btn-outline:hover {
+  background-color: var(--color-astra-navy);
+  color: #fff;
+}
+
+html.dark .astra-login-btn-outline {
+  border-color: rgb(255 255 255 / 0.6);
+  color: #fff;
+}
+
+html.dark .astra-login-btn-outline:hover {
+  background-color: #fff;
+  color: var(--color-astra-navy);
+}
+
 .formtastic .login-inputs {
   background: transparent;
   border: 0;
