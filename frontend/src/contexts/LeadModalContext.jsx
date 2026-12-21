@@ -47,15 +47,15 @@ export function LeadModalProvider({ children }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="lead-modal-title"
-            className="relative max-h-[92vh] w-full max-w-[480px] overflow-auto rounded-3xl bg-white p-7 shadow-[0_10px_40px_rgba(16,31,107,0.25)] sm:p-8 dark:bg-night-surface"
+            className="relative max-h-[92vh] w-full max-w-[540px] overflow-auto rounded-3xl border-4 border-yellow bg-white px-6 py-8 shadow-[0_10px_40px_rgba(16,31,107,0.25)] sm:px-11 sm:py-9 dark:bg-night-surface"
           >
             <button type="button" onClick={close} aria-label={t("lead.close")} className="absolute right-4 top-3 text-3xl leading-none text-navy dark:text-white">
               ×
             </button>
-            <h3 id="lead-modal-title" className="pr-8 text-lg font-bold">
+            <h3 id="lead-modal-title" className="px-6 text-center text-[clamp(24px,4vw,34px)] font-extrabold uppercase leading-tight">
               {t("lead.title")}
             </h3>
-            <p className="mb-5 mt-1 text-[12.5px]">{t("lead.text")}</p>
+            <p className="mx-auto mb-6 mt-4 max-w-[400px] text-center text-[13px] leading-relaxed">{t("lead.text")}</p>
             <LeadForm compact defaultCourseId={state.courseId} onDone={close} />
           </div>
         </div>

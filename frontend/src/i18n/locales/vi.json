@@ -78,7 +78,7 @@
   "footer": {
     "contact": "Liên hệ",
     "follow": "Theo dõi ASTRA",
-    "taxCode": "MST",
+    "taxCode": "Mã số thuế",
     "map": "Xem bản đồ",
     "rights": "Bảo lưu mọi quyền.",
     "links": "Liên kết"
@@ -95,20 +95,20 @@
   },
   "lead": {
     "cta": "Tư vấn miễn phí",
-    "title": "Đăng ký tư vấn miễn phí",
-    "text": "Để lại thông tin, ASTRA sẽ gọi lại để tư vấn lộ trình và xếp lớp phù hợp.",
+    "title": "Tư vấn miễn phí",
+    "text": "Vui lòng trả lời các thông tin bên dưới để chuyên viên tư vấn Astra có thể hỗ trợ chính xác nhất thông tin bạn cần nhé!",
     "name": "Họ và tên",
     "phone": "Số điện thoại",
     "email": "Email",
-    "course": "Khóa học quan tâm",
-    "anyCourse": "Chưa chọn / cần tư vấn",
-    "message": "Lời nhắn",
-    "submit": "Gửi đăng ký",
+    "course": "Khóa học",
+    "message": "Nhu cầu tư vấn khác",
+    "submit": "Gửi thông tin",
     "sending": "Đang gửi…",
     "thanks": "Cảm ơn bạn! ASTRA sẽ liên hệ sớm nhất.",
     "failed": "Chưa gửi được. Vui lòng thử lại hoặc gọi hotline.",
-    "required": "Vui lòng nhập họ tên và số điện thoại.",
-    "close": "Đóng"
+    "required": "Vui lòng nhập họ tên, số điện thoại và chọn khóa học.",
+    "close": "Đóng",
+    "ufo": "Bấm để nhận tư vấn miễn phí"
   },
   "fab": {
     "map": "Xem bản đồ",

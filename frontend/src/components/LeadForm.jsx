@@ -32,7 +32,7 @@ export default function LeadForm({ defaultCourseId = "", onDone, compact = false
 
   const submit = async (event) => {
     event.preventDefault();
-    if (!values.full_name.trim() || !values.phone.trim()) {
+    if (!values.full_name.trim() || !values.phone.trim() || !values.course_id) {
       setStatus({ state: "error", message: t("lead.required"), fields: {} });
       return;
     }
@@ -61,28 +61,30 @@ export default function LeadForm({ defaultCourseId = "", onDone, compact = false
   const described = (name) => (status.fields[name] ? `${id}-${name}-error` : undefined);
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-3.5">
-      <div className={`grid gap-3.5 ${compact ? "" : "sm:grid-cols-2"}`}>
-        <label className="field">
-          <span>{t("lead.name")} *</span>
-          <input name="full_name" value={values.full_name} onChange={change} autoComplete="name" maxLength={100} aria-invalid={!!status.fields.full_name} aria-describedby={described("full_name")} />
+    <form onSubmit={submit} noValidate className="lead-form">
+      <div className={`grid gap-3 ${compact ? "" : "sm:grid-cols-2"}`}>
+        <label className="lead-field">
+          <span className="sr-only">{t("lead.name")} *</span>
+          <input name="full_name" value={values.full_name} onChange={change} placeholder={`${t("lead.name")} *`} autoComplete="name" maxLength={100} required aria-invalid={!!status.fields.full_name} aria-describedby={described("full_name")} />
           {fieldError("full_name")}
         </label>
-        <label className="field">
-          <span>{t("lead.phone")} *</span>
-          <input name="phone" type="tel" value={values.phone} onChange={change} autoComplete="tel" maxLength={20} aria-invalid={!!status.fields.phone} aria-describedby={described("phone")} />
+        <label className="lead-field">
+          <span className="sr-only">{t("lead.phone")} *</span>
+          <input name="phone" type="tel" value={values.phone} onChange={change} placeholder={`${t("lead.phone")} *`} autoComplete="tel" maxLength={20} required aria-invalid={!!status.fields.phone} aria-describedby={described("phone")} />
           {fieldError("phone")}
         </label>
       </div>
-      <label className="field">
-        <span>{t("lead.email")}</span>
-        <input name="email" type="email" value={values.email} onChange={change} autoComplete="email" maxLength={255} aria-invalid={!!status.fields.email} aria-describedby={described("email")} />
+      <label className="lead-field">
+        <span className="sr-only">{t("lead.email")}</span>
+        <input name="email" type="email" value={values.email} onChange={change} placeholder={t("lead.email")} autoComplete="email" maxLength={255} aria-invalid={!!status.fields.email} aria-describedby={described("email")} />
         {fieldError("email")}
       </label>
-      <label className="field">
-        <span>{t("lead.course")}</span>
-        <select name="course_id" value={values.course_id} onChange={change} aria-invalid={!!status.fields.course} aria-describedby={described("course")}>
-          <option value="">{t("lead.anyCourse")}</option>
+      <label className="lead-field">
+        <span className="sr-only">{t("lead.course")} *</span>
+        <select name="course_id" value={values.course_id} onChange={change} required className={values.course_id ? "" : "is-empty"} aria-invalid={!!status.fields.course} aria-describedby={described("course")}>
+          <option value="" disabled>
+            {t("lead.course")} *
+          </option>
           {courses.map((course) => (
             <option key={course.id} value={course.id}>
               {course.title}
@@ -91,15 +93,20 @@ export default function LeadForm({ defaultCourseId = "", onDone, compact = false
         </select>
         {fieldError("course")}
       </label>
-      <label className="field">
-        <span>{t("lead.message")}</span>
-        <textarea name="message" rows={compact ? 2 : 3} value={values.message} onChange={change} maxLength={1000} aria-invalid={!!status.fields.message} aria-describedby={described("message")} />
+      <label className="lead-field">
+        <span className="sr-only">{t("lead.message")}</span>
+        <textarea name="message" rows={compact ? 4 : 3} value={values.message} onChange={change} placeholder={t("lead.message")} maxLength={1000} aria-invalid={!!status.fields.message} aria-describedby={described("message")} />
         {fieldError("message")}
       </label>
       <input type="text" name="website" value={values.website} onChange={change} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-      <button type="submit" className="btn mt-1" disabled={status.state === "sending"}>
-        {status.state === "sending" ? t("lead.sending") : t("lead.submit")}
-      </button>
+      <div className="flex justify-end">
+        <button type="submit" className="lead-submit" disabled={status.state === "sending"}>
+          {status.state === "sending" ? t("lead.sending") : t("lead.submit")}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 3 3 10.5l7 2.5m11-10-4 18-7-8m11-10L10 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </div>
       <p
         className={`m-0 min-h-[1.4em] text-[12.5px] font-medium ${status.state === "error" ? "text-[#c0392b] dark:text-rose" : "text-[#0b7a4b] dark:text-mint"}`}
         role={status.state === "error" ? "alert" : "status"}

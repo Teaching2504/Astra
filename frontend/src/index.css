@@ -1843,3 +1843,339 @@ h1, h2, h3 {
   86% { rotate: -6deg; }
   92% { rotate: 4deg; }
 }
+
+.site-footer {
+  position: relative;
+  margin-top: 40px;
+  color: #fff;
+  font-size: 13px;
+}
+
+.site-footer-arc {
+  display: block;
+  width: 100%;
+  height: clamp(48px, 8vw, 120px);
+  margin-bottom: -1px;
+}
+
+.site-footer-arc path {
+  fill: var(--color-navy);
+}
+
+.dark .site-footer-arc path {
+  fill: #08103a;
+}
+
+.site-footer-body {
+  background: var(--color-navy);
+  padding: 8px 24px 28px;
+  text-align: center;
+}
+
+.dark .site-footer-body {
+  background: #08103a;
+}
+
+.site-footer-body svg {
+  fill: currentColor;
+}
+
+.site-footer-address {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 540px;
+  margin: 28px auto 0;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.site-footer-address svg {
+  width: 26px;
+  height: 26px;
+  color: var(--color-yellow);
+}
+
+.site-footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 0;
+  margin-top: 20px;
+}
+
+.site-footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 40px;
+  color: #fff;
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.site-footer-contact a + a {
+  border-left: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.site-footer-contact a:hover {
+  color: var(--color-yellow);
+}
+
+.site-footer-contact svg {
+  width: 22px;
+  height: 22px;
+  color: var(--color-yellow);
+}
+
+.site-footer-company {
+  margin-top: 30px;
+  line-height: 1.7;
+}
+
+.site-footer-company strong {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.site-footer-company p {
+  margin: 6px 0 0;
+}
+
+.site-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: 940px;
+  margin: 40px auto 0;
+}
+
+.site-footer-bottom p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+}
+
+.site-footer-socials {
+  display: flex;
+  gap: 18px;
+}
+
+.site-footer-socials a {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--color-yellow);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.site-footer-socials a:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.site-footer-socials svg {
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 640px) {
+  .site-footer-contact {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .site-footer-contact a {
+    padding: 2px 0;
+  }
+
+  .site-footer-contact a + a {
+    border-left: 0;
+  }
+
+  .site-footer-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .site-footer-body {
+    padding-bottom: 170px;
+  }
+}
+
+.lead-form {
+  display: grid;
+  gap: 12px;
+}
+
+.lead-field {
+  display: grid;
+  gap: 4px;
+}
+
+.lead-field input,
+.lead-field select,
+.lead-field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #8297e3;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--color-ink);
+  font: 400 14px "Unbounded", "Noto Sans SC", sans-serif;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.lead-field textarea {
+  resize: vertical;
+}
+
+.lead-field ::placeholder,
+.lead-field select.is-empty {
+  color: #8a8f9c;
+}
+
+.lead-field select option {
+  color: var(--color-ink);
+}
+
+.lead-field input:focus,
+.lead-field select:focus,
+.lead-field textarea:focus {
+  outline: 0;
+  border-color: var(--color-navy);
+  box-shadow: 0 0 0 3px rgba(255, 202, 0, 0.45);
+}
+
+.lead-field [aria-invalid="true"] {
+  border-color: #c0392b;
+}
+
+.dark .lead-field input,
+.dark .lead-field select,
+.dark .lead-field textarea {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.dark .lead-field select option {
+  color: var(--color-ink);
+}
+
+.dark .lead-field input:focus,
+.dark .lead-field select:focus,
+.dark .lead-field textarea:focus {
+  border-color: var(--color-yellow);
+}
+
+.lead-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-yellow);
+  color: var(--color-navy);
+  font: 800 13.5px "Unbounded", "Noto Sans SC", sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.lead-submit:hover {
+  background: #f0bd00;
+  transform: translateY(-1px);
+}
+
+.lead-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.lead-submit svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ufo-fab {
+  position: fixed;
+  right: 64px;
+  bottom: 70px;
+  z-index: 29;
+  width: 170px;
+  height: 150px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  animation: ufo-hover 4s ease-in-out infinite;
+}
+
+.ufo-fab img {
+  position: relative;
+  width: 100%;
+  filter: drop-shadow(0 10px 14px rgba(16, 31, 107, 0.35));
+  transition: transform 0.25s;
+}
+
+.ufo-fab:hover img,
+.ufo-fab:focus-visible img {
+  transform: scale(1.06) rotate(-4deg);
+}
+
+.ufo-fab:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 4px;
+  border-radius: 24px;
+}
+
+.ufo-glow {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: 70%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 184, 0.95) 0%, rgba(255, 202, 0, 0.35) 45%, transparent 70%);
+  animation: ufo-pulse 2.6s ease-in-out infinite;
+}
+
+.ufo-beam {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 90%;
+  height: 120%;
+  translate: -50% 0;
+  background: linear-gradient(to bottom, rgba(255, 244, 184, 0.75), rgba(255, 244, 184, 0));
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+  animation: ufo-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes ufo-hover {
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes ufo-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ufo-fab {
+    display: none;
+  }
+}
+

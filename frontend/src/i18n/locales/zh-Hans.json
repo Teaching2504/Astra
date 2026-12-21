@@ -95,20 +95,20 @@
   },
   "lead": {
     "cta": "免费咨询",
-    "title": "预约免费咨询",
-    "text": "留下您的信息，ASTRA 将回电为您推荐合适的课程。",
+    "title": "免费咨询",
+    "text": "请填写以下信息，以便 ASTRA 顾问为您提供最准确的帮助！",
     "name": "姓名",
     "phone": "电话号码",
     "email": "电子邮件",
-    "course": "感兴趣的课程",
-    "anyCourse": "尚未确定 / 需要咨询",
-    "message": "留言",
-    "submit": "提交",
+    "course": "课程",
+    "message": "其他咨询需求",
+    "submit": "提交信息",
     "sending": "正在提交…",
     "thanks": "谢谢您！ASTRA 将尽快与您联系。",
     "failed": "提交失败，请重试或拨打热线。",
-    "required": "请输入姓名和电话号码。",
-    "close": "关闭"
+    "required": "请填写姓名、电话号码并选择课程。",
+    "close": "关闭",
+    "ufo": "点击获取免费咨询"
   },
   "fab": {
     "map": "查看地图",

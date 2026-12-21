@@ -95,20 +95,20 @@
   },
   "lead": {
     "cta": "Free consultation",
-    "title": "Book a free consultation",
-    "text": "Leave your details and ASTRA will call you back to suggest a suitable class.",
+    "title": "Free consultation",
+    "text": "Please answer the questions below so an ASTRA advisor can give you exactly the information you need!",
     "name": "Full name",
     "phone": "Phone number",
     "email": "Email",
-    "course": "Course of interest",
-    "anyCourse": "Not sure yet / need advice",
-    "message": "Message",
-    "submit": "Send",
+    "course": "Course",
+    "message": "Other questions or needs",
+    "submit": "Send information",
     "sending": "Sending…",
     "thanks": "Thank you! ASTRA will contact you soon.",
     "failed": "Could not send. Please try again or call our hotline.",
-    "required": "Please enter your name and phone number.",
-    "close": "Close"
+    "required": "Please enter your name and phone number and choose a course.",
+    "close": "Close",
+    "ufo": "Click for a free consultation"
   },
   "fab": {
     "map": "Open map",

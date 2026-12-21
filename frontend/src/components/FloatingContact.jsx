@@ -1,5 +1,20 @@
 import { useTranslation } from "react-i18next";
 import { telHref, useSettings } from "../contexts/SettingsContext";
+import { useLeadModal } from "../contexts/LeadModalContext";
+import ufo from "../assets/astra/ufo-astronaut.svg";
+
+function UfoButton() {
+  const { t } = useTranslation();
+  const openLead = useLeadModal();
+
+  return (
+    <button type="button" className="ufo-fab" onClick={() => openLead()} aria-label={t("lead.ufo")} title={t("lead.ufo")}>
+      <span className="ufo-beam" aria-hidden="true" />
+      <span className="ufo-glow" aria-hidden="true" />
+      <img src={ufo} alt="" />
+    </button>
+  );
+}
 
 export default function FloatingContact() {
   const { t } = useTranslation();
@@ -32,25 +47,28 @@ export default function FloatingContact() {
     },
   ].filter(Boolean);
 
-  if (items.length === 0) return null;
+  if (items.length === 0) return <UfoButton />;
 
   return (
-    <div className="fixed bottom-[calc(16px+env(safe-area-inset-bottom,0px))] right-3 z-30 grid gap-2 sm:bottom-[calc(20px+env(safe-area-inset-bottom,0px))] sm:right-4 sm:gap-2.5">
-      {items.map((item) => (
-        <a
-          key={item.label}
-          href={item.href}
-          aria-label={item.label}
-          title={item.label}
-          target={item.external ? "_blank" : undefined}
-          rel={item.external ? "noreferrer" : undefined}
-          className={`block h-11 w-11 rounded-full sm:h-[52px] sm:w-[52px] shadow-[0_6px_18px_rgba(0,0,0,0.25)] transition hover:-translate-y-0.5 ${item.tone}`}
-        >
-          <svg viewBox="0 0 24 24" className="h-full w-full" aria-hidden="true">
-            {item.icon}
-          </svg>
-        </a>
-      ))}
-    </div>
+    <>
+      <UfoButton />
+      <div className="fixed bottom-[calc(16px+env(safe-area-inset-bottom,0px))] right-3 z-30 grid gap-2 sm:bottom-[calc(20px+env(safe-area-inset-bottom,0px))] sm:right-4 sm:gap-2.5">
+        {items.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            aria-label={item.label}
+            title={item.label}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? "noreferrer" : undefined}
+            className={`block h-11 w-11 rounded-full sm:h-[52px] sm:w-[52px] shadow-[0_6px_18px_rgba(0,0,0,0.25)] transition hover:-translate-y-0.5 ${item.tone}`}
+          >
+            <svg viewBox="0 0 24 24" className="h-full w-full" aria-hidden="true">
+              {item.icon}
+            </svg>
+          </a>
+        ))}
+      </div>
+    </>
   );
 }
