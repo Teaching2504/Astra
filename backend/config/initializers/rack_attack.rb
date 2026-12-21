@@ -9,6 +9,21 @@ class Rack::Attack
     request.ip if request.post? && request.path == "/api/v1/leads"
   end
 
+  throttle("register/ip", limit: 5, period: 1.hour) do |request|
+    request.ip if request.post? && request.path == "/api/v1/auth/register"
+  end
+
+  throttle("login/ip", limit: 10, period: 1.minute) do |request|
+    request.ip if request.post? && request.path == "/api/v1/auth/login"
+  end
+
+  throttle("login/account", limit: 10, period: 15.minutes) do |request|
+    if request.post? && request.path == "/api/v1/auth/login"
+      login = Rack::Attack.json_field(request, "login").to_s.strip.downcase
+      login.presence
+    end
+  end
+
   throttle("admin_login/ip", limit: 5, period: 1.minute) do |request|
     request.ip if request.post? && request.path == "/admin/login"
   end
@@ -24,15 +39,19 @@ class Rack::Attack
     [ 429, { "content-type" => "application/json", "retry-after" => period.to_s }, [ body.to_json ] ]
   end
 
-  def self.request_locale(request)
-    locale = request.GET["locale"]
-    if locale.blank? && request.media_type == "application/json"
-      payload = JSON.parse(request.body.read(4096).to_s)
-      locale = payload["locale"] if payload.is_a?(Hash)
-    end
+  def self.json_field(request, name)
+    return unless request.media_type == "application/json"
 
-    ApplicationRecord::LOCALES.include?(locale) ? locale : ApplicationRecord::DEFAULT_LOCALE
+    raw = request.body.read(4096).to_s
+    request.body.rewind if request.body.respond_to?(:rewind)
+    payload = JSON.parse(raw)
+    payload[name] if payload.is_a?(Hash)
   rescue JSON::ParserError
-    ApplicationRecord::DEFAULT_LOCALE
+    nil
+  end
+
+  def self.request_locale(request)
+    locale = request.GET["locale"].presence || json_field(request, "locale")
+    ApplicationRecord::LOCALES.include?(locale) ? locale : ApplicationRecord::DEFAULT_LOCALE
   end
 end

@@ -11,6 +11,20 @@ zh-Hans:
       invalid_lead: "请检查填写的信息。"
       invalid_request: "提交的数据无效。"
       too_many_requests: "请求过于频繁，请稍后再试。"
+      unauthorized: "请先登录。"
+      invalid_credentials: "电子邮件/电话号码或密码不正确。"
+      account_locked: "该账户已被锁定，请联系 ASTRA 获取帮助。"
+      invalid_user: "请检查注册信息。"
+    auth:
+      registered: "账户创建成功，欢迎来到 ASTRA！"
+      fields:
+        full_name: "请输入姓名（2–100 个字符）。"
+        email: "电子邮件地址无效。"
+        email_taken: "该电子邮件已注册。每个电子邮件只能创建一个账户。"
+        phone: "请输入有效的越南电话号码。"
+        phone_taken: "该电话号码已被其他账户使用。"
+        password: "密码需为 8–72 个字符。"
+        locale: "不支持该语言。"
     leads:
       created: "谢谢您！ASTRA 将尽快与您联系。"
       fields:

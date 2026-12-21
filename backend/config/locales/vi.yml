@@ -11,6 +11,20 @@ vi:
       invalid_lead: "Vui lòng kiểm tra lại thông tin."
       invalid_request: "Dữ liệu gửi lên không hợp lệ."
       too_many_requests: "Bạn gửi quá nhiều lần. Vui lòng đợi một lát rồi thử lại."
+      unauthorized: "Vui lòng đăng nhập để tiếp tục."
+      invalid_credentials: "Email/số điện thoại hoặc mật khẩu không đúng."
+      account_locked: "Tài khoản đã bị khóa. Vui lòng liên hệ ASTRA để được hỗ trợ."
+      invalid_user: "Vui lòng kiểm tra lại thông tin đăng ký."
+    auth:
+      registered: "Tạo tài khoản thành công. Chào mừng bạn đến với ASTRA!"
+      fields:
+        full_name: "Vui lòng nhập họ tên (2–100 ký tự)."
+        email: "Email không hợp lệ."
+        email_taken: "Email này đã có tài khoản. Mỗi email chỉ được tạo một tài khoản."
+        phone: "Vui lòng nhập số điện thoại Việt Nam hợp lệ."
+        phone_taken: "Số điện thoại này đã được dùng cho tài khoản khác."
+        password: "Mật khẩu cần từ 8 đến 72 ký tự."
+        locale: "Ngôn ngữ không được hỗ trợ."
     leads:
       created: "Cảm ơn bạn! ASTRA sẽ liên hệ với bạn trong thời gian sớm nhất."
       fields:

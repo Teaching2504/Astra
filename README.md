@@ -108,13 +108,18 @@ bin/rubocop
 | GET | `/search` | Tìm khóa học và bài viết | `q`, `locale` |
 | GET | `/settings` | Thông tin chung (hotline, địa chỉ, email, mạng xã hội) dạng `{ key: value }` | |
 | POST | `/leads` | Gửi biểu mẫu tư vấn, trả `201 Created` | JSON: `full_name`, `phone`, `email`, `course_id`, `message`, `locale` |
+| POST | `/auth/register` | Đăng ký tài khoản người dùng, trả `201 Created` kèm `token` (mỗi email chỉ một tài khoản) | JSON: `full_name`, `email`, `phone` (không bắt buộc), `password` (8–72 ký tự), `locale` |
+| POST | `/auth/login` | Đăng nhập bằng email hoặc số điện thoại, trả `token` (hạn 30 ngày) | JSON: `login`, `password`, `locale` |
+| GET | `/auth/me` | Thông tin người dùng đang đăng nhập | Header `Authorization: Bearer <token>` |
+| DELETE | `/auth/logout` | Đăng xuất (hủy token), trả `204` | Header `Authorization: Bearer <token>` |
 
 Quy ước:
 
 - Danh sách: `{ "count": 25, "page": 1, "per_page": 8, "results": [ ... ] }`.
-- Lỗi: mã HTTP đúng (400, 404, 429) kèm `{ "error": "..." }` theo ngôn ngữ `locale`.
+- Lỗi: mã HTTP đúng (400, 401, 403, 404, 429) kèm `{ "error": "..." }` theo ngôn ngữ `locale`.
+- Tài khoản người dùng: Gmail bỏ qua dấu chấm và phần `+...` khi so trùng (`a.b+x@gmail.com` = `ab@gmail.com`); token chỉ lưu dạng băm SHA-256; khóa tài khoản sẽ hủy mọi phiên đăng nhập.
 - Ảnh bìa trả về URL đầy đủ.
-- Giới hạn: mọi API 300 lần / 5 phút / IP; `POST /leads` 5 lần / 10 phút / IP; đăng nhập admin 5 lần / phút / IP.
+- Giới hạn: mọi API 300 lần / 5 phút / IP; `POST /leads` 5 lần / 10 phút / IP; đăng nhập admin 5 lần / phút / IP; đăng ký 5 lần / giờ / IP; đăng nhập người dùng 10 lần / phút / IP và 10 lần / 15 phút / tài khoản.
 
 Ví dụ:
 

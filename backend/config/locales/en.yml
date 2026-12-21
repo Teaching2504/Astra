@@ -11,6 +11,20 @@ en:
       invalid_lead: "Please check the highlighted information."
       invalid_request: "The submitted data is not valid."
       too_many_requests: "Too many requests. Please wait a moment and try again."
+      unauthorized: "Please sign in to continue."
+      invalid_credentials: "Incorrect email/phone number or password."
+      account_locked: "This account has been locked. Please contact ASTRA for help."
+      invalid_user: "Please check your sign-up details."
+    auth:
+      registered: "Your account has been created. Welcome to ASTRA!"
+      fields:
+        full_name: "Please enter your full name (2–100 characters)."
+        email: "Please enter a valid email address."
+        email_taken: "This email already has an account. Each email can only be used for one account."
+        phone: "Please enter a valid Vietnamese phone number."
+        phone_taken: "This phone number is already used by another account."
+        password: "Password must be 8–72 characters."
+        locale: "Unsupported language."
     leads:
       created: "Thank you! ASTRA will contact you as soon as possible."
       fields:

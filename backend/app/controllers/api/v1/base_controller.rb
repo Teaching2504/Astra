@@ -43,6 +43,25 @@ module Api
         render_error("not_found", :not_found)
       end
 
+      def bearer_token
+        header = request.authorization.to_s
+        header.start_with?("Bearer ") ? header.delete_prefix("Bearer ").strip : nil
+      end
+
+      def current_session
+        return @current_session if defined?(@current_session)
+
+        @current_session = UserSession.authenticate(bearer_token)
+      end
+
+      def current_user
+        current_session&.user
+      end
+
+      def authenticate_user!
+        render_error("unauthorized", :unauthorized) unless current_user
+      end
+
       def render_server_error(error)
         Rails.logger.error("[API] #{error.class}: #{error.message}")
         render_error("server_error", :internal_server_error)
