@@ -14,7 +14,16 @@
 
   <main class="relative z-10 min-h-screen px-4 py-10 flex flex-col items-center justify-center">
     <div class="w-full max-w-[30rem]">
-      <%= render "active_admin/flash_messages" %>
+      <% if flash_messages.present? %>
+        <%= render "active_admin/flash_messages" %>
+      <% else %>
+        <div class="px-2.5 lg:px-5 mb-8">
+          <div class="flex items-center gap-3 p-4 mb-2 rounded-lg bg-yellow-50 text-yellow-800 dark:bg-yellow-800 dark:text-yellow-300" role="note">
+            <svg class="w-5 h-5 shrink-0 text-yellow-400 dark:text-yellow-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20"><path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/></svg>
+            Vui lòng đăng nhập bằng tài khoản quản trị viên hệ thống để tiếp tục.
+          </div>
+        </div>
+      <% end %>
     </div>
 
     <%= yield %>
