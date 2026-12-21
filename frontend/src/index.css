@@ -3003,28 +3003,8 @@ h1, h2, h3 {
 }
 
 .dark .about-cta {
-  background: #fff;
-  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8);
-}
-
-.dark .about-cta-lead {
-  color: var(--color-navy);
-}
-
-.dark .about-cta-title {
-  --hop-color: var(--color-yellow);
-  color: var(--color-navy) !important;
-}
-
-.dark .btn.line.about-cta-ghost {
-  border-color: var(--color-navy);
-  color: var(--color-navy);
-}
-
-.dark .btn.line.about-cta-ghost:hover,
-.dark .btn.line.about-cta-ghost:focus-visible {
-  background: var(--color-navy);
-  color: #fff;
+  background: radial-gradient(120% 120% at 50% 0%, #3550c4 0%, #22338f 70%);
+  box-shadow: 0 0 0 1px rgb(255 202 0 / 0.35), 0 30px 60px -30px rgb(0 0 0 / 0.8);
 }
 
 .fb-page-box {
