@@ -2839,6 +2839,21 @@ h1, h2, h3 {
   animation: fl 6s ease-in-out infinite alternate;
 }
 
+.letter-hop {
+  display: flex;
+  justify-content: center;
+}
+
+.letter-hop span {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1), color 0.25s;
+}
+
+.letter-hop span:hover {
+  color: #fff;
+  transform: translateY(-10px) rotate(-6deg);
+}
+
 .about-cta-lead {
   margin: 0;
   font-size: clamp(18px, 2.2vw, 26px);

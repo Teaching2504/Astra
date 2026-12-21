@@ -14,8 +14,12 @@ export default function AboutCta() {
         <div className="about-cta" data-reveal="zoom">
           <img src={planet} alt="" aria-hidden="true" className="about-cta-planet" />
           <p className="about-cta-lead">{t("aboutPage.cta.lead")}</p>
-          <h2 id="about-cta-title" className="about-cta-title">
-            ASTRA
+          <h2 id="about-cta-title" className="about-cta-title letter-hop" aria-label="ASTRA">
+            {"ASTRA".split("").map((letter, index) => (
+              <span key={index} aria-hidden="true">
+                {letter}
+              </span>
+            ))}
           </h2>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button type="button" className="btn" onClick={() => openLead()}>

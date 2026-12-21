@@ -40,8 +40,8 @@ export default function About() {
       <AboutStory />
       <AboutCampus />
       <AboutTeam />
-      <AboutCta />
       <AstraScene />
+      <AboutCta />
     </div>
   );
 }
