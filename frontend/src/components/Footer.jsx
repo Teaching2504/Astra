@@ -1,12 +1,30 @@
-import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import Logo from "./Logo";
+import logoStacked from "../assets/astra-logo-stacked.svg";
 import { telHref, useSettings } from "../contexts/SettingsContext";
 
 const SOCIALS = [
-  { key: "facebook_url", label: "Facebook" },
-  { key: "zalo_url", label: "Zalo" },
-  { key: "youtube_url", label: "YouTube" },
+  {
+    key: "facebook_url",
+    label: "Facebook",
+    icon: <path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z" />,
+  },
+  {
+    key: "zalo_url",
+    label: "Zalo",
+    icon: (
+      <>
+        <path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-4 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <text x="12" y="13.6" textAnchor="middle" fontFamily="sans-serif" fontWeight="800" fontSize="6">
+          Zalo
+        </text>
+      </>
+    ),
+  },
+  {
+    key: "youtube_url",
+    label: "YouTube",
+    icon: <path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z" />,
+  },
 ];
 
 export default function Footer() {
@@ -15,82 +33,70 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-navy py-12 text-[12.5px] text-[#dfe4ff] dark:bg-[#08103a]">
-      <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border-[46px] border-yellow/15" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-[1280px] gap-10 px-6 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <div className="mb-4 inline-block">
-            <Logo className="h-12" light />
-          </div>
-          {settings.company_name && (
-            <p className="m-0">
-              {settings.company_name}
-              {settings.tax_code && ` · ${t("footer.taxCode")}: ${settings.tax_code}`}
-            </p>
-          )}
-          {settings.address && <p className="m-0 mt-1">{settings.address}</p>}
-        </div>
+    <footer className="site-footer">
+      <svg className="site-footer-arc" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 120V88C380 4 1060 4 1440 88v32z" />
+      </svg>
 
-        <div>
-          <h2 className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] !text-yellow">{t("footer.contact")}</h2>
-          <ul className="space-y-2">
+      <div className="site-footer-body">
+        <img src={logoStacked} alt="ASTRA – Unlocks your future" className="mx-auto h-[110px] w-auto sm:h-[130px]" />
+
+        {settings.address && (
+          <p className="site-footer-address">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+            </svg>
+            <span>{settings.address}</span>
+          </p>
+        )}
+
+        {(settings.hotline || settings.email) && (
+          <div className="site-footer-contact">
             {settings.hotline && (
-              <li>
-                Hotline:{" "}
-                <a href={telHref(settings.hotline)} className="font-semibold text-white hover:text-yellow">
-                  {settings.hotline}
-                </a>
-              </li>
+              <a href={telHref(settings.hotline)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7.2 3.5 9.6 3l1.6 4.4-2 1.4a11 11 0 0 0 6 6l1.4-2 4.4 1.6-.5 2.4A2.5 2.5 0 0 1 18 19C10.3 19 5 13.7 5 6a2.5 2.5 0 0 1 2.2-2.5z" />
+                </svg>
+                {settings.hotline}
+              </a>
             )}
             {settings.email && (
-              <li>
-                Email:{" "}
-                <a href={`mailto:${settings.email}`} className="font-semibold text-white hover:text-yellow">
-                  {settings.email}
-                </a>
-              </li>
+              <a href={`mailto:${settings.email}`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v.4l-9 5.6-9-5.6zm0 2.8 9 5.6 9-5.6v8.2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" />
+                </svg>
+                {settings.email}
+              </a>
             )}
-            {settings.map_url && (
-              <li>
-                <a href={settings.map_url} target="_blank" rel="noreferrer" className="font-semibold text-white hover:text-yellow">
-                  {t("footer.map")} →
-                </a>
-              </li>
-            )}
-          </ul>
-        </div>
+          </div>
+        )}
 
-        <div>
-          <h2 className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] !text-yellow">{t("footer.links")}</h2>
-          <ul className="space-y-2">
-            <li>
-              <Link to="/khoa-hoc" className="text-white hover:text-yellow">
-                {t("nav.courses")}
-              </Link>
-            </li>
-            <li>
-              <Link to="/hoat-dong" className="text-white hover:text-yellow">
-                {t("nav.activities")}
-              </Link>
-            </li>
-            <li>
-              <Link to="/tuyen-dung" className="text-white hover:text-yellow">
-                {t("nav.careers")}
-              </Link>
-            </li>
-          </ul>
-          <div className="mt-4 flex flex-wrap gap-4">
+        {settings.company_name && (
+          <div className="site-footer-company">
+            <strong>{settings.company_name}</strong>
+            {settings.tax_code && (
+              <p>
+                {t("footer.taxCode")}: {settings.tax_code}
+              </p>
+            )}
+          </div>
+        )}
+
+        <div className="site-footer-bottom">
+          <p>
+            Copyright © {year} by Astra. {t("footer.rights")}
+          </p>
+          <div className="site-footer-socials">
             {SOCIALS.filter((item) => settings[item.key]).map((item) => (
-              <a key={item.key} href={settings[item.key]} target="_blank" rel="noreferrer" className="font-semibold text-white underline-offset-4 hover:text-yellow hover:underline">
-                {item.label}
+              <a key={item.key} href={settings[item.key]} target="_blank" rel="noreferrer" aria-label={item.label} title={item.label}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {item.icon}
+                </svg>
               </a>
             ))}
           </div>
         </div>
       </div>
-      <p className="relative mx-auto mt-10 max-w-[1280px] px-6 text-[11px] text-white/60">
-        © {year} {settings.center_name || "ASTRA"}. {t("footer.rights")}
-      </p>
     </footer>
   );
 }
