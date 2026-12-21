@@ -49,3 +49,5 @@ group :test do
 end
 
 gem "dotenv-rails", groups: [ :development, :test ]
+
+gem "anthropic", "~> 2.23"

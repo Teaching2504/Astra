@@ -15,6 +15,9 @@ zh-Hans:
       invalid_credentials: "电子邮件/电话号码或密码不正确。"
       account_locked: "该账户已被锁定，请联系 ASTRA 获取帮助。"
       invalid_user: "请检查注册信息。"
+      invalid_chat_message: "请输入问题（最多 500 个字符）。"
+      invalid_chat_history: "聊天记录无效，请刷新页面后重试。"
+      chat_unavailable: "ASTRA 助手正忙，请稍后再试或拨打 ASTRA 热线。"
     auth:
       registered: "账户创建成功，欢迎来到 ASTRA！"
       fields:
@@ -25,6 +28,8 @@ zh-Hans:
         phone_taken: "该电话号码已被其他账户使用。"
         password: "密码需为 8–72 个字符。"
         locale: "不支持该语言。"
+    chat:
+      declined: "抱歉，我暂时无法回答这个问题。您可以拨打 ASTRA 热线，或留下联系方式，ASTRA 会尽快联系您。"
     leads:
       created: "谢谢您！ASTRA 将尽快与您联系。"
       fields:

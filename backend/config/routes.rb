@@ -13,6 +13,7 @@ Rails.application.routes.draw do
       resources :posts, only: %i[index show], param: :slug
 
       resources :leads, only: :create
+      post :chat, to: "chat#create"
 
       scope :auth, controller: :auth, as: :auth do
         post :register

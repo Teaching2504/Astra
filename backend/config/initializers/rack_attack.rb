@@ -36,6 +36,10 @@ class Rack::Attack
     request.ip if request.post? && request.path == "/api/v1/chat"
   end
 
+  throttle("chat/ip/hour", limit: 60, period: 1.hour) do |request|
+    request.ip if request.post? && request.path == "/api/v1/chat"
+  end
+
   self.throttled_responder = lambda do |request|
     period = request.env.dig("rack.attack.match_data", :period).to_i
     body = { error: I18n.t("api.errors.too_many_requests", locale: Rack::Attack.request_locale(request)) }
