@@ -80,7 +80,7 @@ ActiveAdmin.register_page "Dashboard" do
           ul class: "space-y-2" do
             Course.categories.each_key do |category|
               li class: "flex items-center justify-between" do
-                admin_pill(Course, :category, category)
+                text_node admin_pill(Course, :category, category)
                 span counts.fetch(category, 0).to_s, class: "font-display text-lg font-bold text-astra-navy dark:text-white"
               end
             end
