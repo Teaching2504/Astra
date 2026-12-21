@@ -2,11 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import HopText from "../common/HopText";
 
+const OPENED_ON = new Date(2022, 2, 1);
+
+const yearsSince = (date) => {
+  const today = new Date();
+  const passedAnniversary =
+    today.getMonth() > date.getMonth() || (today.getMonth() === date.getMonth() && today.getDate() >= date.getDate());
+  return today.getFullYear() - date.getFullYear() - (passedAnniversary ? 0 : 1);
+};
+
 const STATS = [
+  { key: "years", value: yearsSince(OPENED_ON), suffix: "+" },
   { key: "learners", value: 10000, suffix: "+" },
   { key: "books", value: 2000, suffix: "+" },
   { key: "skills", value: 6, suffix: "Cs" },
-  { key: "fields", value: 3, suffix: "" },
 ];
 
 const DURATION = 1600;
