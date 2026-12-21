@@ -14,12 +14,13 @@ export const safeNext = (value) => (value && value.startsWith("/") && !value.sta
 
 export default function AuthShell({ title, text, children, quote = true }) {
   const { t } = useTranslation();
+  const night = useStarTouch();
 
   return (
     <div className="auth-page">
       <div aria-hidden="true" className="auth-bg" style={{ backgroundImage: `url(${background})` }} />
       <div aria-hidden="true" className="auth-scene">
-        <div className="auth-night">
+        <div ref={night} className="auth-night">
           <i className="auth-dots" />
           <i className="auth-dots auth-dots-2" />
           <i className="auth-spark" style={{ left: "8%", top: "18%", "--s": "24px", animationDelay: "0s" }} />
@@ -64,6 +65,39 @@ export default function AuthShell({ title, text, children, quote = true }) {
       </main>
     </div>
   );
+}
+
+const BURST_LIMIT = 12;
+const BURST_ART = `<svg class="auth-burst-line" viewBox="0 0 80 40"><path d="M6 32 30 26 52 34 74 12" /><circle cx="6" cy="32" r="1.6" /><circle cx="30" cy="26" r="2" /><circle cx="52" cy="34" r="1.6" /></svg><i class="auth-burst-star" style="--s:22px;left:-16px;top:-4px"></i><i class="auth-burst-star" style="--s:28px;left:16px;top:-2px;animation-delay:.08s"></i>`;
+
+function useStarTouch() {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const layer = ref.current;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!layer) return undefined;
+
+    const spawn = (event) => {
+      if (still.matches || !document.documentElement.classList.contains("dark")) return;
+      if (event.target.closest("input, button, a, label, select, textarea")) return;
+      const bursts = layer.querySelectorAll(".auth-burst");
+      if (bursts.length >= BURST_LIMIT) bursts[0].remove();
+      const burst = document.createElement("span");
+      burst.className = "auth-burst";
+      burst.style.left = `${event.clientX}px`;
+      burst.style.top = `${event.clientY}px`;
+      burst.style.setProperty("--tilt", `${Math.round(Math.random() * 40 - 20)}deg`);
+      burst.innerHTML = BURST_ART;
+      burst.addEventListener("animationend", (end) => end.target === burst && burst.remove());
+      layer.appendChild(burst);
+    };
+
+    window.addEventListener("pointerdown", spawn);
+    return () => window.removeEventListener("pointerdown", spawn);
+  }, []);
+
+  return ref;
 }
 
 function Hero() {
