@@ -7,23 +7,12 @@
 <body class="astra-login antialiased text-gray-950 dark:text-gray-100">
   <div class="astra-login-bg" style="background-image: url('<%= image_path("login/bg-header.png") %>')" aria-hidden="true"></div>
 
-  <div class="astra-login-scene" aria-hidden="true">
-    <%= image_tag "login/stars.svg", alt: "", class: "astra-login-stars" %>
-    <%= image_tag "login/astronaut-rope.svg", alt: "", class: "astra-login-astronaut" %>
-  </div>
-
-  <main class="relative z-10 min-h-screen px-4 py-10 sm:px-8 lg:ps-[14vw] lg:pe-8 flex flex-col justify-center items-center lg:items-start">
-    <div class="w-full max-w-[31rem]">
+  <main class="relative z-10 min-h-screen px-4 py-8 flex flex-col items-center justify-center">
+    <div class="w-full max-w-[24rem]">
       <%= render "active_admin/flash_messages" %>
     </div>
 
     <%= yield %>
-
-    <blockquote class="mt-6 w-full max-w-[31rem] border-s-4 border-astra-yellow ps-5 py-3 pe-4 rounded-e-2xl bg-white/85 backdrop-blur-sm lg:bg-transparent lg:backdrop-blur-none lg:py-0 lg:pe-0 dark:bg-transparent text-[0.95rem] leading-relaxed text-gray-700 dark:text-gray-300">
-      <p>ASTRA trong tiếng Latin có nghĩa là “những vì sao”, được lấy cảm hứng từ câu ngạn ngữ</p>
-      <p class="my-1 font-display text-lg font-bold text-astra-navy dark:text-astra-yellow">“Astra inclinant, sed non obligant”</p>
-      <p>Những vì sao có thể ảnh hưởng, nhưng không quyết định số phận của chúng ta.</p>
-    </blockquote>
   </main>
 </body>
 </html>
