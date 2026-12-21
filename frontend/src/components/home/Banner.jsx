@@ -116,7 +116,7 @@ export default function Banner({ courses }) {
               <p className="mission">
                 {t("banner.mission")} <span aria-hidden="true">→</span>
               </p>
-              <div className="flex flex-wrap gap-3">
+              <div className="slide-actions flex flex-wrap gap-3">
                 <Link to="/ve-astra" className="btn">
                   {t("banner.about")}
                 </Link>
@@ -148,13 +148,13 @@ export default function Banner({ courses }) {
                     </h2>
                     <div className="newlist">
                       {newest.map((course) => (
-                        <Link key={course.id} to={`/khoa-hoc/${course.slug}`}>
+                        <Link key={course.id} to={`/khoa-hoc/${course.slug}`} title={course.summary || course.title}>
                           <span className="newlist-title">{course.title}</span>
                           <small>{course.summary || (course.age_group ? t("courses.age", { age: course.age_group }) : t(`category.${course.category}`))}</small>
                         </Link>
                       ))}
                     </div>
-                    <div className="flex flex-wrap gap-3">
+                    <div className="slide-actions flex flex-wrap gap-3">
                       <Link to={`/khoa-hoc/${newest[0].slug}`} className="btn">
                         {t("banner.viewNewest")}
                       </Link>
@@ -191,7 +191,7 @@ export default function Banner({ courses }) {
                       ))}
                     </ul>
                   )}
-                  <div className="flex flex-wrap gap-3">
+                  <div className="slide-actions flex flex-wrap gap-3">
                     {slide.primary === "lead" ? (
                       <button type="button" className="btn" onClick={() => openLead(slide.courses[0]?.id || "")}>
                         {t(`${key}.primary`)}

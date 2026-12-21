@@ -323,15 +323,45 @@ h1, h2, h3 {
   font-size: 11px;
 }
 
-.newlist-title,
-.newlist small {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
 .newlist-title {
   display: block;
+  line-height: 1.35;
+}
+
+.newlist small {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+@media (max-width: 640px) {
+  .newlist small {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+
+  .slide .newlist a:nth-child(n + 3) {
+    display: none;
+  }
+  .slide-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .slide-actions .btn {
+    padding: 13px 16px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 400px) and (max-height: 680px) {
+  .slide-wrap .ph {
+    display: none;
+  }
 }
 
 .dark .newlist a {
