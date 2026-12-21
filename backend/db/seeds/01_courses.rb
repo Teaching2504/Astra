@@ -92,10 +92,6 @@ courses = [
       "zh-Hans": {
         title: "少儿中文",
         summary: "Smart Chinese 课程，面向 4–12 岁儿童，按年龄分级教学。"
-      },
-      "zh-Hant": {
-        title: "少兒中文",
-        summary: "Smart Chinese 課程，面向 4–12 歲兒童，按年齡分級教學。"
       }
     }
   }

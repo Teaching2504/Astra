@@ -84,7 +84,7 @@ module Api
       end
 
       test "rejects invalid parameters with 400" do
-        [ { locale: "fr" }, { category: "japanese" }, { page: "abc" }, { page: "0" }, { page: "-1" } ].each do |params|
+        [ { locale: "fr" }, { locale: "zh-Hant" }, { category: "japanese" }, { page: "abc" }, { page: "0" }, { page: "-1" } ].each do |params|
           get "/api/v1/courses", params: params
 
           assert_response :bad_request, params.inspect
@@ -112,9 +112,9 @@ module Api
       end
 
       test "returns the error message in the requested locale" do
-        get "/api/v1/courses/khong-co", params: { locale: "zh-Hant" }
+        get "/api/v1/courses/khong-co", params: { locale: "zh-Hans" }
 
-        assert_equal "找不到您要的內容。", response.parsed_body["error"]
+        assert_equal "未找到您要的内容。", response.parsed_body["error"]
       end
 
       test "returns json 404 for unknown api paths" do

@@ -2,7 +2,7 @@ vi:
   api:
     errors:
       not_found: "Không tìm thấy nội dung bạn yêu cầu."
-      invalid_locale: "Ngôn ngữ không được hỗ trợ. Chỉ nhận: vi, en, zh-Hans, zh-Hant."
+      invalid_locale: "Ngôn ngữ không được hỗ trợ. Chỉ nhận: vi, en, zh-Hans."
       invalid_category: "Nhóm khóa học không hợp lệ. Chỉ nhận english, chinese hoặc computer."
       invalid_post_type: "Loại bài viết không hợp lệ. Chỉ nhận activity, event hoặc recruitment."
       invalid_page: "Số trang phải là số nguyên dương."

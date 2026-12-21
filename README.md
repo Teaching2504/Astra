@@ -22,7 +22,7 @@ Dự án thực tập (10 tuần, 05/10/2026 – 13/12/2026), Khoa Công nghệ 
 | Cơ sở dữ liệu | MySQL 8+ (gem `mysql2`) |
 | Quản trị | ActiveAdmin 4 (beta) + Devise, Tailwind CSS v4, Active Storage (ảnh bìa) |
 | Bảo mật API | `rack-cors` (chỉ cho phép tên miền khai báo), `rack-attack` (giới hạn số lần gọi) |
-| Đa ngôn ngữ | `vi`, `en`, `zh-Hans`, `zh-Hant` (bảng `*_translations`, không có bản dịch thì trả bản `vi`) |
+| Đa ngôn ngữ | `vi`, `en`, `zh-Hans` (bảng `*_translations`, không có bản dịch thì trả bản `vi`) |
 | Frontend | React + Vite + React Router, Tailwind CSS, i18next, axios |
 | Kiểm thử | Minitest (integration test cho API và admin), RuboCop |
 

@@ -88,10 +88,10 @@ module Api
           assert_response :created
         end
 
-        post_lead(full_name: "Khách 6", phone: "0909911922", locale: "zh-Hant")
+        post_lead(full_name: "Khách 6", phone: "0909911922", locale: "zh-Hans")
 
         assert_response :too_many_requests
-        assert_equal "請求過於頻繁，請稍後再試。", response.parsed_body["error"]
+        assert_equal "请求过于频繁，请稍后再试。", response.parsed_body["error"]
         assert_equal "600", response.headers["retry-after"]
         assert_equal 5, Lead.count
       end
