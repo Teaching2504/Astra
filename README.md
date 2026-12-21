@@ -91,7 +91,7 @@ astra/
             ├── posts/           # PostCard (+ nhãn MỚI)
             ├── lead/            # LeadForm – biểu mẫu tư vấn
             ├── auth/            # AuthShell – khung trang đăng nhập/đăng ký
-            └── common/          # PageHero, Status (Spinner, ErrorMessage)
+            └── common/          # PageHero, Status (Spinner, ErrorMessage), FacebookPage (khung fanpage)
 ```
 
 Quy ước: trang trong `pages/` chỉ lấy dữ liệu và ghép các khối; mỗi khối (`<section>`) nằm trong một file riêng ở `components/<khu vực>/`.
@@ -138,7 +138,7 @@ Trang hiện có:
 | Đường dẫn | Trang |
 |---|---|
 | `/` | Trang chủ: chữ ASTRA lớn, dải chữ chạy tên khóa học, khóa học nổi bật, nhóm khóa học |
-| `/ve-astra` | Về ASTRA: bố cục theo trang gốc (giới thiệu, tầm nhìn, sứ mệnh, môi trường học tập), đội ngũ dạng thẻ tên; các khối hiện dần khi cuộn; cuối trang là tòa nhà ASTRA vẽ bằng SVG, cuộn qua sáng (mặt trời mọc, mây) → trưa → hoàng hôn → tối (trăng, sao, sao băng, đèn sáng) rồi hiện địa chỉ |
+| `/ve-astra` | Về ASTRA: bố cục theo trang gốc (giới thiệu, tầm nhìn, sứ mệnh, môi trường học tập), đội ngũ dạng thẻ tên; khung fanpage Facebook; các khối hiện dần khi cuộn; cuối trang là tòa nhà ASTRA vẽ bằng SVG, cuộn qua sáng (mặt trời mọc, mây) → trưa → hoàng hôn → tối (trăng, sao, sao băng, đèn sáng) rồi hiện địa chỉ |
 | `/khoa-hoc` | Danh sách khóa học: lọc nhóm (`?category=`), tìm kiếm (chờ 500 ms sau khi ngừng gõ), nút "Tải thêm" |
 | `/khoa-hoc/:slug` | Chi tiết khóa học, lịch khai giảng, học phí, hotline / Zalo |
 | `/hoat-dong` | Hoạt động và sự kiện; bài đăng trong 7 ngày gần nhất có nhãn **MỚI** |

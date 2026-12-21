@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useLeadModal } from "../../contexts/LeadModalContext";
 import planet from "../../assets/about/planet.webp";
+import FacebookPage from "../common/FacebookPage";
 
 export default function AboutCta() {
   const { t } = useTranslation();
@@ -25,6 +26,7 @@ export default function AboutCta() {
             </Link>
           </div>
         </div>
+        <FacebookPage className="about-fb" />
       </div>
     </section>
   );

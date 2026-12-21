@@ -2811,6 +2811,26 @@ h1, h2, h3 {
   background: var(--color-night-surface);
 }
 
+.fb-page-box {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
+}
+
+.fb-page-box iframe {
+  display: block;
+  max-width: 100%;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 14px 34px -18px rgba(16, 31, 107, 0.45);
+}
+
+.about-fb {
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
 .about-cta-planet {
   position: absolute;
   right: -24px;
