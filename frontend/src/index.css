@@ -2589,7 +2589,9 @@ h1, h2, h3 {
 }
 
 .dark .about-stat {
-  background: radial-gradient(120% 90% at 50% 0%, #22305f 0%, #141c3d 70%);
+  border-color: rgb(255 202 0 / 0.55);
+  background: radial-gradient(120% 90% at 50% 0%, #3550c4 0%, #22338f 75%);
+  box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.8), 0 0 30px -10px rgb(130 151 227 / 0.5);
 }
 
 @media (max-width: 860px) {
@@ -2859,8 +2861,16 @@ h1, h2, h3 {
 }
 
 .dark .badge-card {
-  background: #121c5a;
-  box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  background: #eef1fb;
+  box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 28px -6px rgba(130, 151, 227, 0.45);
+}
+
+.dark .badge-strap {
+  background: repeating-linear-gradient(180deg, #3e6fe6 0 14px, #5b86f0 14px 16px);
+}
+
+.dark .badge-head {
+  background: linear-gradient(135deg, var(--color-navy), #2f4fc4);
 }
 
 .badge-hole {
@@ -2945,7 +2955,7 @@ h1, h2, h3 {
 }
 
 .dark .badge-card h3 {
-  color: #fff !important;
+  color: var(--color-navy) !important;
 }
 
 .badge-card p {
@@ -2958,7 +2968,7 @@ h1, h2, h3 {
 }
 
 .dark .badge-card p {
-  color: rgba(255, 255, 255, 0.75);
+  color: #3b4470;
 }
 
 .badge-foot {
@@ -2988,7 +2998,8 @@ h1, h2, h3 {
 }
 
 .dark .about-cta {
-  background: var(--color-night-surface);
+  background: radial-gradient(120% 120% at 50% 0%, #3550c4 0%, #22338f 70%);
+  box-shadow: 0 0 0 1px rgb(255 202 0 / 0.35), 0 30px 60px -30px rgb(0 0 0 / 0.8);
 }
 
 .fb-page-box {
