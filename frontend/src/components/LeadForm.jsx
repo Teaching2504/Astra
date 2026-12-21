@@ -1,15 +1,31 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Apis, { endpoints } from "../configs/Apis";
+import { useAuth } from "../contexts/AuthContext";
 import useAllCourses from "../hooks/useAllCourses";
 
 const EMPTY = { full_name: "", phone: "", email: "", course_id: "", message: "", website: "" };
+
+const fillFromUser = (values, user) =>
+  user
+    ? {
+        ...values,
+        full_name: values.full_name || user.full_name || "",
+        phone: values.phone || user.phone || "",
+        email: values.email || user.email || "",
+      }
+    : values;
 
 export default function LeadForm({ defaultCourseId = "", onDone, compact = false }) {
   const { t, i18n } = useTranslation();
   const id = useId();
   const { courses } = useAllCourses(i18n.language);
-  const [values, setValues] = useState({ ...EMPTY, course_id: defaultCourseId ? String(defaultCourseId) : "" });
+  const { user } = useAuth();
+  const [values, setValues] = useState(() => fillFromUser({ ...EMPTY, course_id: defaultCourseId ? String(defaultCourseId) : "" }, user));
+
+  useEffect(() => {
+    if (user) setValues((current) => fillFromUser(current, user));
+  }, [user]);
   const [status, setStatus] = useState({ state: "idle", message: "", fields: {} });
 
   const change = (event) => setValues((current) => ({ ...current, [event.target.name]: event.target.value }));
@@ -27,7 +43,7 @@ export default function LeadForm({ defaultCourseId = "", onDone, compact = false
       if (!payload.course_id) delete payload.course_id;
       const res = await Apis.post(endpoints.leads, payload, { params: { locale: i18n.language } });
       setStatus({ state: "done", message: res.data.message || t("lead.thanks"), fields: {} });
-      setValues({ ...EMPTY });
+      setValues(fillFromUser({ ...EMPTY }, user));
       if (onDone) setTimeout(onDone, 2200);
     } catch (err) {
       const data = err.response?.data || {};

@@ -1,5 +1,7 @@
 import axios from "axios";
 
+export const TOKEN_KEY = "astra.token";
+
 export const endpoints = {
   courses: "/courses",
   course: (slug) => `/courses/${encodeURIComponent(slug)}`,
@@ -10,6 +12,18 @@ export const endpoints = {
   settings: "/settings",
   leads: "/leads",
   chat: "/chat",
+  register: "/auth/register",
+  login: "/auth/login",
+  logout: "/auth/logout",
+  me: "/auth/me",
 };
 
-export default axios.create({ baseURL: "/api/v1", timeout: 15000 });
+const Apis = axios.create({ baseURL: "/api/v1", timeout: 15000 });
+
+Apis.interceptors.request.use((config) => {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+export default Apis;

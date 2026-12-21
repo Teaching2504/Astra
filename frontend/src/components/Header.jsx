@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
+import UserMenu from "./UserMenu";
 import { useLeadModal } from "../contexts/LeadModalContext";
 
 const COURSE_LINKS = [
@@ -18,7 +19,7 @@ const LINKS = [
   { to: "/tuyen-dung", key: "nav.careers" },
 ];
 
-const itemClass = "block rounded-full px-3.5 py-3 text-[13px] font-semibold text-navy transition hover:text-[#d99d00] xl:px-4 dark:text-white dark:hover:text-yellow";
+const itemClass = "block whitespace-nowrap rounded-full px-3.5 py-3 text-[13px] font-semibold text-navy transition hover:text-[#d99d00] xl:px-2 2xl:px-3 dark:text-white dark:hover:text-yellow";
 
 export default function Header() {
   const { t } = useTranslation();
@@ -51,15 +52,15 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 h-[78px] bg-white shadow-[0_2px_18px_rgba(16,31,107,0.08)] dark:bg-night dark:shadow-[0_2px_18px_rgba(0,0,0,0.35)]">
-      <div className="mx-auto flex h-full max-w-[1400px] items-center gap-4 px-5 lg:px-8">
+      <div className="mx-auto flex h-full max-w-[1400px] items-center gap-4 px-5 xl:px-8">
         <Link to="/" className="shrink-0" aria-label="ASTRA">
-          <Logo className="h-[44px] lg:h-[52px]" />
+          <Logo className="h-[44px] 2xl:h-[52px]" />
         </Link>
 
         <nav
           id="main-nav"
           aria-label="Main"
-          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-[78px] max-h-[calc(100vh-78px)] flex-col overflow-auto bg-white px-5 pb-5 pt-3 shadow-[0_14px_30px_rgba(16,31,107,0.15)] lg:static lg:ml-4 lg:flex lg:max-h-none lg:flex-row lg:items-center lg:gap-0.5 lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none dark:bg-night lg:dark:bg-transparent`}
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-[78px] max-h-[calc(100vh-78px)] flex-col overflow-auto bg-white px-5 pb-5 pt-3 shadow-[0_14px_30px_rgba(16,31,107,0.15)] xl:static xl:ml-2 2xl:ml-4 xl:flex xl:max-h-none xl:flex-row xl:items-center xl:gap-0.5 xl:overflow-visible xl:bg-transparent xl:p-0 xl:shadow-none dark:bg-night xl:dark:bg-transparent`}
         >
           <NavLink to="/" end className={navLinkClass}>
             {t("nav.home")}
@@ -72,7 +73,7 @@ export default function Header() {
           <div ref={menuRef} className="relative">
             <button
               type="button"
-              className={`${itemClass} flex w-full items-center justify-between gap-1.5 lg:w-auto ${pathname.startsWith("/khoa-hoc") ? "text-[#d99d00] dark:text-yellow" : ""}`}
+              className={`${itemClass} flex w-full items-center justify-between gap-1.5 xl:w-auto ${pathname.startsWith("/khoa-hoc") ? "text-[#d99d00] dark:text-yellow" : ""}`}
               aria-expanded={coursesOpen}
               aria-controls="courses-menu"
               onClick={() => setCoursesOpen((value) => !value)}
@@ -85,7 +86,7 @@ export default function Header() {
             {coursesOpen && (
               <div
                 id="courses-menu"
-                className="pl-3 lg:absolute lg:left-0 lg:top-full lg:min-w-[230px] lg:rounded-2xl lg:bg-white lg:py-1.5 lg:pl-0 lg:shadow-[0_12px_40px_rgba(16,31,107,0.18)] lg:dark:bg-night-surface"
+                className="pl-3 xl:absolute xl:left-0 xl:top-full xl:min-w-[230px] xl:rounded-2xl xl:bg-white xl:py-1.5 xl:pl-0 xl:shadow-[0_12px_40px_rgba(16,31,107,0.18)] xl:dark:bg-night-surface"
               >
                 {COURSE_LINKS.map((item) => (
                   <Link
@@ -128,6 +129,7 @@ export default function Header() {
           </Link>
           <LanguageSwitcher className="hidden sm:inline-flex" />
           <ThemeToggle />
+          <UserMenu />
           <button type="button" className="btn sm hidden md:inline-flex" onClick={() => openLead()}>
             {t("lead.cta")}
           </button>
@@ -137,7 +139,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="main-nav"
             aria-label={open ? t("nav.close") : t("nav.menu")}
-            className="grid h-11 w-11 place-items-center rounded-full text-navy hover:bg-navy/5 lg:hidden dark:text-white dark:hover:bg-white/10"
+            className="grid h-11 w-11 place-items-center rounded-full text-navy hover:bg-navy/5 xl:hidden dark:text-white dark:hover:bg-white/10"
           >
             <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}

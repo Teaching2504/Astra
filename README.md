@@ -11,7 +11,7 @@ Dự án thực tập (10 tuần, 05/10/2026 – 13/12/2026), Khoa Công nghệ 
 | 1 | Cơ sở dữ liệu MySQL: migration + dữ liệu mẫu (seed) | ✅ Xong |
 | 2 | API Rails `/api/v1`: khóa học, lịch khai giảng, bài viết, tìm kiếm, cài đặt, biểu mẫu tư vấn (kiểm tra dữ liệu, giới hạn số lần gửi) | ✅ Xong |
 | 3 | Trang quản trị `/admin` (ActiveAdmin + Devise), giao diện theo màu ASTRA, chế độ Sáng/Tối | ✅ Xong |
-| 4 | Frontend React + Vite: trang chủ, danh sách khóa học (lọc nhóm, tìm kiếm, tải thêm), chi tiết khóa học + lịch khai giảng, 4 ngôn ngữ, Sáng/Tối | 🚧 Đang làm (xong phần khóa học) |
+| 4 | Frontend React + Vite: trang chủ, danh sách khóa học (lọc nhóm, tìm kiếm, tải thêm), chi tiết khóa học + lịch khai giảng, bài viết, tìm kiếm, đăng nhập / đăng ký người dùng (`/dang-nhap`, `/dang-ky`, chế độ khách), 4 ngôn ngữ, Sáng/Tối | 🚧 Đang làm (xong phần khóa học) |
 | 5 | Chatbot AI (`POST /api/v1/chat`), hiệu ứng GSAP / Three.js | ⏳ Chưa làm |
 
 ## Công nghệ
