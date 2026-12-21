@@ -316,20 +316,6 @@
     "intro": "Với sứ mệnh mang đến cho học viên một môi trường giáo dục ngôn ngữ thú vị và hiệu quả, chúng tôi sẽ giúp bạn vượt qua những rào cản trong việc tiếp thu và ứng dụng ngoại ngữ vào học tập, làm việc và đời sống giao tiếp hàng ngày.",
     "sign": "Đội ngũ Astra",
     "photoAlt": "Giáo viên và học viên ASTRA trong thư viện của trung tâm",
-    "stats": {
-      "books": {
-        "value": "2000+",
-        "label": "đầu sách ngoại văn trong thư viện"
-      },
-      "screen": {
-        "value": "65\"",
-        "label": "màn hình tương tác trong lớp học"
-      },
-      "field": {
-        "value": "Sân riêng",
-        "label": "cho giờ ngoại khóa và thể thao"
-      }
-    },
     "vision": {
       "title": "Tầm nhìn",
       "text": "Nhiều quốc gia ở các châu lục đều hướng đến toàn cầu hóa (globalization), vì thế năng lực ngoại ngữ là điều không thể thiếu cho hiện tại và tương lai. Astra mong muốn nhân tài trong nước có cơ hội mở rộng tầm nhìn, mang về thêm kiến thức cho bản thân và xã hội, kết nối với các quốc gia để tạo nên quan hệ ngoại giao tốt đẹp."
@@ -341,7 +327,6 @@
     },
     "campus": {
       "eyebrow": "Môi trường học tập",
-      "title": "Học vui, học thật tại ASTRA",
       "smart": {
         "title": "Lớp học thông minh",
         "text": "Bàn Lego linh hoạt sắp xếp để học viên dễ dàng tương tác với nhau khi làm việc nhóm. Lớp học dùng màn hình tương tác 65 inch giúp mỗi giờ học sinh động, thu hút.",

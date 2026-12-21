@@ -1,18 +1,35 @@
-const ARCH_COLUMNS = [372, 462, 552];
-const SIDE_WINDOWS = [244, 288];
-const SHOP_PANES = [352, 444, 536];
+import mark from "../../assets/astra-mark.svg";
 
-function archPath(x, y, w, h) {
+const BAYS = [244, 334, 424, 514, 604];
+const SIDE = [904, 962];
+const PILASTERS = [236, 326, 416, 506, 596, 686];
+const MURALS = [334, 514];
+
+function arch(x, y, w, h) {
   const r = w / 2;
   return `M${x} ${y + h}V${y + r}a${r} ${r} 0 0 1 ${w} 0V${y + h}z`;
 }
 
-function Balcony({ x, y, w }) {
+function RoundBalcony({ x, y, w }) {
+  return (
+    <g className="ab-rail">
+      <path d={`M${x - 8} ${y}h${w + 16}q0 16-${(w + 16) / 2} 18q-${(w + 16) / 2}-2-${(w + 16) / 2}-18z`} className="ab-balcony" />
+      <path d={`M${x - 8} ${y}h${w + 16}`} fill="none" stroke="#2b3672" strokeWidth="3" />
+      {Array.from({ length: 9 }, (_, index) => {
+        const bx = x - 4 + index * ((w + 8) / 8);
+        const depth = 14 - Math.abs(index - 4) * 2.6;
+        return <rect key={index} x={bx} y={y} width="1.6" height={depth + 2} />;
+      })}
+    </g>
+  );
+}
+
+function FlatBalcony({ x, y, w }) {
   return (
     <g className="ab-rail">
       <rect x={x - 6} y={y} width={w + 12} height="3" rx="1.5" />
-      {Array.from({ length: 7 }, (_, index) => (
-        <rect key={index} x={x - 4 + index * ((w + 8) / 6)} y={y} width="1.6" height="13" />
+      {Array.from({ length: 8 }, (_, index) => (
+        <rect key={index} x={x - 4 + index * ((w + 8) / 7)} y={y} width="1.6" height="13" />
       ))}
       <rect x={x - 6} y={y + 12} width={w + 12} height="2.4" rx="1.2" />
     </g>
@@ -22,14 +39,14 @@ function Balcony({ x, y, w }) {
 function Tree({ x, y, scale = 1 }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      <path d="M-5 0h10l-2-70h-6z" fill="#8a5a3b" />
-      <path d="M0-48l-18-16M0-58l16-14" stroke="#8a5a3b" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="-30" cy="-86" r="30" fill="#4caf5c" />
-      <circle cx="28" cy="-92" r="32" fill="#4caf5c" />
-      <circle cx="0" cy="-118" r="36" fill="#62c46c" />
-      <circle cx="-14" cy="-80" r="26" fill="#3f9a50" />
-      <circle cx="20" cy="-128" r="16" fill="#86d67f" />
-      <circle cx="-22" cy="-112" r="11" fill="#86d67f" />
+      <path d="M-6 0h12l-3-96h-6z" fill="#6b4a35" />
+      <path d="M0-60l-22-20M0-74l20-18" stroke="#6b4a35" strokeWidth="5" strokeLinecap="round" />
+      <ellipse cx="-34" cy="-104" rx="40" ry="34" fill="#2f7d47" />
+      <ellipse cx="34" cy="-112" rx="42" ry="36" fill="#2f7d47" />
+      <ellipse cx="0" cy="-146" rx="46" ry="40" fill="#3f9a57" />
+      <ellipse cx="-12" cy="-98" rx="30" ry="24" fill="#276b3c" />
+      <ellipse cx="22" cy="-160" rx="20" ry="14" fill="#5cb86d" />
+      <ellipse cx="-26" cy="-138" rx="14" ry="10" fill="#5cb86d" />
     </g>
   );
 }
@@ -37,9 +54,9 @@ function Tree({ x, y, scale = 1 }) {
 function Lamp({ x }) {
   return (
     <g>
-      <rect x={x - 2} y="440" width="4" height="96" rx="2" fill="#3b4366" />
-      <path d={`M${x} 444q0-14 18-14`} fill="none" stroke="#3b4366" strokeWidth="4" strokeLinecap="round" />
-      <rect x={x + 12} y="428" width="14" height="7" rx="3" fill="#3b4366" />
+      <rect x={x - 2.5} y="430" width="5" height="102" rx="2" fill="#4a5275" />
+      <path d={`M${x} 436q0-16 20-16`} fill="none" stroke="#4a5275" strokeWidth="4" strokeLinecap="round" />
+      <rect x={x + 14} y="417" width="15" height="7" rx="3" fill="#4a5275" />
     </g>
   );
 }
@@ -54,87 +71,146 @@ function Car({ className, body, beam = false }) {
   }
   return (
     <g className={className}>
-      <g>
-        <rect x="0" y="-26" width="92" height="22" rx="9" fill={body} />
-        <path d="M18-26l12-16h30l14 16z" fill={body} />
-        <path d="M24-27l9-11h11v11zM48-27v-11h10l10 11z" fill="#cfe4fb" />
-        <circle cx="22" cy="-3" r="9" fill="#1f2440" />
-        <circle cx="72" cy="-3" r="9" fill="#1f2440" />
-        <circle cx="22" cy="-3" r="3.5" fill="#c9cede" />
-        <circle cx="72" cy="-3" r="3.5" fill="#c9cede" />
-        <rect x="86" y="-20" width="7" height="5" rx="2" fill="#ffe9a8" />
-      </g>
+      <rect x="0" y="-26" width="92" height="22" rx="9" fill={body} />
+      <path d="M18-26l12-16h30l14 16z" fill={body} />
+      <path d="M24-27l9-11h11v11zM48-27v-11h10l10 11z" fill="#cfe4fb" />
+      <circle cx="22" cy="-3" r="9" fill="#1f2440" />
+      <circle cx="72" cy="-3" r="9" fill="#1f2440" />
+      <circle cx="22" cy="-3" r="3.5" fill="#c9cede" />
+      <circle cx="72" cy="-3" r="3.5" fill="#c9cede" />
+      <rect x="86" y="-20" width="7" height="5" rx="2" fill="#ffe9a8" />
     </g>
   );
 }
 
-function Windows({ lit }) {
+function Logo({ cx, cy, r }) {
+  return (
+    <g>
+      <circle cx={cx} cy={cy} r={r + 6} fill="#fffaf0" stroke="#e6d4ad" strokeWidth="3" />
+      <image href={mark} x={cx - r * 0.95} y={cy - r * 0.78} width={r * 1.9} height={r * 1.53} />
+    </g>
+  );
+}
+
+function Glass({ lit }) {
   const fill = lit ? "url(#ab-warm)" : "url(#ab-glass)";
   return (
     <g className={lit ? "ab-lit" : undefined}>
-      {ARCH_COLUMNS.map((x) => (
+      {BAYS.map((x) => (
         <g key={x}>
-          <path d={archPath(x, 196, 52, 58)} fill={fill} />
-          <rect x={x} y="286" width="52" height="54" rx="3" fill={fill} />
+          <path d={arch(x, 168, 54, 64)} fill={fill} />
+          <rect x={x} y="258" width="54" height="52" rx="2" fill={fill} />
+          <rect x={x} y="334" width="54" height="44" rx="2" fill={fill} />
+          {!MURALS.includes(x) && <rect x={x - 6} y="408" width="66" height="102" rx="2" fill={fill} />}
         </g>
       ))}
-      {SIDE_WINDOWS.map((x) => (
-        <rect key={x} x={x} y="350" width="30" height="42" rx="3" fill={fill} />
+      <rect x="760" y="226" width="60" height="50" rx="2" fill={fill} />
+      <rect x="732" y="452" width="116" height="62" rx="2" fill={lit ? "url(#ab-pink)" : "url(#ab-glass)"} />
+      {SIDE.map((x) => (
+        <g key={x}>
+          <path d={arch(x, 168, 34, 64)} fill={fill} />
+          <rect x={x} y="258" width="34" height="52" rx="2" fill={fill} />
+          <rect x={x} y="334" width="34" height="44" rx="2" fill={fill} />
+          <rect x={x - 4} y="410" width="42" height="100" rx="2" fill={fill} />
+        </g>
       ))}
-      <path d={archPath(820, 196, 30, 58)} fill={fill} />
-      <rect x="820" y="286" width="30" height="54" rx="3" fill={fill} />
-      {SHOP_PANES.map((x) => (
-        <rect key={x} x={x} y="384" width="84" height="118" rx="4" fill={fill} />
-      ))}
-      <rect x="692" y="400" width="108" height="118" rx="4" fill={fill} />
-      <rect x="820" y="400" width="30" height="100" rx="3" fill={fill} />
     </g>
   );
 }
 
 function Frames() {
   return (
-    <g className="ab-frames" fill="none" stroke="#2b3672" strokeWidth="2.5">
-      {ARCH_COLUMNS.map((x) => (
+    <g className="ab-frames" fill="none" stroke="#5a5040" strokeWidth="2">
+      {BAYS.map((x) => (
         <g key={x}>
-          <path d={archPath(x, 196, 52, 58)} />
-          <path d={`M${x + 26} 196v58M${x} 228h52`} />
-          <rect x={x} y="286" width="52" height="54" rx="3" />
-          <path d={`M${x + 26} 286v54`} />
+          <path d={arch(x, 168, 54, 64)} />
+          <path d={`M${x + 27} 168v64M${x} 200h54`} />
+          <rect x={x} y="258" width="54" height="52" rx="2" />
+          <path d={`M${x + 27} 258v52`} />
+          <rect x={x} y="334" width="54" height="44" rx="2" />
+          <path d={`M${x + 27} 334v44`} />
+          {!MURALS.includes(x) && <rect x={x - 6} y="408" width="66" height="102" rx="2" />}
         </g>
       ))}
-      {SHOP_PANES.map((x) => (
+      <rect x="760" y="226" width="60" height="50" rx="2" />
+      <path d="M790 226v50" />
+      <rect x="732" y="452" width="116" height="62" rx="2" />
+      {SIDE.map((x) => (
         <g key={x}>
-          <rect x={x} y="384" width="84" height="118" rx="4" />
-          <path d={`M${x} 412h84M${x + 42} 412v90`} />
+          <path d={arch(x, 168, 34, 64)} />
+          <rect x={x} y="258" width="34" height="52" rx="2" />
+          <rect x={x} y="334" width="34" height="44" rx="2" />
         </g>
       ))}
-      <rect x="692" y="400" width="108" height="118" rx="4" />
-      <path d="M746 400v118" />
     </g>
   );
 }
+
+function Murals() {
+  return (
+    <g>
+      {MURALS.map((x) => (
+        <g key={x}>
+          <rect x={x - 6} y="408" width="66" height="102" rx="2" fill="#f7f2e6" stroke="#d9c9a6" strokeWidth="2" />
+          <circle cx={x + 12} cy="438" r="10" fill="#ffd166" />
+          <circle cx={x + 38} cy="452" r="12" fill="#8fd3a8" />
+          <path d={`M${x + 2} 488q14-16 28 0t26 0`} fill="none" stroke="#7aa7e8" strokeWidth="4" strokeLinecap="round" />
+          <text x={x + 27} y="426" textAnchor="middle" className="ab-mural">
+            hello
+          </text>
+        </g>
+      ))}
+    </g>
+  );
+}
+
+const UPLIGHTS = PILASTERS.flatMap((x) => [
+  [x, 244],
+  [x, 320],
+]).concat([
+  [704, 220],
+  [876, 220],
+  [704, 330],
+  [876, 330],
+]);
 
 export default function AstraBuilding({ title }) {
   return (
     <svg className="ab" viewBox="0 0 1200 640" role="img" aria-label={title}>
       <defs>
         <linearGradient id="ab-glass" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#d7e8fb" />
-          <stop offset="0.55" stopColor="#9fc1ea" />
-          <stop offset="1" stopColor="#7ea6db" />
+          <stop offset="0" stopColor="#d8e6f5" />
+          <stop offset="0.55" stopColor="#a9c3e2" />
+          <stop offset="1" stopColor="#8aa8d4" />
         </linearGradient>
         <linearGradient id="ab-warm" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff2b8" />
           <stop offset="1" stopColor="#ffc23a" />
         </linearGradient>
+        <linearGradient id="ab-pink" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffe9ef" />
+          <stop offset="1" stopColor="#ffb8c9" />
+        </linearGradient>
         <linearGradient id="ab-facade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fffaf0" />
-          <stop offset="1" stopColor="#f6ead2" />
+          <stop offset="0" stopColor="#fffbf2" />
+          <stop offset="1" stopColor="#f5ead3" />
+        </linearGradient>
+        <linearGradient id="ab-side" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#efe2c5" />
+          <stop offset="1" stopColor="#e3d3b1" />
+        </linearGradient>
+        <linearGradient id="ab-tower" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#f6ecd6" />
+          <stop offset="0.25" stopColor="#fffcf4" />
+          <stop offset="1" stopColor="#f3e7cd" />
         </linearGradient>
         <radialGradient id="ab-lamp">
           <stop offset="0" stopColor="#fff3b0" stopOpacity="0.95" />
           <stop offset="1" stopColor="#ffca00" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="ab-up" cx="0.5" cy="1" r="1">
+          <stop offset="0" stopColor="#fff1c2" stopOpacity="0.95" />
+          <stop offset="1" stopColor="#ffd77a" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="ab-beam" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#fff3b0" stopOpacity="0.8" />
@@ -156,127 +232,158 @@ export default function AstraBuilding({ title }) {
       </defs>
 
       <g id="ab-scene" className="ab-scene">
-        <rect x="-600" y="520" width="2400" height="44" fill="#ece6f2" />
+        <rect x="-600" y="520" width="2400" height="44" fill="#e8e2dc" />
         <rect x="-600" y="560" width="2400" height="80" fill="#3d4263" />
         <rect x="-600" y="640" width="2400" height="760" fill="#e9e3ef" />
         <rect x="-600" y="640" width="2400" height="8" fill="#d9d1e4" />
-        <g className="ab-dash">
+        <g>
           {Array.from({ length: 30 }, (_, index) => (
             <rect key={index} x={index * 80 - 550} y="598" width="40" height="5" rx="2.5" fill="#f6f5ef" />
           ))}
         </g>
-        <rect x="-600" y="556" width="2400" height="6" fill="#d9d1e4" />
-
-        <rect x="196" y="320" width="140" height="200" fill="#efe4cc" />
-        <rect x="190" y="312" width="152" height="10" rx="3" fill="#e2d3b4" />
-
-        <rect x="330" y="176" width="540" height="344" fill="url(#ab-facade)" />
-        <path d="M640 176V112q0-34 34-40l76-14 76 14q34 6 34 40v64z" fill="#fff6e4" />
-        <path d="M664 112q4-26 34-32l52-10 52 10q30 6 34 32" fill="none" stroke="#e9d6ad" strokeWidth="6" />
-        <path d="M730 66q20-20 40 0" fill="none" stroke="#e9d6ad" strokeWidth="5" strokeLinecap="round" />
-
-        <rect x="318" y="166" width="564" height="14" rx="4" fill="#efe0bf" />
-        <rect x="324" y="262" width="320" height="8" fill="#efe0bf" />
-        <rect x="324" y="352" width="552" height="10" fill="#efe0bf" />
-        <rect x="324" y="510" width="552" height="12" fill="#e8d6b1" />
-        <rect x="636" y="176" width="10" height="344" fill="#f1e3c4" />
-        <rect x="800" y="176" width="10" height="186" fill="#f1e3c4" />
-
-        <g className="ab-rail">
-          <rect x="340" y="140" width="290" height="3" />
-          {Array.from({ length: 15 }, (_, index) => (
-            <rect key={index} x={342 + index * 20} y="140" width="2" height="26" />
+        <path d="M640 564h120l-26 76H614z" fill="#f6f5ef" opacity="0.9" />
+        <g fill="#3d4263">
+          {[0, 1, 2, 3, 4].map((index) => (
+            <rect key={index} x={624 + index * 24} y="568" width="12" height="70" transform={`skewX(-18)`} style={{ transformOrigin: "700px 600px" }} />
           ))}
         </g>
-        <rect x="380" y="146" width="44" height="20" rx="3" fill="#d6dbe6" />
-        <rect x="440" y="150" width="34" height="16" rx="3" fill="#d6dbe6" />
+        <rect x="-600" y="556" width="2400" height="6" fill="#d6cfc8" />
 
-        <Windows lit={false} />
-        {ARCH_COLUMNS.map((x) => (
-          <g key={x}>
-            <Balcony x={x} y={254} w={52} />
-            <Balcony x={x} y={340} w={52} />
+        <rect x="96" y="300" width="130" height="220" fill="#d4dbe8" />
+        <rect x="104" y="290" width="24" height="230" fill="#43b96a" />
+        <rect x="140" y="330" width="70" height="40" fill="#b9c6da" />
+        <rect x="140" y="390" width="70" height="40" fill="#b9c6da" />
+        <rect x="1010" y="270" width="140" height="250" fill="#e8e2d6" />
+        <rect x="1030" y="300" width="40" height="34" fill="#c8d3e3" />
+        <rect x="1090" y="300" width="40" height="34" fill="#c8d3e3" />
+        <rect x="1020" y="440" width="110" height="10" fill="#2f5fd0" />
+
+        <rect x="226" y="150" width="474" height="370" fill="url(#ab-facade)" />
+        <rect x="880" y="150" width="130" height="370" fill="url(#ab-side)" />
+
+        <g className="ab-rail">
+          <rect x="240" y="118" width="440" height="3" />
+          <rect x="240" y="146" width="440" height="3" />
+          {Array.from({ length: 23 }, (_, index) => (
+            <rect key={index} x={242 + index * 19.5} y="118" width="2" height="30" />
+          ))}
+          <rect x="890" y="124" width="110" height="3" />
+          {Array.from({ length: 7 }, (_, index) => (
+            <rect key={index} x={892 + index * 17.5} y="124" width="2" height="26" />
+          ))}
+        </g>
+
+        <rect x="218" y="140" width="490" height="14" rx="3" fill="#efe0bf" />
+        <rect x="874" y="140" width="142" height="14" rx="3" fill="#e5d4b0" />
+        {[246, 322, 394].map((y) => (
+          <g key={y}>
+            <rect x="222" y={y} width="482" height="8" fill="#efe1c2" />
+            <rect x="876" y={y} width="138" height="8" fill="#e2d2ae" />
           </g>
         ))}
-        <Balcony x={820} y={254} w={30} />
+        <rect x="222" y="508" width="482" height="14" fill="#e8d7b3" />
+        <rect x="876" y="508" width="138" height="14" fill="#dccba6" />
 
-        <Frames />
+        {PILASTERS.map((x) => (
+          <g key={x}>
+            <rect x={x - 4} y="154" width="10" height="354" fill="#f8efdc" />
+            <rect x={x - 6} y="154" width="14" height="10" fill="#ead9b4" />
+          </g>
+        ))}
 
-        <circle cx="750" cy="122" r="36" fill="#fff" stroke="#e9d6ad" strokeWidth="5" />
-        <circle cx="750" cy="122" r="29" fill="#101f6b" />
-        <path d="M750 100l6.5 15 16 1.4-12.2 10.6 3.8 15.8L750 134.4 735.9 142.8l3.8-15.8-12.2-10.6 16-1.4z" fill="#fff" />
-        <path d="M734 112q14-8 30 8" fill="none" stroke="#ffca00" strokeWidth="3" strokeLinecap="round" />
+        <path d="M696 520V108q0-62 94-68 94 6 94 68v412z" fill="url(#ab-tower)" />
+        <path d="M696 108q0-62 94-68 94 6 94 68" fill="none" stroke="#e8d6ae" strokeWidth="6" />
+        <path d="M720 108q4-44 70-48 66 4 70 48z" fill="#fff8e8" stroke="#e8d6ae" strokeWidth="3" />
+        <g stroke="#e4cf9f" strokeWidth="2.4" strokeLinecap="round">
+          {Array.from({ length: 9 }, (_, index) => {
+            const angle = Math.PI * (0.12 + (index * 0.76) / 8);
+            return <line key={index} x1={790 - Math.cos(angle) * 14} y1={106 - Math.sin(angle) * 10} x2={790 - Math.cos(angle) * 58} y2={106 - Math.sin(angle) * 40} />;
+          })}
+        </g>
+        <rect x="690" y="106" width="200" height="10" rx="3" fill="#ead9b4" />
+        <rect x="692" y="196" width="196" height="8" fill="#eedfbe" />
+        <rect x="692" y="394" width="196" height="12" fill="#eadab6" />
+        <rect x="698" y="116" width="8" height="404" fill="#f4e8cf" />
+        <rect x="874" y="116" width="8" height="404" fill="#eadbb9" />
+        <path d="M762 380q14-14 28 0 14-14 28 0M776 372q14-12 28 0" fill="none" stroke="#dcc597" strokeWidth="3" strokeLinecap="round" />
 
-        <text x="728" y="262" textAnchor="middle" textLength="150" lengthAdjust="spacingAndGlyphs" className="ab-sign-small">
-          LANGUAGE CENTER
+        <Glass lit={false} />
+        <Murals />
+        {BAYS.map((x) => (
+          <g key={x}>
+            <RoundBalcony x={x} y={232} w={54} />
+            <FlatBalcony x={x} y={310} w={54} />
+          </g>
+        ))}
+        {SIDE.map((x) => (
+          <g key={x}>
+            <RoundBalcony x={x} y={232} w={34} />
+            <RoundBalcony x={x} y={310} w={34} />
+          </g>
+        ))}
+
+        <Logo cx={790} cy={156} r={30} />
+
+        <text x="790" y="304" textAnchor="middle" textLength="168" lengthAdjust="spacingAndGlyphs" className="ab-sign-small">
+          LANGUAGE &amp; IT CENTER
         </text>
-        <text x="728" y="306" textAnchor="middle" textLength="150" lengthAdjust="spacingAndGlyphs" className="ab-sign">
+        <text x="790" y="352" textAnchor="middle" textLength="160" lengthAdjust="spacingAndGlyphs" className="ab-sign">
           ASTRA
         </text>
 
-        <rect x="690" y="372" width="112" height="22" rx="4" fill="#101f6b" />
-        <text x="746" y="388" textAnchor="middle" className="ab-door-sign">
-          WELCOME
-        </text>
+        <rect x="726" y="410" width="128" height="38" rx="3" fill="#2b3350" />
+        <rect x="730" y="414" width="120" height="30" rx="2" className="ab-screen" />
 
-        {[364, 534, 660, 842].map((x) => (
+        <rect x="884" y="462" width="40" height="16" rx="2" fill="#2f5fd0" />
+        <rect x="902" y="478" width="4" height="54" fill="#9aa0b8" />
+
+        <Tree x={300} y={540} scale={1} />
+        <Tree x={555} y={544} scale={1.12} />
+        <Tree x={1080} y={536} scale={0.9} />
+
+        {[700, 852].map((x) => (
           <g key={x}>
-            <rect x={x - 3} y="364" width="6" height="12" rx="2" fill="#c7a873" />
+            <rect x={x} y="500" width="34" height="20" rx="3" fill="#f4efe4" />
+            <circle cx={x + 10} cy="498" r="9" fill="#4caf5c" />
+            <circle cx={x + 24} cy="496" r="10" fill="#62c46c" />
+            <circle cx={x + 16} cy="491" r="3" fill="#f78fb3" />
           </g>
         ))}
 
-        <g>
-          <rect x="200" y="452" width="52" height="58" rx="6" fill="#fff" stroke="#d9d1e4" strokeWidth="3" />
-          <circle cx="226" cy="474" r="12" fill="#101f6b" />
-          <path d="M226 465l2.6 6 6.4.6-4.9 4.2 1.5 6.3-5.6-3.4-5.6 3.4 1.5-6.3-4.9-4.2 6.4-.6z" fill="#fff" />
-          <text x="226" y="500" textAnchor="middle" className="ab-board">
-            ASTRA
-          </text>
-          <rect x="224" y="510" width="4" height="12" fill="#9aa0b8" />
-        </g>
+        <Lamp x={160} />
+        <Lamp x={960} />
 
-        <Tree x={150} y={528} scale={1.05} />
-        <Tree x={600} y={534} scale={0.95} />
-        <Tree x={985} y={530} scale={1.1} />
-        <Tree x={1110} y={524} scale={0.75} />
-
-        {[300, 420, 520, 650, 870, 930].map((x, index) => (
-          <g key={x}>
-            <rect x={x} y="502" width="56" height="20" rx="4" fill="#f4efe4" />
-            <circle cx={x + 12} cy="500" r="11" fill={index % 2 ? "#4caf5c" : "#62c46c"} />
-            <circle cx={x + 30} cy="496" r="13" fill="#4caf5c" />
-            <circle cx={x + 46} cy="501" r="10" fill="#62c46c" />
-            <circle cx={x + 22} cy="492" r="3" fill="#f78fb3" />
-            <circle cx={x + 40} cy="494" r="3" fill="#ffd166" />
-          </g>
-        ))}
-
-        <Lamp x={300} />
-        <Lamp x={900} />
-        <Car className="ab-car ab-car-a" body="#2f5fd0" />
-        <Car className="ab-car ab-car-b" body="#ffffff" />
+        <Frames />
+        <Car className="ab-car ab-car-a" body="#ffffff" />
+        <Car className="ab-car ab-car-b" body="#2f5fd0" />
       </g>
 
       <rect className="ab-tint ab-tint-warm" x="-600" y="0" width="2400" height="1400" fill="#ff8a4c" mask="url(#ab-mask)" />
       <rect className="ab-tint ab-tint-night" x="-600" y="0" width="2400" height="1400" fill="#1b2566" mask="url(#ab-mask)" />
 
       <g className="ab-glows">
-        {[364, 534, 660, 842].map((x) => (
-          <circle key={x} cx={x} cy="372" r="18" fill="url(#ab-lamp)" />
+        {UPLIGHTS.map(([x, y]) => (
+          <ellipse key={`${x}-${y}`} cx={x + 1} cy={y - 26} rx="10" ry="30" fill="url(#ab-up)" />
         ))}
-        <circle cx="319" cy="438" r="34" fill="url(#ab-lamp)" />
-        <circle cx="919" cy="438" r="34" fill="url(#ab-lamp)" />
+        <circle cx="181" cy="426" r="34" fill="url(#ab-lamp)" />
+        <circle cx="981" cy="426" r="34" fill="url(#ab-lamp)" />
+        <circle cx="790" cy="156" r="58" fill="url(#ab-lamp)" opacity="0.6" />
       </g>
 
       <Car className="ab-car ab-car-a" beam />
       <Car className="ab-car ab-car-b" beam />
 
       <g className="ab-night" filter="url(#ab-bloom)">
-        <Windows lit />
+        <Glass lit />
         <Frames />
-        <text x="728" y="306" textAnchor="middle" textLength="150" lengthAdjust="spacingAndGlyphs" className="ab-sign ab-sign-lit">
+        <Logo cx={790} cy={156} r={30} />
+        <text x="790" y="304" textAnchor="middle" textLength="168" lengthAdjust="spacingAndGlyphs" className="ab-sign-small ab-sign-small-lit">
+          LANGUAGE &amp; IT CENTER
+        </text>
+        <text x="790" y="352" textAnchor="middle" textLength="160" lengthAdjust="spacingAndGlyphs" className="ab-sign ab-sign-lit">
           ASTRA
         </text>
+        <rect x="730" y="414" width="120" height="30" rx="2" fill="#f2f6ff" />
       </g>
     </svg>
   );

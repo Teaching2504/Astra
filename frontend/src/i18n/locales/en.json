@@ -316,20 +316,6 @@
     "intro": "Our mission is to give learners an enjoyable and effective place to learn languages. We help you break through the barriers of picking up a foreign language and using it in school, at work and in everyday conversation.",
     "sign": "The ASTRA team",
     "photoAlt": "ASTRA teachers and students in the center library",
-    "stats": {
-      "books": {
-        "value": "2000+",
-        "label": "foreign-language books in our library"
-      },
-      "screen": {
-        "value": "65\"",
-        "label": "interactive screens in every classroom"
-      },
-      "field": {
-        "value": "Own field",
-        "label": "for outdoor activities and sports"
-      }
-    },
     "vision": {
       "title": "Vision",
       "text": "Countries on every continent are moving towards globalization, so language skills are essential today and tomorrow. ASTRA wants local talent to broaden their horizons, bring knowledge home to themselves and society, and connect with other countries to build good relationships."
@@ -341,7 +327,6 @@
     },
     "campus": {
       "eyebrow": "Learning environment",
-      "title": "Real learning, real fun at ASTRA",
       "smart": {
         "title": "Smart classrooms",
         "text": "Flexible Lego desks make group work and interaction easy, and 65-inch interactive screens keep every lesson lively and engaging.",
