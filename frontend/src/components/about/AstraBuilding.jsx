@@ -208,10 +208,6 @@ export default function AstraBuilding({ title }) {
           <stop offset="0" stopColor="#fff3b0" stopOpacity="0.95" />
           <stop offset="1" stopColor="#ffca00" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id="ab-up" cx="0.5" cy="1" r="1">
-          <stop offset="0" stopColor="#fff1c2" stopOpacity="0.95" />
-          <stop offset="1" stopColor="#ffd77a" stopOpacity="0" />
-        </radialGradient>
         <linearGradient id="ab-beam" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#fff3b0" stopOpacity="0.8" />
           <stop offset="1" stopColor="#fff3b0" stopOpacity="0" />
@@ -222,6 +218,14 @@ export default function AstraBuilding({ title }) {
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
+        </filter>
+        <linearGradient id="ab-wash" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#fff1c2" stopOpacity="0.75" />
+          <stop offset="0.6" stopColor="#ffe6a3" stopOpacity="0.22" />
+          <stop offset="1" stopColor="#ffe6a3" stopOpacity="0" />
+        </linearGradient>
+        <filter id="ab-soft" x="-50%" y="-20%" width="200%" height="140%">
+          <feGaussianBlur stdDeviation="2.2" />
         </filter>
         <filter id="ab-white">
           <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" />
@@ -363,7 +367,10 @@ export default function AstraBuilding({ title }) {
 
       <g className="ab-glows">
         {UPLIGHTS.map(([x, y]) => (
-          <ellipse key={`${x}-${y}`} cx={x + 1} cy={y - 26} rx="10" ry="30" fill="url(#ab-up)" />
+          <g key={`${x}-${y}`}>
+            <path d={`M${x - 1} ${y}L${x - 11} ${y - 46}H${x + 13}L${x + 3} ${y}z`} fill="url(#ab-wash)" filter="url(#ab-soft)" />
+            <rect x={x - 3} y={y - 1} width="8" height="4" rx="2" fill="#fff4c9" />
+          </g>
         ))}
         <circle cx="181" cy="426" r="34" fill="url(#ab-lamp)" />
         <circle cx="981" cy="426" r="34" fill="url(#ab-lamp)" />
