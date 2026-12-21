@@ -81,7 +81,8 @@
     "taxCode": "Mã số thuế",
     "map": "Xem bản đồ",
     "rights": "Bảo lưu mọi quyền.",
-    "links": "Liên kết"
+    "links": "Liên kết",
+    "address": "Địa chỉ"
   },
   "common": {
     "loading": "Đang tải…",

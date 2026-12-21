@@ -81,7 +81,8 @@
     "taxCode": "税号",
     "map": "查看地图",
     "rights": "版权所有。",
-    "links": "链接"
+    "links": "链接",
+    "address": "地址"
   },
   "common": {
     "loading": "加载中…",

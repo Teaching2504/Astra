@@ -81,7 +81,8 @@
     "taxCode": "Tax code",
     "map": "View map",
     "rights": "All rights reserved.",
-    "links": "Links"
+    "links": "Links",
+    "address": "Address"
   },
   "common": {
     "loading": "Loading…",

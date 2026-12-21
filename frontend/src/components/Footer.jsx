@@ -27,6 +27,12 @@ const SOCIALS = [
   },
 ];
 
+const displayHotline = (hotline) => {
+  const digits = hotline.replace(/\D/g, "");
+  if (digits.length !== 10 || !digits.startsWith("0")) return hotline;
+  return `+84 ${digits.slice(1, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
+};
+
 export default function Footer() {
   const { t } = useTranslation();
   const settings = useSettings();
@@ -35,7 +41,7 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <svg className="site-footer-arc" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 120V88C380 4 1060 4 1440 88v32z" />
+        <path d="M0 64C40 78 76 92 110 106 430 -28 1010 -28 1330 106 1364 92 1400 78 1440 64V120H0z" />
       </svg>
 
       <div className="site-footer-body">
@@ -57,7 +63,7 @@ export default function Footer() {
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M7.2 3.5 9.6 3l1.6 4.4-2 1.4a11 11 0 0 0 6 6l1.4-2 4.4 1.6-.5 2.4A2.5 2.5 0 0 1 18 19C10.3 19 5 13.7 5 6a2.5 2.5 0 0 1 2.2-2.5z" />
                 </svg>
-                {settings.hotline}
+                {displayHotline(settings.hotline)}
               </a>
             )}
             {settings.email && (
@@ -77,6 +83,11 @@ export default function Footer() {
             {settings.tax_code && (
               <p>
                 {t("footer.taxCode")}: {settings.tax_code}
+              </p>
+            )}
+            {settings.address && (
+              <p>
+                {t("footer.address")}: {settings.address}
               </p>
             )}
           </div>
