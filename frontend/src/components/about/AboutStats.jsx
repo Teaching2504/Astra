@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import HopText from "../common/HopText";
 
 const STATS = [
   { key: "learners", value: 10000, suffix: "+" },
@@ -10,12 +11,14 @@ const STATS = [
 
 const DURATION = 1600;
 
-function StatNumber({ value, suffix, run, locale }) {
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function StatNumber({ value, suffix, round, locale }) {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    if (!run) return undefined;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (round === 0) return undefined;
+    if (reducedMotion()) {
       setCurrent(value);
       return undefined;
     }
@@ -28,7 +31,7 @@ function StatNumber({ value, suffix, run, locale }) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [run, value]);
+  }, [round, value]);
 
   return (
     <span className="about-stat-number">
@@ -38,25 +41,44 @@ function StatNumber({ value, suffix, run, locale }) {
   );
 }
 
+function StatCard({ stat, index, round, locale, label }) {
+  const [hoverRound, setHoverRound] = useState(0);
+
+  return (
+    <li
+      className="about-stat"
+      data-reveal
+      style={{ "--delay": `${index * 90}ms` }}
+      onMouseEnter={() => setHoverRound((value) => value + 1)}
+    >
+      <span className="sr-only">
+        {new Intl.NumberFormat(locale).format(stat.value)}
+        {stat.suffix} {label}
+      </span>
+      <span aria-hidden="true">
+        <StatNumber value={stat.value} suffix={stat.suffix} round={round + hoverRound} locale={locale} />
+        <span className="about-stat-label">{label}</span>
+      </span>
+    </li>
+  );
+}
+
 export default function AboutStats() {
   const { t, i18n } = useTranslation();
   const listRef = useRef(null);
-  const [run, setRun] = useState(false);
+  const [round, setRound] = useState(0);
   const locale = i18n.language === "vi" ? "vi-VN" : i18n.language === "zh-Hans" ? "zh-CN" : "en-US";
 
   useEffect(() => {
     const node = listRef.current;
     if (!node) return undefined;
     if (!("IntersectionObserver" in window)) {
-      setRun(true);
+      setRound(1);
       return undefined;
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setRun(true);
-          observer.disconnect();
-        }
+        if (entry.isIntersecting) setRound((value) => value + 1);
       },
       { threshold: 0.4 }
     );
@@ -65,19 +87,20 @@ export default function AboutStats() {
   }, []);
 
   return (
-    <section className="about-stats" aria-label={t("aboutPage.stats.label")}>
+    <section className="about-stats" aria-labelledby="about-stats-title">
+      <h2 id="about-stats-title" className="about-stats-title" data-reveal>
+        <HopText text={t("aboutPage.stats.title")} />
+      </h2>
       <ul ref={listRef} className="about-stats-list">
         {STATS.map((stat, index) => (
-          <li key={stat.key} className="about-stat" data-reveal style={{ "--delay": `${index * 90}ms` }}>
-            <span className="sr-only">
-              {new Intl.NumberFormat(locale).format(stat.value)}
-              {stat.suffix} {t(`aboutPage.stats.${stat.key}`)}
-            </span>
-            <span aria-hidden="true">
-              <StatNumber value={stat.value} suffix={stat.suffix} run={run} locale={locale} />
-              <span className="about-stat-label">{t(`aboutPage.stats.${stat.key}`)}</span>
-            </span>
-          </li>
+          <StatCard
+            key={stat.key}
+            stat={stat}
+            index={index}
+            round={round}
+            locale={locale}
+            label={t(`aboutPage.stats.${stat.key}`)}
+          />
         ))}
       </ul>
     </section>
