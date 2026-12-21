@@ -347,12 +347,50 @@ html.dark body.astra-login {
   background-image: radial-gradient(circle at 80% 10%, #1b2a80 0%, transparent 45%), radial-gradient(circle at 0% 100%, rgb(255 202 0 / 0.12) 0%, transparent 40%);
 }
 
+.astra-login-theme {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background-color: #fff;
+  color: var(--color-astra-navy);
+  box-shadow: 0 8px 20px -10px rgb(16 31 107 / 0.45);
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.astra-login-theme:hover {
+  transform: translateY(-1px);
+  background-color: var(--color-astra-yellow);
+}
+
+.astra-login-theme:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgb(255 202 0 / 0.45);
+}
+
+html.dark .astra-login-theme {
+  background-color: rgb(255 255 255 / 0.1);
+  color: var(--color-astra-yellow);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15);
+}
+
+html.dark .astra-login-theme:hover {
+  background-color: rgb(255 255 255 / 0.18);
+}
+
 .astra-login-label {
   display: block;
   margin-bottom: 0.4rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-astra-navy);
 }
 
@@ -363,8 +401,8 @@ html.dark .astra-login-label {
 .astra-login-input {
   display: block;
   width: 100%;
-  height: 2.75rem;
-  padding: 0 0.95rem;
+  height: 3.25rem;
+  padding: 0 1.1rem;
   border: 2px solid transparent;
   border-radius: 0.75rem;
   background-color: #f3f3f3;
@@ -391,8 +429,8 @@ html.dark .astra-login-input:focus {
 }
 
 .astra-login-check {
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 1.2rem;
+  height: 1.2rem;
   border-radius: 0.3rem;
   accent-color: var(--color-astra-navy);
 }
@@ -403,12 +441,12 @@ html.dark .astra-login-input:focus {
   justify-content: center;
   gap: 0.5rem;
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.6rem 1rem;
+  min-height: 3.25rem;
+  padding: 0.7rem 1.25rem;
   border-radius: 9999px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1rem;
   transition: transform 0.15s, background-color 0.15s, color 0.15s, box-shadow 0.15s;
 }
 
