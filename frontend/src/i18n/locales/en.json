@@ -373,6 +373,25 @@
       "lead": "Don’t miss what’s new at",
       "consult": "Get advice now",
       "courses": "Browse courses"
+    },
+    "scene": {
+      "alt": "The ASTRA Language Center building",
+      "hint": "Scroll down to watch ASTRA light up",
+      "visit": "Visit ASTRA",
+      "directions": "Get directions",
+      "book": "Book a visit",
+      "day": {
+        "title": "The home of ASTRA",
+        "text": "Every day, learners from preschoolers to working adults come to ASTRA to learn languages in a warm, modern space."
+      },
+      "dusk": {
+        "title": "As the city lights up",
+        "text": "After school and after work, ASTRA classrooms stay bright and ready for learners."
+      },
+      "night": {
+        "title": "See you at ASTRA",
+        "text": "Drop by for advice in person and a tour of our classrooms and our library of 2,000+ books."
+      }
     }
   }
 }

@@ -373,6 +373,25 @@
       "lead": "Đừng bỏ lỡ điều thú vị từ",
       "consult": "Tư vấn ngay",
       "courses": "Xem các khóa học"
+    },
+    "scene": {
+      "alt": "Tòa nhà Trung tâm Ngoại ngữ ASTRA",
+      "hint": "Cuộn xuống để xem ASTRA lên đèn",
+      "visit": "Ghé thăm ASTRA",
+      "directions": "Chỉ đường",
+      "book": "Đặt lịch tham quan",
+      "day": {
+        "title": "Ngôi nhà chung của ASTRA",
+        "text": "Mỗi ngày, học viên từ mầm non đến người đi làm tìm đến ASTRA để học ngoại ngữ trong một không gian ấm áp, hiện đại."
+      },
+      "dusk": {
+        "title": "Khi phố lên đèn",
+        "text": "Sau giờ học ở trường và giờ làm, các phòng học của ASTRA vẫn sáng đèn đón học viên."
+      },
+      "night": {
+        "title": "Hẹn gặp bạn tại ASTRA",
+        "text": "Ghé trung tâm để được tư vấn trực tiếp, tham quan lớp học và thư viện hơn 2000 đầu sách."
+      }
     }
   }
 }
