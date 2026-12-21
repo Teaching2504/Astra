@@ -15,3 +15,8 @@
   }
 <% end %>
 <%= javascript_importmap_tags "active_admin", importmap: ActiveAdmin.importmap %>
+<% if rich_editor_ready? %>
+  <%= stylesheet_link_tag "ckeditor5/ckeditor5" %>
+  <%= javascript_include_tag "rich_editor", type: "module", id: "rich-editor-loader",
+        data: { editor: asset_path("ckeditor5/ckeditor5.js"), translations: asset_path("ckeditor5/vi.js"), upload_url: main_app.admin_editor_uploads_path } %>
+<% end %>

@@ -611,3 +611,75 @@ html.dark .scopes .index-button-selected .scopes-count {
   background-color: var(--color-astra-navy);
   color: var(--color-astra-yellow);
 }
+
+.ck.ck-editor {
+  width: 100%;
+  --ck-border-radius: 0.75rem;
+  --ck-color-focus-border: var(--color-astra-navy);
+  --ck-font-face: var(--font-sans);
+}
+
+.ck.ck-editor__editable_inline {
+  min-height: 22rem;
+  padding: 0.5rem 1.25rem;
+}
+
+.ck-content {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--color-gray-900);
+}
+
+.ck-content h2 { font-size: 1.6rem; font-weight: 800; margin: 1.2em 0 0.5em; color: var(--color-astra-navy); }
+.ck-content h3 { font-size: 1.3rem; font-weight: 700; margin: 1.1em 0 0.45em; color: var(--color-astra-navy); }
+.ck-content h4 { font-size: 1.1rem; font-weight: 700; margin: 1em 0 0.4em; color: var(--color-astra-navy); }
+.ck-content p { margin: 0 0 0.9em; }
+.ck-content ul { list-style: disc; padding-left: 1.6em; margin: 0 0 0.9em; }
+.ck-content ol { list-style: decimal; padding-left: 1.6em; margin: 0 0 0.9em; }
+.ck-content a { color: #2f5ad6; text-decoration: underline; }
+.ck-content blockquote { border-left: 4px solid var(--color-astra-yellow); padding: 0.4em 1em; margin: 1em 0; font-style: italic; background: #fffbe8; }
+.ck-content table td, .ck-content table th { border: 1px solid #d6d9e4; padding: 0.4em 0.6em; }
+.ck-content hr { margin: 1.4em 0; }
+
+.rich-editor-count {
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
+  color: var(--color-gray-500);
+  text-align: right;
+}
+
+html.dark .ck.ck-editor {
+  --ck-color-base-background: #0f1a4d;
+  --ck-color-base-foreground: #16226a;
+  --ck-color-base-border: rgb(255 255 255 / 0.15);
+  --ck-color-text: #f3f4f6;
+  --ck-color-toolbar-background: #16226a;
+  --ck-color-toolbar-border: rgb(255 255 255 / 0.15);
+  --ck-color-button-default-hover-background: rgb(255 255 255 / 0.1);
+  --ck-color-button-on-background: rgb(255 202 0 / 0.2);
+  --ck-color-button-on-hover-background: rgb(255 202 0 / 0.3);
+  --ck-color-button-on-color: var(--color-astra-yellow);
+  --ck-color-dropdown-panel-background: #16226a;
+  --ck-color-dropdown-panel-border: rgb(255 255 255 / 0.15);
+  --ck-color-panel-background: #16226a;
+  --ck-color-panel-border: rgb(255 255 255 / 0.15);
+  --ck-color-input-background: #0f1a4d;
+  --ck-color-input-border: rgb(255 255 255 / 0.2);
+  --ck-color-input-text: #fff;
+  --ck-color-list-background: #16226a;
+  --ck-color-list-button-hover-background: rgb(255 255 255 / 0.1);
+  --ck-color-labeled-field-label-background: #16226a;
+  --ck-color-focus-border: var(--color-astra-yellow);
+}
+
+html.dark .ck-content {
+  color: #f3f4f6;
+}
+
+html.dark .ck-content :is(h2, h3, h4) {
+  color: #fff;
+}
+
+html.dark .ck-content blockquote {
+  background: rgb(255 202 0 / 0.08);
+}

@@ -1,6 +1,9 @@
 module Api
   module V1
     class BaseController < ActionController::API
+      include ActionController::Helpers
+      helper RichTextHelper
+
       PER_PAGE = 8
       MAX_QUERY_LENGTH = 100
 

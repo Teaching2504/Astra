@@ -58,7 +58,7 @@ cd backend
 cp .env.example .env          # rồi điền thông tin (xem bảng dưới)
 bundle install
 npm install                   # Tailwind cho giao diện admin
-npm run build:css
+npm run build:css             # Tailwind cho admin + chép CKEditor 5 vào app/assets/builds
 bin/rails db:create db:migrate db:seed
 bin/rails server              # http://localhost:3000
 ```
@@ -107,7 +107,7 @@ bin/rubocop
 
 - Địa chỉ: <http://localhost:3000/admin>, đăng nhập bằng email và mật khẩu trong `.env`.
 - Chỉ có **một** tài khoản quản trị, **không có đăng ký**; khóa tài khoản 1 giờ sau 10 lần sai mật khẩu, tự đăng xuất sau 2 giờ không thao tác.
-- Chức năng: bảng điều khiển (số liệu, phản hồi mới, lịch khai giảng sắp tới); quản lý phản hồi tư vấn (lọc, đổi trạng thái hàng loạt); khóa học (nội dung theo ngôn ngữ, lịch khai giảng, học phí, ảnh bìa, ẩn khóa học); bài viết (hoạt động, sự kiện, tuyển dụng, hẹn giờ đăng); thông tin chung của trung tâm; đổi mật khẩu.
+- Chức năng: bảng điều khiển (số liệu, phản hồi mới, lịch khai giảng sắp tới); quản lý phản hồi tư vấn (lọc, đổi trạng thái hàng loạt); khóa học (nội dung theo ngôn ngữ, lịch khai giảng, học phí, ảnh bìa, ẩn khóa học); bài viết (hoạt động, sự kiện, tuyển dụng, hẹn giờ đăng; soạn nội dung bằng CKEditor 5: tiêu đề, in đậm, màu chữ, danh sách, link, bảng, trích dẫn, chèn ảnh tải lên); thông tin chung của trung tâm; đổi mật khẩu.
 
 ## API `/api/v1`
 

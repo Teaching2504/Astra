@@ -76,7 +76,7 @@ ActiveAdmin.register Post do
         column :locale
         column :title
         column :excerpt
-        column(:body) { |translation| translation.body.to_s.truncate(300) }
+        column(:body) { |translation| strip_tags(translation.body.to_s).squish.truncate(300) }
       end
     end
   end
@@ -100,7 +100,7 @@ ActiveAdmin.register Post do
       t.input :locale, as: :select, collection: Post::LOCALES, include_blank: false
       t.input :title
       t.input :excerpt, input_html: { rows: 3 }
-      t.input :body, input_html: { rows: 12 }
+      t.input :body, input_html: { rows: 12, data: { rich_editor: true } }
     end
 
     f.actions

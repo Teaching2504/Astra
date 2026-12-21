@@ -2,11 +2,13 @@
   "name": "astra-backend",
   "private": true,
   "scripts": {
-    "build:css": "npx @tailwindcss/cli -i ./app/assets/stylesheets/active_admin.css -o ./app/assets/builds/active_admin.css --minify"
+    "build:editor": "node -e \"const fs=require('fs');const d='app/assets/builds/ckeditor5';fs.mkdirSync(d,{recursive:true});fs.copyFileSync('node_modules/ckeditor5/dist/browser/ckeditor5.js',d+'/ckeditor5.js');fs.copyFileSync('node_modules/ckeditor5/dist/browser/ckeditor5.css',d+'/ckeditor5.css');fs.copyFileSync('node_modules/ckeditor5/dist/translations/vi.js',d+'/vi.js')\"",
+    "build:css": "npm run build:editor && npx @tailwindcss/cli -i ./app/assets/stylesheets/active_admin.css -o ./app/assets/builds/active_admin.css --minify"
   },
   "dependencies": {
     "@activeadmin/activeadmin": "4.0.0-beta23",
     "@tailwindcss/cli": "4.3.5",
+    "ckeditor5": "^49.3.2",
     "tailwindcss": "4.3.5"
   }
 }

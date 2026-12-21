@@ -1,4 +1,8 @@
 module AdminHelper
+  def rich_editor_ready?
+    Rails.application.assets.load_path.find("ckeditor5/ckeditor5.js").present?
+  end
+
   def admin_cover_thumbnail(record, size: "h-11 w-16")
     url = record.cover_photo.attached? ? url_for(record.cover_photo) : record.cover_image.presence
     return image_tag(url, alt: "", loading: "lazy", class: "#{size} rounded-lg object-cover ring-1 ring-black/5") if url

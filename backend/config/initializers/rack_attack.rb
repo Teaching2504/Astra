@@ -28,6 +28,10 @@ class Rack::Attack
     request.ip if request.post? && request.path == "/admin/login"
   end
 
+  throttle("editor_uploads/ip", limit: 30, period: 1.minute) do |request|
+    request.ip if request.post? && request.path == "/admin/editor_uploads"
+  end
+
   throttle("chat/ip", limit: 10, period: 1.minute) do |request|
     request.ip if request.post? && request.path == "/api/v1/chat"
   end

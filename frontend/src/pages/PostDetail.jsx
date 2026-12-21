@@ -75,7 +75,7 @@ export default function PostDetail() {
 
       <div className="mx-auto mt-10 max-w-3xl">
         {post.body ? (
-          <div className="whitespace-pre-line text-[14.5px] leading-[1.9]">{post.body}</div>
+          <div className="post-body" dangerouslySetInnerHTML={{ __html: post.body }} />
         ) : (
           <p className="text-navy/60 dark:text-white/60">{t("posts.noBody")}</p>
         )}

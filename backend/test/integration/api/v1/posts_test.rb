@@ -67,8 +67,22 @@ module Api
 
         assert_response :ok
         body = response.parsed_body
-        assert_equal "Yêu cầu chứng chỉ IELTS 7.5", body["body"]
+        assert_equal "<p>Yêu cầu chứng chỉ IELTS 7.5</p>", body["body"]
         assert_equal %w[vi], body["available_locales"]
+      end
+
+      test "keeps editor formatting but strips scripts and makes storage links absolute" do
+        html = %(<h2>Lịch học</h2><p onclick="x()"><strong>Đậm</strong> <a href="javascript:alert(1)">link</a></p>) +
+               %(<figure class="image"><img src="/rails/active_storage/blobs/redirect/abc/a.png"></figure><script>alert(1)</script>)
+        create_post("co-dinh-dang", "activity", 1.hour.ago, { vi: "Có định dạng" }, body: html)
+
+        get "/api/v1/posts/co-dinh-dang"
+
+        result = response.parsed_body["body"]
+        assert_includes result, "<h2>Lịch học</h2>"
+        assert_includes result, "<strong>Đậm</strong>"
+        assert_includes result, %(src="http://www.example.com/rails/active_storage/blobs/redirect/abc/a.png")
+        assert_no_match(/onclick|javascript:|<script/, result)
       end
 
       test "returns 404 for draft, scheduled and unknown posts" do

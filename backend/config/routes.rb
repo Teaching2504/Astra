@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   devise_for :admin_users, ActiveAdmin::Devise.config
+  post "admin/editor_uploads", to: "admin/editor_uploads#create", as: :admin_editor_uploads
   ActiveAdmin.routes(self)
   get "up" => "rails/health#show", as: :rails_health_check
 
