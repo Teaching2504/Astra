@@ -18,7 +18,7 @@ class Lead < ApplicationRecord
   scope :newest, -> { order(created_at: :desc, id: :desc) }
 
   def self.ransackable_attributes(_auth_object = nil)
-    %w[full_name phone email status source locale course_id created_at]
+    %w[full_name phone email message status source locale course_id created_at]
   end
 
   def self.ransackable_associations(_auth_object = nil)

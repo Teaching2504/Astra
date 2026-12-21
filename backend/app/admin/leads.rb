@@ -13,6 +13,7 @@ ActiveAdmin.register Lead do
   filter :full_name
   filter :phone
   filter :email
+  filter :message
   filter :course, collection: -> { Course.includes(:translations).ordered.map { |course| [ course.display_name, course.id ] } }
   filter :status, as: :select, collection: -> { Lead.enum_options(:status) }
   filter :source, as: :select, collection: -> { Lead.enum_options(:source) }
@@ -33,6 +34,13 @@ ActiveAdmin.register Lead do
     column(:phone) { |lead| link_to lead.phone, "tel:#{lead.phone}", class: "no-underline whitespace-nowrap" }
     column :email
     column(:course) { |lead| lead.course&.display_name }
+    column(:message) do |lead|
+      if lead.message.present?
+        content_tag :span, truncate(lead.message, length: 60), title: lead.message, class: "block max-w-[16rem]"
+      else
+        content_tag :span, "—", class: "text-gray-400"
+      end
+    end
     column(:status) { |lead| status_tag lead.status, label: Lead.human_enum(:status, lead.status) }
     column(:source) { |lead| Lead.human_enum(:source, lead.source) }
     column(:created_at, sortable: :created_at) { |lead| admin_time_ago(lead.created_at) }
@@ -49,7 +57,7 @@ ActiveAdmin.register Lead do
       row(:phone) { |lead| link_to lead.phone, "tel:#{lead.phone}" }
       row :email
       row(:course) { |lead| lead.course&.display_name }
-      row :message
+      row(:message) { |lead| lead.message.present? ? simple_format(lead.message) : "—" }
       row :locale
       row(:source) { |lead| Lead.human_enum(:source, lead.source) }
       row(:status) { |lead| status_tag lead.status, label: Lead.human_enum(:status, lead.status) }
