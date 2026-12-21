@@ -12,7 +12,7 @@ Dự án thực tập (10 tuần, 05/10/2026 – 13/12/2026), Khoa Công nghệ 
 | 2 | API Rails `/api/v1`: khóa học, lịch khai giảng, bài viết, tìm kiếm, cài đặt, biểu mẫu tư vấn (kiểm tra dữ liệu, giới hạn số lần gửi) | ✅ Xong |
 | 3 | Trang quản trị `/admin` (ActiveAdmin + Devise), giao diện theo màu ASTRA, chế độ Sáng/Tối | ✅ Xong |
 | 4 | Frontend React + Vite: trang chủ, danh sách khóa học (lọc nhóm, tìm kiếm, tải thêm), chi tiết khóa học + lịch khai giảng, bài viết, tìm kiếm, đăng nhập / đăng ký người dùng (`/dang-nhap`, `/dang-ky`, chế độ khách), 3 ngôn ngữ, Sáng/Tối | 🚧 Đang làm (xong phần khóa học) |
-| 5 | Chatbot AI (`POST /api/v1/chat`, gọi Claude qua Rails, khung chat trên website); hiệu ứng GSAP / Three.js | 🚧 Xong chatbot, chưa làm GSAP / Three.js |
+| 5 | Chatbot (`POST /api/v1/chat`): gọi Claude qua Rails khi có khóa API, tự trả lời theo dữ liệu khi không có; khung chat trên website; hiệu ứng GSAP / Three.js | 🚧 Xong chatbot, chưa làm GSAP / Three.js |
 
 ## Sơ đồ kiến trúc
 
@@ -50,7 +50,7 @@ astra/
 │   │   │   ├── admin/           # Tải ảnh cho trình soạn thảo (chỉ quản trị viên)
 │   │   │   └── api/v1/          # Endpoint công khai: courses, posts, search, settings, leads, chat, auth
 │   │   ├── helpers/             # rich_text_helper (lọc HTML bài viết), admin_helper
-│   │   ├── services/            # chat_assistant.rb – gọi Claude, ghép dữ liệu khóa học và cài đặt vào lời nhắc
+│   │   ├── services/            # chat_assistant.rb – gọi Claude; chat_faq.rb – trả lời theo dữ liệu khi không dùng được AI
 │   │   ├── models/              # Course, Post, *Translation, CourseSchedule, Lead, Setting, User, UserSession
 │   │   └── views/
 │   │       ├── active_admin/    # Trang đăng nhập admin, thẻ <head> admin
@@ -136,7 +136,7 @@ Mở `backend/.env` và điền:
 | `CORS_ORIGINS` | Tên miền frontend được gọi API, cách nhau dấu phẩy | `http://localhost:5173` |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Tài khoản quản trị được tạo khi chạy `db:seed` (mật khẩu 12–128 ký tự) | `admin@example.com` |
 | `FRONTEND_URL` | Địa chỉ nút "Về trang chủ website" ở trang đăng nhập admin | `http://localhost:5173` |
-| `ANTHROPIC_API_KEY` | Khóa API Claude cho chatbot (tạo ở Claude Console). Để trống thì chatbot trả `503`, phần còn lại vẫn chạy | `sk-ant-...` |
+| `ANTHROPIC_API_KEY` | Khóa API Claude cho chatbot (tạo ở Claude Console). Để trống thì chatbot tự trả lời theo dữ liệu (không dùng AI) | `sk-ant-...` |
 
 Ví dụ một file `backend/.env` hoàn chỉnh (giá trị chỉ để minh họa, hãy thay bằng thông tin của máy bạn và **không** đưa file này lên Git):
 
@@ -251,7 +251,7 @@ bin/rubocop
 | GET | `/search` | Tìm khóa học và bài viết | `q`, `locale` |
 | GET | `/settings` | Thông tin chung (hotline, địa chỉ, email, mạng xã hội) dạng `{ key: value }` | |
 | POST | `/leads` | Gửi biểu mẫu tư vấn, trả `201 Created` | JSON: `full_name`, `phone`, `email`, `course_id`, `message`, `locale`, `source` (`chatbot` khi mở từ khung chat, giá trị khác lưu là `form`) |
-| POST | `/chat` | Hỏi đáp với chatbot AI (Claude Opus 5.5), trả `{ "reply": "..." }`; dịch vụ AI lỗi hoặc chưa có khóa thì trả `503` | JSON: `message` (tối đa 500 ký tự), `locale`, `history` (không bắt buộc, tối đa 10 lượt `{ role: "user" \| "assistant", content }`, bắt đầu bằng `user`, kết thúc bằng `assistant`) |
+| POST | `/chat` | Hỏi đáp với chatbot, trả `{ "reply": "...", "mode": "ai" \| "faq" }`. Có khóa API thì Claude Opus 5.5 trả lời (`ai`); chưa có khóa hoặc dịch vụ AI lỗi thì trả lời theo dữ liệu khóa học, lịch khai giảng và cài đặt (`faq`) | JSON: `message` (tối đa 500 ký tự), `locale`, `history` (không bắt buộc, tối đa 10 lượt `{ role: "user" \| "assistant", content }`, bắt đầu bằng `user`, kết thúc bằng `assistant`) |
 | POST | `/auth/register` | Đăng ký tài khoản người dùng, trả `201 Created` kèm `token` (mỗi email chỉ một tài khoản) | JSON: `full_name`, `email`, `phone` (không bắt buộc), `password` (8–72 ký tự), `locale` |
 | POST | `/auth/login` | Đăng nhập bằng email hoặc số điện thoại, trả `token` (hạn 30 ngày) | JSON: `login`, `password`, `locale` |
 | GET | `/auth/me` | Thông tin người dùng đang đăng nhập | Header `Authorization: Bearer <token>` |
@@ -260,7 +260,7 @@ bin/rubocop
 Quy ước:
 
 - Danh sách: `{ "count": 25, "page": 1, "per_page": 8, "results": [ ... ] }`.
-- Lỗi: mã HTTP đúng (400, 401, 403, 404, 429, 503) kèm `{ "error": "..." }` theo ngôn ngữ `locale`.
+- Lỗi: mã HTTP đúng (400, 401, 403, 404, 429) kèm `{ "error": "..." }` theo ngôn ngữ `locale`.
 - Tài khoản người dùng: Gmail bỏ qua dấu chấm và phần `+...` khi so trùng (`a.b+x@gmail.com` = `ab@gmail.com`); token chỉ lưu dạng băm SHA-256; khóa tài khoản sẽ hủy mọi phiên đăng nhập.
 - Ảnh bìa trả về URL đầy đủ.
 - Giới hạn: mọi API 300 lần / 5 phút / IP; `POST /leads` 5 lần / 10 phút / IP; `POST /chat` 10 lần / phút và 60 lần / giờ / IP; đăng nhập admin 5 lần / phút / IP; đăng ký 5 lần / giờ / IP; đăng nhập người dùng 10 lần / phút / IP và 10 lần / 15 phút / tài khoản.

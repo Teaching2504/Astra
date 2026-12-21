@@ -52,7 +52,7 @@ module Api
         post_chat(message: "  Khi nào khai giảng IELTS?  ", locale: "en")
 
         assert_response :ok
-        assert_equal "Khóa IELTS khai giảng ngày 05/01.", response.parsed_body["reply"]
+        assert_equal({ "reply" => "Khóa IELTS khai giảng ngày 05/01.", "mode" => "ai" }, response.parsed_body)
 
         request = @client.requests.last
         assert_equal "claude-opus-5-5", request[:model]
@@ -120,21 +120,24 @@ module Api
         assert_match "Sorry", response.parsed_body["reply"]
       end
 
-      test "returns 503 without internal details when the AI service fails" do
+      test "answers from center data when the AI service fails" do
         @client.error = Anthropic::Errors::APIConnectionError.new(url: URI("https://api.anthropic.com/v1/messages"))
 
-        post_chat(message: "Xin chào", locale: "zh-Hans")
+        post_chat(message: "热线电话是多少？", locale: "zh-Hans")
 
-        assert_response :service_unavailable
-        assert_equal "ASTRA 助手正忙，请稍后再试或拨打 ASTRA 热线。", response.parsed_body["error"]
+        assert_response :ok
+        assert_equal "faq", response.parsed_body["mode"]
+        assert_includes response.parsed_body["reply"], "热线：0909 911 922"
       end
 
-      test "returns 503 when no API key is configured" do
+      test "answers from center data when no API key is configured" do
         ChatAssistant.client = nil
 
-        with_env("ANTHROPIC_API_KEY" => "") { post_chat(message: "Xin chào") }
+        with_env("ANTHROPIC_API_KEY" => "") { post_chat(message: "Học phí IELTS bao nhiêu?") }
 
-        assert_response :service_unavailable
+        assert_response :ok
+        assert_equal "faq", response.parsed_body["mode"]
+        assert_includes response.parsed_body["reply"], "4.500.000 đ"
       end
 
       test "limits each IP to 10 chat messages per minute" do

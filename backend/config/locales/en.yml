@@ -17,7 +17,6 @@ en:
       invalid_user: "Please check your sign-up details."
       invalid_chat_message: "Please enter a question (up to 500 characters)."
       invalid_chat_history: "The chat history is not valid. Please reload the page and try again."
-      chat_unavailable: "The ASTRA assistant is busy. Please try again later or call the ASTRA hotline."
     auth:
       registered: "Your account has been created. Welcome to ASTRA!"
       fields:
@@ -30,6 +29,39 @@ en:
         locale: "Unsupported language."
     chat:
       declined: "Sorry, I can't answer that question. Please call the ASTRA hotline or leave your details and ASTRA will contact you."
+      faq:
+        greeting: "Hello! You can ask me about courses, start dates, tuition fees, our address or how to get a consultation."
+        unknown: "I didn't quite get that. Try asking about a course (for example IELTS, Chinese or computing), start dates, tuition fees or our address."
+        hotline_hint: "For more details, call our hotline %{hotline} or press \"Free consultation\" below."
+        register: "To get advice and register, press the \"Free consultation\" button below and leave your details. ASTRA will call you back."
+        address: "ASTRA address: %{value}"
+        map: "Map: %{value}"
+        contact:
+          hotline: "Hotline: %{value}"
+          email: "Email: %{value}"
+          zalo_url: "Zalo: %{value}"
+        courses_intro: "ASTRA currently offers these courses:"
+        category_intro: "%{category} courses at ASTRA:"
+        no_category: "ASTRA has no %{category} courses on the website yet."
+        no_courses: "ASTRA has not published any courses on the website yet."
+        categories:
+          english: "English"
+          chinese: "Chinese"
+          computer: "Computing"
+        age: "ages %{value}"
+        age_intro: "Courses suitable for children aged %{age}:"
+        no_age: "No course on the website lists age %{age} yet. Leave your details and ASTRA will suggest a suitable path."
+        upcoming_intro: "Upcoming classes:"
+        no_upcoming: "No new start dates have been announced yet."
+        next_start: "starts %{date}"
+        details: "Details: %{url}"
+        fees_intro: "Tuition fees for upcoming classes:"
+        fee_from: "from %{fee}"
+        fee_unknown: "fee on request"
+        fee_unknown_all: "Tuition fees depend on the course and the schedule."
+        date_format: "%d %b %Y"
+        delimiter: ","
+        currency: "%{amount} VND"
     leads:
       created: "Thank you! ASTRA will contact you as soon as possible."
       fields:

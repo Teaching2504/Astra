@@ -10,11 +10,10 @@ module Api
         history = history_param
         return render_error("invalid_chat_history", :bad_request) unless history
 
-        reply = ChatAssistant.new(locale: @locale).reply(message, history)
-        render json: { reply: reply }
+        render json: { reply: ChatAssistant.new(locale: @locale).reply(message, history), mode: "ai" }
       rescue ChatAssistant::Unavailable => error
-        Rails.logger.warn("[Chat] #{error.message}")
-        render_error("chat_unavailable", :service_unavailable)
+        Rails.logger.warn("[Chat] #{error.message}, answering from center data")
+        render json: { reply: ChatFaq.new(locale: @locale).reply(message), mode: "faq" }
       end
 
       private

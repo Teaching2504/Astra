@@ -17,7 +17,6 @@ vi:
       invalid_user: "Vui lòng kiểm tra lại thông tin đăng ký."
       invalid_chat_message: "Vui lòng nhập câu hỏi (tối đa 500 ký tự)."
       invalid_chat_history: "Lịch sử trò chuyện không hợp lệ. Vui lòng tải lại trang và thử lại."
-      chat_unavailable: "Trợ lý ASTRA đang bận. Vui lòng thử lại sau hoặc gọi hotline của ASTRA."
     auth:
       registered: "Tạo tài khoản thành công. Chào mừng bạn đến với ASTRA!"
       fields:
@@ -30,6 +29,39 @@ vi:
         locale: "Ngôn ngữ không được hỗ trợ."
     chat:
       declined: "Xin lỗi, mình chưa thể trả lời câu hỏi này. Bạn có thể gọi hotline của ASTRA hoặc để lại thông tin để ASTRA tư vấn."
+      faq:
+        greeting: "Xin chào! Bạn có thể hỏi mình về khóa học, lịch khai giảng, học phí, địa chỉ hoặc cách đăng ký tư vấn."
+        unknown: "Mình chưa hiểu rõ câu hỏi. Bạn thử hỏi về khóa học (ví dụ IELTS, tiếng Trung, tin học), lịch khai giảng, học phí hoặc địa chỉ nhé."
+        hotline_hint: "Cần tư vấn kỹ hơn, bạn gọi hotline %{hotline} hoặc bấm \"Tư vấn miễn phí\" bên dưới."
+        register: "Để được tư vấn và đăng ký, bạn bấm nút \"Tư vấn miễn phí\" bên dưới và để lại thông tin, ASTRA sẽ gọi lại cho bạn."
+        address: "Địa chỉ ASTRA: %{value}"
+        map: "Bản đồ: %{value}"
+        contact:
+          hotline: "Hotline: %{value}"
+          email: "Email: %{value}"
+          zalo_url: "Zalo: %{value}"
+        courses_intro: "ASTRA hiện có các khóa học:"
+        category_intro: "Các khóa %{category} tại ASTRA:"
+        no_category: "Hiện ASTRA chưa mở khóa %{category} nào trên website."
+        no_courses: "Hiện ASTRA chưa đăng khóa học nào trên website."
+        categories:
+          english: "Tiếng Anh"
+          chinese: "Tiếng Trung"
+          computer: "Tin học"
+        age: "độ tuổi %{value}"
+        age_intro: "Các khóa phù hợp với bé %{age} tuổi:"
+        no_age: "Hiện chưa có khóa nào ghi rõ độ tuổi %{age} trên website. Bạn để lại thông tin để ASTRA tư vấn lộ trình phù hợp nhé."
+        upcoming_intro: "Lịch khai giảng sắp tới:"
+        no_upcoming: "Hiện chưa có lịch khai giảng mới."
+        next_start: "khai giảng %{date}"
+        details: "Xem chi tiết: %{url}"
+        fees_intro: "Học phí tham khảo theo lịch khai giảng sắp tới:"
+        fee_from: "từ %{fee}"
+        fee_unknown: "học phí liên hệ"
+        fee_unknown_all: "Học phí tùy khóa học và lịch học."
+        date_format: "%d/%m/%Y"
+        delimiter: "."
+        currency: "%{amount} đ"
     leads:
       created: "Cảm ơn bạn! ASTRA sẽ liên hệ với bạn trong thời gian sớm nhất."
       fields:

@@ -17,7 +17,6 @@ zh-Hans:
       invalid_user: "请检查注册信息。"
       invalid_chat_message: "请输入问题（最多 500 个字符）。"
       invalid_chat_history: "聊天记录无效，请刷新页面后重试。"
-      chat_unavailable: "ASTRA 助手正忙，请稍后再试或拨打 ASTRA 热线。"
     auth:
       registered: "账户创建成功，欢迎来到 ASTRA！"
       fields:
@@ -30,6 +29,39 @@ zh-Hans:
         locale: "不支持该语言。"
     chat:
       declined: "抱歉，我暂时无法回答这个问题。您可以拨打 ASTRA 热线，或留下联系方式，ASTRA 会尽快联系您。"
+      faq:
+        greeting: "您好！您可以问我课程、开课时间、学费、地址或如何预约咨询。"
+        unknown: "我暂时没有理解您的问题。您可以问课程（例如 IELTS、中文、电脑课）、开课时间、学费或地址。"
+        hotline_hint: "如需详细咨询，请拨打热线 %{hotline}，或点击下方的“免费咨询”。"
+        register: "如需咨询和报名，请点击下方的“免费咨询”按钮并留下联系方式，ASTRA 会给您回电。"
+        address: "ASTRA 地址：%{value}"
+        map: "地图：%{value}"
+        contact:
+          hotline: "热线：%{value}"
+          email: "电子邮件：%{value}"
+          zalo_url: "Zalo：%{value}"
+        courses_intro: "ASTRA 目前开设以下课程："
+        category_intro: "ASTRA 的%{category}课程："
+        no_category: "ASTRA 网站上暂时没有%{category}课程。"
+        no_courses: "ASTRA 网站上暂时没有发布课程。"
+        categories:
+          english: "英语"
+          chinese: "中文"
+          computer: "电脑"
+        age: "%{value} 岁"
+        age_intro: "适合 %{age} 岁孩子的课程："
+        no_age: "网站上暂时没有标明适合 %{age} 岁的课程。请留下联系方式，ASTRA 会为您推荐合适的课程。"
+        upcoming_intro: "近期开课："
+        no_upcoming: "暂时还没有新的开课时间。"
+        next_start: "%{date} 开课"
+        details: "详情：%{url}"
+        fees_intro: "近期开课的参考学费："
+        fee_from: "%{fee} 起"
+        fee_unknown: "学费请咨询"
+        fee_unknown_all: "学费根据课程和上课时间而定。"
+        date_format: "%Y年%m月%d日"
+        delimiter: ","
+        currency: "%{amount} 越南盾"
     leads:
       created: "谢谢您！ASTRA 将尽快与您联系。"
       fields:
