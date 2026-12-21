@@ -2,14 +2,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import Cosmos from "./Cosmos";
-import StardustPhoto from "./StardustPhoto";
-import nihao from "../assets/astra/nihao.svg";
-import hi from "../assets/astra/hi.svg";
-import computerKid from "../assets/astra/computer-kid.webp";
-import playtime from "../assets/astra/students-1.jpg";
-import reading from "../assets/astra/students-2.jpg";
-import teens from "../assets/astra/students-3.jpg";
-import { useLeadModal } from "../contexts/LeadModalContext";
+import BannerComposition from "./BannerComposition";
+import { YellowPlanet, BluePlanet, PeachPlanet, SparkleGroup } from "./BannerPlanets";
+import { CourseConstellation, PlanetInfo } from "./CourseConstellation";
+import nihao from "../../assets/astra/nihao.svg";
+import hi from "../../assets/astra/hi.svg";
+import computerKid from "../../assets/astra/computer-kid.webp";
+import playtime from "../../assets/astra/students-1.jpg";
+import reading from "../../assets/astra/students-2.jpg";
+import teens from "../../assets/astra/students-3.jpg";
+import { useLeadModal } from "../../contexts/LeadModalContext";
 
 const DURATION = 6500;
 
@@ -19,211 +21,6 @@ const CATEGORY_SLIDES = [
   { category: "computer", photo: computerKid, primary: "lead" },
 ];
 
-const CONSTELLATION = [
-  { key: "english", x: 4, y: 74, to: "/khoa-hoc?category=english" },
-  { key: "ielts", x: 27, y: 30, slug: "ielts" },
-  { key: "communication", x: 50, y: 62, slug: "tieng-anh-giao-tiep" },
-  { key: "chinese", x: 73, y: 22, to: "/khoa-hoc?category=chinese" },
-  { key: "computer", x: 96, y: 52, to: "/khoa-hoc?category=computer" },
-];
-
-function YellowPlanet() {
-  return (
-    <svg viewBox="0 0 240 200" aria-hidden="true">
-      <defs>
-        <radialGradient id="yp-glow">
-          <stop offset="0.45" stopColor="#ffca00" stopOpacity="0.4" />
-          <stop offset="1" stopColor="#ffca00" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="yp-body" cx="36%" cy="28%" r="80%">
-          <stop offset="0" stopColor="#fff4b8" />
-          <stop offset="0.3" stopColor="#ffd42a" />
-          <stop offset="0.7" stopColor="#ffbe00" />
-          <stop offset="1" stopColor="#d98f00" />
-        </radialGradient>
-        <radialGradient id="yp-shade" cx="35%" cy="30%" r="75%">
-          <stop offset="0.6" stopColor="#8a4b00" stopOpacity="0" />
-          <stop offset="1" stopColor="#8a4b00" stopOpacity="0.35" />
-        </radialGradient>
-        <radialGradient id="yp-shine">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.75" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="yp-ring" x1="0" x2="1">
-          <stop offset="0" stopColor="#fff0a6" />
-          <stop offset="0.5" stopColor="#e8b93c" />
-          <stop offset="1" stopColor="#ffe58a" />
-        </linearGradient>
-        <clipPath id="yp-clip">
-          <circle cx="120" cy="100" r="62" />
-        </clipPath>
-      </defs>
-      <circle cx="120" cy="100" r="98" fill="url(#yp-glow)" />
-      <ellipse cx="120" cy="100" rx="114" ry="28" fill="none" stroke="url(#yp-ring)" strokeWidth="9" opacity="0.75" transform="rotate(-14 120 100)" />
-      <circle cx="120" cy="100" r="62" fill="url(#yp-body)" />
-      <g clipPath="url(#yp-clip)" transform="rotate(-14 120 100)">
-        <rect x="40" y="66" width="160" height="11" fill="#e9a400" opacity="0.35" />
-        <rect x="40" y="86" width="160" height="6" fill="#fff3b0" opacity="0.4" />
-        <rect x="40" y="110" width="160" height="14" fill="#e09a00" opacity="0.35" />
-        <rect x="40" y="132" width="160" height="6" fill="#fff3b0" opacity="0.35" />
-        <rect x="40" y="142" width="160" height="12" fill="#d48a00" opacity="0.3" />
-      </g>
-      <circle cx="98" cy="80" r="10" fill="#c98200" opacity="0.3" />
-      <circle cx="156" cy="90" r="6" fill="#c98200" opacity="0.28" />
-      <circle cx="138" cy="136" r="11" fill="#c98200" opacity="0.22" />
-      <circle cx="120" cy="100" r="62" fill="url(#yp-shade)" />
-      <ellipse cx="100" cy="70" rx="22" ry="14" fill="url(#yp-shine)" />
-      <path d="M6 100A114 28 0 0 0 234 100" fill="none" stroke="url(#yp-ring)" strokeWidth="9" strokeLinecap="round" transform="rotate(-14 120 100)" />
-    </svg>
-  );
-}
-
-function BluePlanet() {
-  return (
-    <div className="cz-blue" aria-hidden="true">
-      <span className="orbit">
-        <i />
-      </span>
-      <svg viewBox="0 0 100 100">
-        <defs>
-          <radialGradient id="bp-body" cx="35%" cy="30%" r="80%">
-            <stop offset="0" stopColor="#9cc8ff" />
-            <stop offset="0.45" stopColor="#3f86f0" />
-            <stop offset="1" stopColor="#1a4fb8" />
-          </radialGradient>
-          <clipPath id="bp-clip">
-            <circle cx="50" cy="50" r="38" />
-          </clipPath>
-        </defs>
-        <circle cx="50" cy="50" r="46" fill="#3f86f0" opacity="0.18" />
-        <circle cx="50" cy="50" r="38" fill="url(#bp-body)" />
-        <g clipPath="url(#bp-clip)" fill="none" stroke="#cfe3ff" strokeLinecap="round" opacity="0.7" transform="rotate(-14 50 50)">
-          <path d="M8 38c14 4 28-4 42 0s28 4 42 0" strokeWidth="4" />
-          <path d="M8 56c14 4 28-4 42 0s28 4 42 0" strokeWidth="3" />
-          <path d="M8 70c14 3 28-3 42 0s28 3 42 0" strokeWidth="2" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-function PeachPlanet() {
-  return (
-    <svg className="cz-peach" viewBox="0 0 100 100" aria-hidden="true">
-      <defs>
-        <radialGradient id="pp-body" cx="38%" cy="30%" r="80%">
-          <stop offset="0" stopColor="#ffd9bf" />
-          <stop offset="0.5" stopColor="#f0a77c" />
-          <stop offset="1" stopColor="#c8643e" />
-        </radialGradient>
-        <clipPath id="pp-clip">
-          <circle cx="50" cy="50" r="44" />
-        </clipPath>
-      </defs>
-      <circle cx="50" cy="50" r="44" fill="url(#pp-body)" />
-      <g clipPath="url(#pp-clip)" transform="rotate(-10 50 50)">
-        <rect x="0" y="30" width="100" height="7" fill="#fff1e6" opacity="0.35" />
-        <rect x="0" y="44" width="100" height="10" fill="#b85a36" opacity="0.3" />
-        <rect x="0" y="62" width="100" height="6" fill="#fff1e6" opacity="0.3" />
-        <rect x="0" y="74" width="100" height="9" fill="#a94f2f" opacity="0.25" />
-      </g>
-      <circle cx="34" cy="40" r="6" fill="#a94f2f" opacity="0.25" />
-      <circle cx="62" cy="70" r="9" fill="#a94f2f" opacity="0.2" />
-    </svg>
-  );
-}
-
-function SparkleGroup() {
-  return (
-    <div className="cz-const" aria-hidden="true">
-      <svg viewBox="0 0 200 140">
-        <path d="M30 136 56 118 104 36 146 40" />
-        <circle cx="30" cy="136" r="2.5" />
-        <circle cx="56" cy="118" r="2" />
-        <circle cx="146" cy="40" r="2.5" />
-      </svg>
-      <i style={{ left: "52%", top: "26%", "--s": "26px" }} />
-      <i style={{ left: "72%", top: "28%", "--s": "34px", animationDelay: "-1.2s" }} />
-      <i style={{ left: "28%", top: "84%", "--s": "16px", animationDelay: "-0.6s" }} />
-      <i style={{ left: "78%", top: "112%", "--s": "22px", animationDelay: "-2s" }} />
-    </div>
-  );
-}
-
-function CourseConstellation({ courses }) {
-  const { t } = useTranslation();
-  const points = CONSTELLATION.map((point) => {
-    const course = point.slug && courses.find((item) => item.slug === point.slug);
-    return { ...point, to: course ? `/khoa-hoc/${course.slug}` : point.to || "/khoa-hoc" };
-  });
-
-  return (
-    <nav className="cz-astra" aria-label={t("banner.constellation")}>
-      <p>{t("banner.constellation")}</p>
-      <div className="field">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <polyline points={points.map((point) => `${point.x},${point.y}`).join(" ")} />
-        </svg>
-        {points.map((point, order) => (
-          <Link key={point.key} to={point.to} className={point.y < 45 ? "up" : ""} style={{ left: `${point.x}%`, top: `${point.y}%`, "--d": `${order * 0.4}s` }}>
-            <i aria-hidden="true" />
-            <span>{t(`banner.stars.${point.key}`)}</span>
-          </Link>
-        ))}
-      </div>
-    </nav>
-  );
-}
-
-function PlanetInfo({ courses, onClose }) {
-  const { t } = useTranslation();
-  const ref = useRef(null);
-  const newest = courses[0];
-
-  useEffect(() => {
-    ref.current?.querySelector("button")?.focus();
-    const onKey = (event) => event.key === "Escape" && onClose();
-    const onDown = (event) => {
-      if (!ref.current?.contains(event.target) && !event.target.closest(".yplanet")) onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onDown);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onDown);
-    };
-  }, [onClose]);
-
-  return (
-    <div ref={ref} className="pinfo" role="dialog" aria-labelledby="pinfo-title">
-      <button type="button" className="close" onClick={onClose} aria-label={t("lead.close")}>
-        ×
-      </button>
-      <h3 id="pinfo-title">{t("banner.planetTitle")}</h3>
-      <p className="psub">{t("banner.planetSub")}</p>
-      {newest && (
-        <Link className="pnew" to={`/khoa-hoc/${newest.slug}`}>
-          <em>{t("banner.newBadge")}</em>
-          <strong>{newest.title}</strong>
-          {(newest.summary || newest.age_group) && <small>{newest.summary || t("courses.age", { age: newest.age_group })}</small>}
-          <span aria-hidden="true">→</span>
-        </Link>
-      )}
-      <div className="pgrid">
-        {courses.slice(1).map((course) => (
-          <Link key={course.id} className="pc" to={`/khoa-hoc/${course.slug}`}>
-            {course.title}
-          </Link>
-        ))}
-      </div>
-      <hr />
-      <p className="pnote">{t("banner.planetNote")}</p>
-      <Link to="/khoa-hoc" className="btn">
-        {t("banner.planetAll")}
-      </Link>
-    </div>
-  );
-}
 
 export default function Banner({ courses }) {
   const { t } = useTranslation();
@@ -366,7 +163,7 @@ export default function Banner({ courses }) {
                       </button>
                     </div>
                   </div>
-                  <Composition photo={playtime} active={index === slot} hint={t("banner.dustHint")} chips={newest.slice(0, 2).map((course) => course.title)} />
+                  <BannerComposition photo={playtime} active={index === slot} hint={t("banner.dustHint")} chips={newest.slice(0, 2).map((course) => course.title)} />
                 </div>
               </div>
             );
@@ -416,7 +213,7 @@ export default function Banner({ courses }) {
                     )}
                   </div>
                 </div>
-                <Composition
+                <BannerComposition
                   photo={slide.photo}
                   active={index === slot}
                   hint={t("banner.dustHint")}
@@ -456,29 +253,5 @@ export default function Banner({ courses }) {
         </div>
       </div>
     </section>
-  );
-}
-
-function Composition({ photo, active, hint, badge, badgeAt = "tl", chips = [] }) {
-  return (
-    <div className="ph" aria-hidden="true">
-      <span className="blob" />
-      <span className="ring" />
-      <span className="sparkle" />
-      <StardustPhoto src={photo} active={active} hint={hint} />
-      {badge && <img src={badge} alt="" className={`badge ${badgeAt}`} />}
-      {chips[0] && (
-        <span className="chip c1">
-          <i>★</i>
-          {chips[0]}
-        </span>
-      )}
-      {chips[1] && (
-        <span className="chip c2">
-          <i>★</i>
-          {chips[1]}
-        </span>
-      )}
-    </div>
   );
 }

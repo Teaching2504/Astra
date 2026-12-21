@@ -1,14 +1,14 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import Logo from "./Logo";
-import LanguageSwitcher from "./LanguageSwitcher";
-import ThemeToggle from "./ThemeToggle";
-import background from "../assets/astra/bg-header.png";
-import girl from "../assets/astra/girl.webp";
-import suit from "../assets/astra/astronaut.svg";
-import planet from "../assets/astra/planet.svg";
-import stars from "../assets/astra/stars.svg";
+import Logo from "../layout/Logo";
+import LanguageSwitcher from "../layout/LanguageSwitcher";
+import ThemeToggle from "../layout/ThemeToggle";
+import background from "../../assets/astra/bg-header.png";
+import girl from "../../assets/astra/girl.webp";
+import suit from "../../assets/astra/astronaut.svg";
+import planet from "../../assets/astra/planet.svg";
+import stars from "../../assets/astra/stars.svg";
 
 export const safeNext = (value) => (value && value.startsWith("/") && !value.startsWith("//") ? value : "/");
 

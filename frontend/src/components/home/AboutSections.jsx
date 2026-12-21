@@ -1,13 +1,13 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import students1 from "../assets/astra/students-1.jpg";
-import students2 from "../assets/astra/students-2.jpg";
-import students3 from "../assets/astra/students-3.jpg";
-import teacherQuote from "../assets/astra/teacher-quote.webp";
-import planet from "../assets/astra/planet.svg";
-import ufo from "../assets/astra/ufo.svg";
-import stars from "../assets/astra/stars.svg";
-import campus from "../assets/astra/campus.svg";
+import students1 from "../../assets/astra/students-1.jpg";
+import students2 from "../../assets/astra/students-2.jpg";
+import students3 from "../../assets/astra/students-3.jpg";
+import teacherQuote from "../../assets/astra/teacher-quote.webp";
+import planet from "../../assets/astra/planet.svg";
+import ufo from "../../assets/astra/ufo.svg";
+import stars from "../../assets/astra/stars.svg";
+import campus from "../../assets/astra/campus.svg";
 
 const FEATURES = [
   { key: "smart", image: students2 },

@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import { CATEGORY_STYLES } from "../utils/format";
+import { CATEGORY_STYLES } from "../../utils/format";
 
 export function CategoryPill({ category }) {
   const { t } = useTranslation();

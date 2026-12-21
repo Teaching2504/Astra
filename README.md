@@ -39,9 +39,62 @@ Dự án thực tập (10 tuần, 05/10/2026 – 13/12/2026), Khoa Công nghệ 
 
 ```
 astra/
-├── backend/     # Rails: API /api/v1 + trang quản trị /admin
-└── frontend/    # React + Vite
+├── .github/assets/              # Ảnh dùng trong README (sơ đồ kiến trúc)
+├── backend/                     # Rails 8: API /api/v1 + trang quản trị /admin
+│   ├── app/
+│   │   ├── admin/               # Trang quản trị ActiveAdmin: khóa học, bài viết, phản hồi, người dùng, cài đặt
+│   │   ├── assets/
+│   │   │   ├── javascripts/     # rich_editor.js – gắn CKEditor 5 vào ô nội dung bài viết
+│   │   │   └── stylesheets/     # active_admin.css – giao diện admin (Tailwind, sáng/tối)
+│   │   ├── controllers/
+│   │   │   ├── admin/           # Tải ảnh cho trình soạn thảo (chỉ quản trị viên)
+│   │   │   └── api/v1/          # Endpoint công khai: courses, posts, search, settings, leads, auth
+│   │   ├── helpers/             # rich_text_helper (lọc HTML bài viết), admin_helper
+│   │   ├── models/              # Course, Post, *Translation, CourseSchedule, Lead, Setting, User, UserSession
+│   │   └── views/
+│   │       ├── active_admin/    # Trang đăng nhập admin, thẻ <head> admin
+│   │       └── api/v1/          # Jbuilder: chọn cột JSON trả về
+│   ├── config/
+│   │   ├── initializers/        # cors.rb, rack_attack.rb (giới hạn số lần gọi), active_admin.rb, devise.rb
+│   │   └── routes.rb            # /api/v1/... và /admin
+│   ├── db/
+│   │   ├── migrate/             # Lịch sử thay đổi cấu trúc bảng
+│   │   ├── seeds/               # Dữ liệu mẫu chia theo bước (00_admin_user → 06_cover_photos) + ảnh bìa
+│   │   └── schema.rb
+│   └── test/
+│       ├── models/              # Kiểm thử model
+│       └── integration/         # Kiểm thử API (api/v1) và trang quản trị (admin)
+└── frontend/                    # React 19 + Vite
+    ├── public/                  # favicon.svg
+    └── src/
+        ├── App.jsx              # Khai báo đường dẫn (React Router)
+        ├── main.jsx             # Điểm khởi động
+        ├── index.css            # Tailwind + style riêng từng khu vực
+        ├── configs/Apis.js      # axios baseURL /api/v1 + danh sách endpoints
+        ├── contexts/            # AuthContext, SettingsContext, LeadModalContext
+        ├── hooks/               # useCourses, usePosts, useDebounce, useReveal, useScrollProgress…
+        ├── i18n/locales/        # vi.json, en.json, zh-Hans.json
+        ├── utils/               # Hàm định dạng (ngày, tiền)
+        ├── assets/              # Logo, ảnh khóa học (astra/), ảnh trang Về ASTRA (about/)
+        ├── pages/               # Mỗi file là một trang, chỉ ghép các khối lại
+        │   ├── Home.jsx         # /
+        │   ├── About.jsx        # /ve-astra
+        │   ├── Courses.jsx, CourseDetail.jsx   # /khoa-hoc, /khoa-hoc/:slug
+        │   ├── Posts.jsx, PostDetail.jsx       # /hoat-dong, /tuyen-dung, /bai-viet/:slug
+        │   ├── Search.jsx, Login.jsx, Register.jsx, NotFound.jsx
+        └── components/          # Các khối giao diện, chia theo khu vực
+            ├── layout/          # Layout, Header, Footer, Logo, nút liên hệ nổi, con trỏ ngôi sao, đổi ngôn ngữ/giao diện
+            ├── home/            # Banner (+ BannerPlanets, BannerComposition, CourseConstellation, StardustPhoto, Cosmos),
+            │                    # CourseMarquee, FeaturedCourses, AboutSections, LatestActivities, CareersTeaser, ContactSection
+            ├── about/           # AboutHero, AboutPillars, AboutMotto, AboutCampus, AboutTeam, AboutCta, AstraScene (ngày → đêm)
+            ├── courses/         # CourseCard
+            ├── posts/           # PostCard (+ nhãn MỚI)
+            ├── lead/            # LeadForm – biểu mẫu tư vấn
+            ├── auth/            # AuthShell – khung trang đăng nhập/đăng ký
+            └── common/          # PageHero, Status (Spinner, ErrorMessage)
 ```
+
+Quy ước: trang trong `pages/` chỉ lấy dữ liệu và ghép các khối; mỗi khối (`<section>`) nằm trong một file riêng ở `components/<khu vực>/`.
 
 ## Cài đặt và chạy
 
@@ -85,7 +138,7 @@ Trang hiện có:
 | Đường dẫn | Trang |
 |---|---|
 | `/` | Trang chủ: chữ ASTRA lớn, dải chữ chạy tên khóa học, khóa học nổi bật, nhóm khóa học |
-| `/ve-astra` | Về ASTRA: giới thiệu, tầm nhìn, sứ mệnh, môi trường học tập, đội ngũ |
+| `/ve-astra` | Về ASTRA: giới thiệu, tầm nhìn, sứ mệnh, môi trường học tập, đội ngũ; các khối hiện dần khi cuộn; cuối trang là tòa nhà ASTRA chuyển từ ngày sang đêm khi cuộn rồi hiện địa chỉ |
 | `/khoa-hoc` | Danh sách khóa học: lọc nhóm (`?category=`), tìm kiếm (chờ 500 ms sau khi ngừng gõ), nút "Tải thêm" |
 | `/khoa-hoc/:slug` | Chi tiết khóa học, lịch khai giảng, học phí, hotline / Zalo |
 | `/hoat-dong` | Hoạt động và sự kiện; bài đăng trong 7 ngày gần nhất có nhãn **MỚI** |

@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import Apis, { endpoints } from "../configs/Apis";
-import CourseCard from "../components/CourseCard";
-import PageHero from "../components/PageHero";
-import PostCard from "../components/PostCard";
-import SearchBox from "../components/SearchBox";
-import { ErrorMessage, Spinner } from "../components/Status";
+import CourseCard from "../components/courses/CourseCard";
+import PageHero from "../components/common/PageHero";
+import PostCard from "../components/posts/PostCard";
+import SearchBox from "../components/layout/SearchBox";
+import { ErrorMessage, Spinner } from "../components/common/Status";
 import useDebounce from "../hooks/useDebounce";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LOCALES } from "../utils/format";
+import { LOCALES } from "../../utils/format";
 
 const CODES = { vi: "VI", en: "EN", "zh-Hans": "中文" };
 

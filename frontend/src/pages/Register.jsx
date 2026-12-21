@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
-import AuthShell, { AuthField, FormMessage, PasswordInput, safeNext } from "../components/AuthShell";
+import AuthShell, { AuthField, FormMessage, PasswordInput, safeNext } from "../components/auth/AuthShell";
 import { useAuth } from "../contexts/AuthContext";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 

@@ -1,8 +1,8 @@
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import Apis, { endpoints } from "../configs/Apis";
-import { useAuth } from "../contexts/AuthContext";
-import useAllCourses from "../hooks/useAllCourses";
+import Apis, { endpoints } from "../../configs/Apis";
+import { useAuth } from "../../contexts/AuthContext";
+import useAllCourses from "../../hooks/useAllCourses";
 
 const EMPTY = { full_name: "", phone: "", email: "", course_id: "", message: "", website: "" };
 

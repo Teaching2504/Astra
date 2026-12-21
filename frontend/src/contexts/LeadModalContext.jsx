@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import LeadForm from "../components/LeadForm";
+import LeadForm from "../components/lead/LeadForm";
 
 const LeadModalContext = createContext(() => {});
 

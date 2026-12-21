@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import logoStacked from "../assets/astra-logo-stacked.svg";
-import { telHref, useSettings } from "../contexts/SettingsContext";
+import logoStacked from "../../assets/astra-logo-stacked.svg";
+import { telHref, useSettings } from "../../contexts/SettingsContext";
 
 const SOCIALS = [
   {

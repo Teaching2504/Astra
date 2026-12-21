@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { telHref, useSettings } from "../contexts/SettingsContext";
-import { useLeadModal } from "../contexts/LeadModalContext";
-import ufo from "../assets/astra/ufo-astronaut.svg";
+import { telHref, useSettings } from "../../contexts/SettingsContext";
+import { useLeadModal } from "../../contexts/LeadModalContext";
+import ufo from "../../assets/astra/ufo-astronaut.svg";
 
 function UfoButton() {
   const { t } = useTranslation();

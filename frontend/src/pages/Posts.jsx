@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
-import PageHero from "../components/PageHero";
-import PostCard from "../components/PostCard";
-import SearchBox from "../components/SearchBox";
-import { ErrorMessage, Spinner } from "../components/Status";
+import PageHero from "../components/common/PageHero";
+import PostCard from "../components/posts/PostCard";
+import SearchBox from "../components/layout/SearchBox";
+import { ErrorMessage, Spinner } from "../components/common/Status";
 import usePostList from "../hooks/usePostList";
 import useDebounce from "../hooks/useDebounce";
 import useDocumentTitle from "../hooks/useDocumentTitle";

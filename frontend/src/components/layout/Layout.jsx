@@ -4,7 +4,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import FloatingContact from "./FloatingContact";
 import StarCursor from "./StarCursor";
-import { LeadModalProvider } from "../contexts/LeadModalContext";
+import { LeadModalProvider } from "../../contexts/LeadModalContext";
 
 const scrollToHash = (hash) => {
   let tries = 0;

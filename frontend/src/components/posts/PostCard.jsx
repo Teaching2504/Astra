@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import { formatDate } from "../utils/format";
+import { formatDate } from "../../utils/format";
 
 const TONES = ["bg-sky", "bg-lemon", "bg-lavender", "bg-rose", "bg-mint"];
 const NEW_DAYS = 7;

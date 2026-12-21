@@ -5,7 +5,7 @@ import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
 import UserMenu from "./UserMenu";
-import { useLeadModal } from "../contexts/LeadModalContext";
+import { useLeadModal } from "../../contexts/LeadModalContext";
 
 const COURSE_LINKS = [
   { to: "/khoa-hoc?category=english", key: "category.english" },
