@@ -5,7 +5,9 @@ import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
 import background from "../assets/astra/bg-header.png";
-import astronaut from "../assets/astra/astronaut-rope.svg";
+import girl from "../assets/astra/girl.webp";
+import suit from "../assets/astra/astronaut.svg";
+import planet from "../assets/astra/planet.svg";
 import stars from "../assets/astra/stars.svg";
 
 export const safeNext = (value) => (value && value.startsWith("/") && !value.startsWith("//") ? value : "/");
@@ -17,8 +19,9 @@ export default function AuthShell({ title, text, children, quote = true }) {
     <div className="auth-page">
       <div aria-hidden="true" className="auth-bg" style={{ backgroundImage: `url(${background})` }} />
       <div aria-hidden="true" className="auth-scene">
-        <img src={stars} alt="" className="auth-stars" />
-        <Astronaut />
+        <img src={stars} alt="" className="auth-stars auth-stars-a" />
+        <img src={stars} alt="" className="auth-stars auth-stars-b" />
+        <Hero />
       </div>
 
       <div className="absolute right-4 top-4 z-20 flex items-center gap-1.5 rounded-full bg-white/85 p-1 shadow-[0_6px_20px_rgba(16,31,107,0.12)] backdrop-blur dark:bg-night-surface/85">
@@ -26,7 +29,7 @@ export default function AuthShell({ title, text, children, quote = true }) {
         <ThemeToggle />
       </div>
 
-      <main className="pointer-events-none relative z-10 flex min-h-screen flex-col items-center justify-center px-4 pb-8 pt-20 sm:px-8 md:pt-16 md:items-start md:ps-[6vw] lg:ps-[14vw]">
+      <main className="pointer-events-none relative z-10 flex min-h-screen flex-col items-center justify-center px-4 pb-8 pt-20 sm:px-8 md:pt-16 lg:items-start lg:ps-[14vw]">
         <div className="auth-card pointer-events-auto w-full max-w-[27rem] rounded-[1.75rem] bg-white px-6 py-7 shadow-[0_24px_60px_-20px_rgba(16,31,107,0.35)] sm:px-8 sm:py-8 dark:bg-[#1d2c70] dark:ring-1 dark:ring-white/20 dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)]">
           <Link to="/" aria-label={t("auth.backHome")} className="inline-block">
             <Logo className="h-11" />
@@ -48,12 +51,8 @@ export default function AuthShell({ title, text, children, quote = true }) {
   );
 }
 
-const SPRING = "transform 1.6s cubic-bezier(0.18, 1.9, 0.4, 1)";
-const MAX_SWING = 55;
-
-function Astronaut() {
+function Hero() {
   const ref = useRef(null);
-  const drag = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -62,65 +61,21 @@ function Astronaut() {
     if (!el || !mouse.matches) return undefined;
 
     const follow = (event) => {
-      if (drag.current || still.matches) return;
-      const box = el.getBoundingClientRect();
-      const offset = (event.clientX - (box.left + box.width / 2)) / window.innerWidth;
-      el.style.transition = "transform 1.2s ease-out";
-      el.style.transform = `rotate(${Math.max(-8, Math.min(8, -offset * 16))}deg)`;
+      if (still.matches) return;
+      el.style.setProperty("--mx", (event.clientX / window.innerWidth - 0.5).toFixed(3));
+      el.style.setProperty("--my", (event.clientY / window.innerHeight - 0.5).toFixed(3));
     };
 
     window.addEventListener("pointermove", follow);
     return () => window.removeEventListener("pointermove", follow);
   }, []);
 
-  const angleTo = (event) => {
-    const { x, y } = drag.current;
-    return (-Math.atan2(event.clientX - x, Math.max(event.clientY - y, 1)) * 180) / Math.PI;
-  };
-
-  const start = (event) => {
-    const el = ref.current;
-    const x = el.offsetLeft + el.offsetWidth / 2;
-    const y = el.offsetTop;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    drag.current = { x, y };
-    drag.current.from = angleTo(event);
-    drag.current.base = new DOMMatrix(getComputedStyle(el).transform);
-    drag.current.base = (Math.atan2(drag.current.base.b, drag.current.base.a) * 180) / Math.PI;
-    el.style.transition = "none";
-    el.classList.add("is-dragging");
-  };
-
-  const move = (event) => {
-    if (!drag.current) return;
-    const angle = drag.current.base + angleTo(event) - drag.current.from;
-    ref.current.style.transform = `rotate(${Math.max(-MAX_SWING, Math.min(MAX_SWING, angle))}deg)`;
-  };
-
-  const release = () => {
-    if (!drag.current) return;
-    drag.current = null;
-    const el = ref.current;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.classList.remove("is-dragging");
-    el.style.transition = still ? "transform 0.3s ease-out" : SPRING;
-    el.style.transform = "rotate(0deg)";
-  };
-
   return (
-    <div ref={ref} className="auth-astro">
-      <div className="auth-astro-float">
-        <span className="auth-rope" />
-        <img
-          src={astronaut}
-          alt=""
-          draggable="false"
-          className="auth-astronaut"
-          onPointerDown={start}
-          onPointerMove={move}
-          onPointerUp={release}
-          onPointerCancel={release}
-        />
+    <div ref={ref} className="auth-hero">
+      <img src={planet} alt="" className="auth-planet" />
+      <div className="auth-kid">
+        <img src={girl} alt="" className="auth-girl" />
+        <img src={suit} alt="" className="auth-suit" />
       </div>
     </div>
   );
