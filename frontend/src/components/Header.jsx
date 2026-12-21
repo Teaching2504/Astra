@@ -111,7 +111,7 @@ export default function Header() {
           </Link>
 
           <div className="mt-3 flex flex-wrap items-center gap-3 sm:hidden">
-            <LanguageSwitcher />
+            <LanguageSwitcher align="left" />
           </div>
         </nav>
 
