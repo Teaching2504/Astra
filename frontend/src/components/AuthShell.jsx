@@ -18,7 +18,10 @@ export default function AuthShell({ title, text, children }) {
       <div aria-hidden="true" className="auth-bg" style={{ backgroundImage: `url(${background})` }} />
       <div aria-hidden="true" className="auth-scene">
         <img src={stars} alt="" className="auth-stars" />
-        <img src={astronaut} alt="" className="auth-astronaut" />
+        <div className="auth-astro">
+          <span className="auth-rope" />
+          <img src={astronaut} alt="" className="auth-astronaut" />
+        </div>
       </div>
 
       <div className="absolute right-4 top-4 z-20 flex items-center gap-1.5 rounded-full bg-white/85 p-1 shadow-[0_6px_20px_rgba(16,31,107,0.12)] backdrop-blur dark:bg-night-surface/85">
@@ -26,8 +29,8 @@ export default function AuthShell({ title, text, children }) {
         <ThemeToggle />
       </div>
 
-      <main className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 pb-12 pt-20 sm:px-8 lg:items-start lg:ps-[14vw]">
-        <div className="w-full max-w-[31rem] rounded-[2rem] bg-white px-7 py-9 shadow-[0_24px_60px_-20px_rgba(16,31,107,0.35)] sm:px-10 sm:py-10 dark:bg-night-surface dark:ring-1 dark:ring-white/10">
+      <main className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 pb-12 pt-20 sm:px-8 md:items-start md:ps-[6vw] lg:ps-[14vw]">
+        <div className="auth-card w-full max-w-[31rem] rounded-[2rem] bg-white px-7 py-9 shadow-[0_24px_60px_-20px_rgba(16,31,107,0.35)] sm:px-10 sm:py-10 dark:bg-night-surface dark:ring-1 dark:ring-white/10">
           <Link to="/" aria-label={t("auth.backHome")} className="inline-block">
             <Logo className="h-14" />
           </Link>
@@ -36,7 +39,7 @@ export default function AuthShell({ title, text, children }) {
           {children}
         </div>
 
-        <blockquote className="mt-6 w-full max-w-[31rem] rounded-e-2xl border-s-4 border-yellow bg-white/85 py-3 pe-4 ps-5 text-[12.5px] leading-relaxed backdrop-blur-sm lg:bg-transparent lg:py-0 lg:pe-0 lg:backdrop-blur-none dark:bg-transparent">
+        <blockquote className="mt-6 w-full max-w-[31rem] rounded-e-2xl border-s-4 border-yellow bg-white/85 py-3 pe-4 ps-5 text-[12.5px] leading-relaxed backdrop-blur-sm lg:bg-transparent lg:py-0 lg:pe-0 lg:backdrop-blur-none dark:bg-night-surface/70 lg:dark:bg-transparent">
           <p>{t("auth.quoteIntro")}</p>
           <p className="my-1 font-display text-[15px] font-bold text-navy dark:text-yellow">“Astra inclinant, sed non obligant”</p>
           <p>{t("auth.quoteText")}</p>
