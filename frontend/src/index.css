@@ -2116,9 +2116,83 @@ h1, h2, h3 {
   height: 18px;
 }
 
+.fab-stack {
+  position: fixed;
+  right: 12px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  display: grid;
+  gap: 14px;
+}
+
+.fab-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--tone) 32%, transparent), 0 6px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+
+.fab-btn:hover,
+.fab-btn:focus-visible {
+  transform: scale(1.08);
+}
+
+.fab-btn svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.fab-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 45%, transparent);
+  animation: fab-pulse 2s ease-out infinite;
+  animation-delay: var(--delay, 0s);
+  pointer-events: none;
+}
+
+@keyframes fab-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .fab-stack {
+    right: 18px;
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    gap: 18px;
+  }
+
+  .fab-btn {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab-ring {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 .ufo-fab {
   position: fixed;
-  right: 64px;
+  right: 82px;
   bottom: 70px;
   z-index: 29;
   width: 170px;
@@ -2640,10 +2714,19 @@ img.about-float {
 .astra-scene {
   position: relative;
   --p: 0;
+  --noon: 0;
   --dusk: 0;
   --night: 0;
+  --warm: 0;
+  --lights: 0;
+  --sun-x: 8;
+  --sun-y: 64;
+  --sun-o: 1;
+  --sun-red: 1;
+  --moon-x: 14;
+  --moon-y: 62;
   --finale: 0;
-  background: #fef7ec;
+  background: #101f6b;
 }
 
 .astra-scene-stage {
@@ -2655,24 +2738,33 @@ img.about-float {
 }
 
 .astra-scene-sky,
-.astra-scene-sky .layer {
+.astra-scene-sky .layer,
+.astra-scene-sky .stars,
+.astra-scene-sky .clouds {
   position: absolute;
   inset: 0;
 }
 
+.astra-scene-sky .morning {
+  background: linear-gradient(180deg, #ffd3c4 0%, #ffe6d2 45%, #fdf3e3 100%);
+}
+
+.astra-scene-sky .noon {
+  background: linear-gradient(180deg, #6bbcf3 0%, #b5ddfa 55%, #eaf6ff 100%);
+  opacity: var(--noon);
+}
+
 .astra-scene-sky .dusk {
-  background: linear-gradient(180deg, #f7a983 0%, #f9cf9c 55%, #fde7c8 100%);
+  background: linear-gradient(180deg, #4d3f8f 0%, #c9608a 38%, #ff9a5c 70%, #ffd08a 100%);
   opacity: var(--dusk);
 }
 
 .astra-scene-sky .night {
-  background: radial-gradient(ellipse at 50% 120%, #3a4a95 0%, #2e3c80 45%, #1a2460 100%);
+  background: radial-gradient(ellipse at 50% 110%, #34428d 0%, #16246f 45%, #070d3a 100%);
   opacity: var(--night);
 }
 
 .astra-scene-sky .stars {
-  position: absolute;
-  inset: 0;
   opacity: var(--night);
 }
 
@@ -2684,48 +2776,247 @@ img.about-float {
   animation: tw 2.6s ease-in-out infinite;
 }
 
-.astra-scene-art {
+.astra-scene-sky .meteor {
   position: absolute;
-  left: 50%;
-  top: 54%;
-  width: min(118vh * 1.78, 96vw, 1400px);
-  aspect-ratio: 1672 / 941;
+  width: 150px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9));
+  rotate: 22deg;
+  opacity: 0;
+  animation: meteor 10s linear infinite;
+}
+
+.astra-scene-sky .meteor::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes meteor {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  9% {
+    translate: 340px 137px;
+    opacity: 0;
+  }
+  100% {
+    translate: 340px 137px;
+    opacity: 0;
+  }
+}
+
+.astra-scene-sky .sun {
+  position: absolute;
+  left: calc(var(--sun-x) * 1%);
+  top: calc(var(--sun-y) * 1%);
+  width: clamp(80px, 9vw, 120px);
+  aspect-ratio: 1;
   translate: -50% -50%;
-  scale: calc(1 + var(--p) * 0.08);
-  -webkit-mask-image: radial-gradient(ellipse 62% 64% at 50% 52%, #000 70%, transparent 100%);
-  mask-image: radial-gradient(ellipse 62% 64% at 50% 52%, #000 70%, transparent 100%);
-  transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  opacity: var(--sun-o);
 }
 
-.astra-scene.is-finale .astra-scene-art {
-  translate: -62% -50%;
-}
-
-.astra-scene-art img {
+.astra-scene-sky .sun .disc,
+.astra-scene-sky .sun .rays {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  border-radius: 50%;
 }
 
-.astra-scene-art .night {
-  opacity: var(--night);
+.astra-scene-sky .sun .disc {
+  background: radial-gradient(circle at 40% 38%, #fff7c2 0%, #ffe14d 55%, #ffca00 100%);
+  box-shadow: 0 0 50px 18px rgba(255, 214, 64, 0.55);
 }
 
-.astra-scene-art::after {
+.astra-scene-sky .sun .disc::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(247, 140, 90, 0.55), rgba(250, 190, 120, 0.25));
-  mix-blend-mode: multiply;
-  opacity: var(--dusk);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 38%, #ffd08a 0%, #ff8a3d 60%, #f0643a 100%);
+  box-shadow: 0 0 60px 24px rgba(255, 128, 64, 0.5);
+  opacity: var(--sun-red);
+}
+
+.astra-scene-sky .sun .rays {
+  inset: -45%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 225, 90, 0.35) 0deg 6deg, transparent 6deg 30deg);
+  -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+  opacity: calc(var(--noon) * (1 - var(--dusk)));
+  animation: sun-spin 40s linear infinite;
+}
+
+@keyframes sun-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.astra-scene-sky .moon {
+  position: absolute;
+  left: calc(var(--moon-x) * 1%);
+  top: calc(var(--moon-y) * 1%);
+  width: clamp(64px, 7vw, 96px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffdf0 0%, #fbf1c8 60%, #eedd9c 100%);
+  box-shadow: 0 0 40px 12px rgba(255, 244, 196, 0.45);
+  opacity: var(--night);
+}
+
+.astra-scene-sky .moon .crater {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(214, 196, 130, 0.45);
+}
+
+.astra-scene-sky .moon .c1 { left: 52%; top: 22%; width: 22%; height: 22%; }
+.astra-scene-sky .moon .c2 { left: 24%; top: 56%; width: 16%; height: 16%; }
+.astra-scene-sky .moon .c3 { left: 62%; top: 62%; width: 12%; height: 12%; }
+
+.astra-scene-sky .clouds {
+  opacity: calc(1 - var(--night) * 0.8);
+}
+
+.astra-scene-sky .cloud {
+  position: absolute;
+  left: 0;
+  animation: cloud-drift 80s linear infinite;
+}
+
+.astra-scene-sky .cloud svg {
+  display: block;
+  height: auto;
+  fill: color-mix(in srgb, #ffffff, #ffb38a calc(var(--warm) * 70%));
+  filter: drop-shadow(0 6px 10px rgba(16, 31, 107, 0.08));
+}
+
+@keyframes cloud-drift {
+  from {
+    translate: -260px 0;
+  }
+  to {
+    translate: calc(100vw + 40px) 0;
+  }
+}
+
+.astra-scene-art {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(1280px, 100vw, 150vh);
+  translate: -50% 0;
+  transition: translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.astra-scene.is-finale .astra-scene-art {
+  translate: -64% 0;
+}
+
+.ab {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ab-rail {
+  fill: #2b3672;
+}
+
+.ab-sign {
+  font-family: Unbounded, sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  fill: #ffca00;
+  stroke: #d99d00;
+  stroke-width: 1.5px;
+  paint-order: stroke;
+}
+
+.ab-sign-lit {
+  fill: #ffe680;
+  stroke: none;
+}
+
+.ab-sign-small {
+  font-family: Unbounded, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  fill: #101f6b;
+}
+
+.ab-door-sign {
+  font-family: Unbounded, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  fill: #fff;
+  letter-spacing: 0.2em;
+}
+
+.ab-board {
+  font-family: Unbounded, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  fill: #101f6b;
+}
+
+.ab-tint {
   pointer-events: none;
+}
+
+.ab-tint-warm {
+  opacity: calc(var(--warm) * 0.3);
+  mix-blend-mode: multiply;
+}
+
+.ab-tint-night {
+  opacity: calc(var(--night) * 0.68);
+  mix-blend-mode: multiply;
+}
+
+.ab-night,
+.ab-glows,
+.ab-beam {
+  opacity: var(--lights);
+}
+
+.ab-car-a {
+  animation: ab-drive-right 16s linear infinite;
+}
+
+.ab-car-b {
+  animation: ab-drive-left 21s linear infinite;
+  animation-delay: -8s;
+}
+
+@keyframes ab-drive-right {
+  from { transform: translate(-200px, 590px); }
+  to { transform: translate(1300px, 590px); }
+}
+
+@keyframes ab-drive-left {
+  from { transform: translate(1300px, 630px) scale(-1, 1); }
+  to { transform: translate(-200px, 630px) scale(-1, 1); }
 }
 
 .astra-scene-pin {
   position: absolute;
   left: 62.5%;
-  top: 14%;
+  top: 6%;
   z-index: 2;
   width: 54px;
   height: 54px;
@@ -2739,6 +3030,26 @@ img.about-float {
   width: 100%;
   height: 100%;
   fill: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astra-scene-sky .cloud,
+  .astra-scene-sky .meteor,
+  .astra-scene-sky .sun .rays {
+    animation: none;
+  }
+
+  .astra-scene-sky .cloud {
+    translate: calc(var(--i, 1) * 20vw) 0;
+  }
+
+  .ab-car-a,
+  .ab-car-b {
+    animation: none;
+  }
+
+  .ab-car-a { transform: translate(840px, 590px); }
+  .ab-car-b { transform: translate(560px, 630px) scale(-1, 1); }
 }
 
 .astra-scene-hint {
@@ -2820,9 +3131,26 @@ a.astra-scene-line {
   fill: #d99d00;
 }
 
-.astra-scene-ghost {
-  border-color: var(--color-navy) !important;
-  color: var(--color-navy) !important;
+.btn.line.astra-scene-ghost {
+  border-color: var(--color-navy);
+  color: var(--color-navy);
+}
+
+.btn.line.astra-scene-ghost:hover,
+.btn.line.astra-scene-ghost:focus-visible {
+  background: var(--color-navy);
+  color: #fff;
+}
+
+.btn.line.about-cta-ghost {
+  border-color: #fff;
+  color: #fff;
+}
+
+.btn.line.about-cta-ghost:hover,
+.btn.line.about-cta-ghost:focus-visible {
+  background: #fff;
+  color: var(--color-navy);
 }
 
 .astra-scene-steps {
@@ -2914,8 +3242,8 @@ a.astra-scene-line {
   }
 
   .astra-scene-art {
-    top: 36%;
-    width: 150vw;
+    width: 190vw;
+    bottom: 22vh;
   }
 
   .astra-scene-card {
@@ -2932,7 +3260,7 @@ a.astra-scene-line {
   }
 
   .astra-scene.is-finale .astra-scene-art {
-    translate: -50% -70%;
+    translate: -50% -18vh;
   }
 
   .astra-scene-address {

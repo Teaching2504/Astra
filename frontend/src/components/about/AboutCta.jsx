@@ -20,7 +20,7 @@ export default function AboutCta() {
             <button type="button" className="btn" onClick={() => openLead()}>
               {t("aboutPage.cta.consult")}
             </button>
-            <Link to="/khoa-hoc" className="btn line !border-white !text-white">
+            <Link to="/khoa-hoc" className="btn line about-cta-ghost">
               {t("aboutPage.cta.courses")}
             </Link>
           </div>

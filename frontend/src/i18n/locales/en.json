@@ -376,21 +376,25 @@
     },
     "scene": {
       "alt": "The ASTRA Language Center building",
-      "hint": "Scroll down to watch ASTRA light up",
+      "hint": "Scroll down to spend a day at ASTRA",
       "visit": "Visit ASTRA",
       "directions": "Get directions",
       "book": "Book a visit",
-      "day": {
-        "title": "The home of ASTRA",
-        "text": "Every day, learners from preschoolers to working adults come to ASTRA to learn languages in a warm, modern space."
-      },
       "dusk": {
-        "title": "As the city lights up",
-        "text": "After school and after work, ASTRA classrooms stay bright and ready for learners."
+        "title": "As the sun sets",
+        "text": "After school and after work, learners come to ASTRA for communication, IELTS and Chinese classes."
       },
       "night": {
-        "title": "See you at ASTRA",
-        "text": "Drop by for advice in person and a tour of our classrooms and our library of 2,000+ books."
+        "title": "ASTRA lights up",
+        "text": "The street is dark but our classrooms still glow. See you at ASTRA!"
+      },
+      "morning": {
+        "title": "Morning at ASTRA",
+        "text": "The sun is up and young learners arrive for English and computer classes, full of energy."
+      },
+      "noon": {
+        "title": "A sunny afternoon",
+        "text": "Bright classrooms, 64-inch interactive screens and a library of 2,000+ books are ready for everyone."
       }
     }
   }
