@@ -66,9 +66,9 @@ export default function Header() {
             {t("nav.home")}
           </NavLink>
 
-          <Link to="/#ve-astra" className={itemClass}>
+          <NavLink to="/ve-astra" className={navLinkClass}>
             {t("nav.about")}
-          </Link>
+          </NavLink>
 
           <div ref={menuRef} className="relative">
             <button

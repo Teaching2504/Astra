@@ -227,7 +227,8 @@
         "title": "Reading & motivation",
         "text": "A library of 2,000+ foreign-language books, plus a star-collecting reward system for both results and good behaviour."
       }
-    }
+    },
+    "more": "Learn more about ASTRA"
   },
   "sixcs": {
     "eyebrow": "Why ASTRA",
@@ -307,5 +308,70 @@
     "hello": "Hello, {{name}}",
     "quoteIntro": "In Latin, ASTRA means “the stars”, inspired by the saying",
     "quoteText": "The stars incline us, they do not bind us."
+  },
+  "aboutPage": {
+    "welcome": "Welcome to",
+    "subtitle": "A short introduction to ASTRA Language Center",
+    "intro": "Our mission is to give learners an enjoyable and effective place to learn languages. We help you break through the barriers of picking up a foreign language and using it in school, at work and in everyday conversation.",
+    "sign": "The ASTRA team",
+    "photoAlt": "ASTRA teachers and students in the center library",
+    "stats": {
+      "books": {
+        "value": "2000+",
+        "label": "foreign-language books in our library"
+      },
+      "screen": {
+        "value": "65\"",
+        "label": "interactive screens in every classroom"
+      },
+      "field": {
+        "value": "Own field",
+        "label": "for outdoor activities and sports"
+      }
+    },
+    "vision": {
+      "title": "Vision",
+      "text": "Countries on every continent are moving towards globalization, so language skills are essential today and tomorrow. ASTRA wants local talent to broaden their horizons, bring knowledge home to themselves and society, and connect with other countries to build good relationships."
+    },
+    "mission": {
+      "title": "Mission",
+      "text": "We believe every child is unique, and unlocking their hidden potential to become a better version of themselves every day, especially in language, matters enormously. Using a language well widens our path and brings a future full of opportunity and hope.",
+      "more": "ASTRA is determined to ease the anxiety of learning a foreign language: a cheerful, positive and active classroom, with practical teaching so learners can talk with foreigners and native speakers."
+    },
+    "campus": {
+      "eyebrow": "Learning environment",
+      "title": "Real learning, real fun at ASTRA",
+      "smart": {
+        "title": "Smart classrooms",
+        "text": "Flexible Lego desks make group work and interaction easy, and 65-inch interactive screens keep every lesson lively and engaging.",
+        "alt": "Classroom with Lego desks and an interactive screen"
+      },
+      "physical": {
+        "title": "Healthy bodies",
+        "text": "Teen classrooms use yoga balls so students can adjust their posture. ASTRA also has its own sports field for outdoor lessons and center activities, so students stay active alongside their studies.",
+        "alt": "Students playing football and sitting on yoga balls"
+      },
+      "reading": {
+        "title": "A reading culture and motivation to learn",
+        "text": "The ASTRA library holds over 2,000 foreign-language books, so learners can explore freely and build a reading habit from preschool. Students also collect stars to exchange for gifts, earned not only for results but also for kind and admirable behaviour.",
+        "alt": "The ASTRA library and reading corner"
+      }
+    },
+    "team": {
+      "eyebrow": "The people beside you",
+      "title": "The ASTRA team",
+      "roles": {
+        "ceo": "Chief Executive Officer",
+        "academic": "Head of Academics",
+        "training": "Training Specialist",
+        "it": "Information Technology",
+        "english": "English Specialist, Kids & Teens"
+      }
+    },
+    "cta": {
+      "lead": "Don’t miss what’s new at",
+      "consult": "Get advice now",
+      "courses": "Browse courses"
+    }
   }
 }

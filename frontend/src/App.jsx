@@ -3,6 +3,7 @@ import Layout from "./components/Layout";
 import { SettingsProvider } from "./contexts/SettingsContext";
 import { AuthProvider } from "./contexts/AuthContext";
 import Home from "./pages/Home";
+import About from "./pages/About";
 import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
 import Posts from "./pages/Posts";
@@ -22,6 +23,7 @@ export default function App() {
             <Route path="dang-ky" element={<Register />} />
             <Route element={<Layout />}>
               <Route index element={<Home />} />
+              <Route path="ve-astra" element={<About />} />
               <Route path="khoa-hoc" element={<Courses />} />
               <Route path="khoa-hoc/:slug" element={<CourseDetail />} />
               <Route path="hoat-dong" element={<Posts key="news" kind="news" />} />

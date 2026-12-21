@@ -85,6 +85,7 @@ Trang hiện có:
 | Đường dẫn | Trang |
 |---|---|
 | `/` | Trang chủ: chữ ASTRA lớn, dải chữ chạy tên khóa học, khóa học nổi bật, nhóm khóa học |
+| `/ve-astra` | Về ASTRA: giới thiệu, tầm nhìn, sứ mệnh, môi trường học tập, đội ngũ |
 | `/khoa-hoc` | Danh sách khóa học: lọc nhóm (`?category=`), tìm kiếm (chờ 500 ms sau khi ngừng gõ), nút "Tải thêm" |
 | `/khoa-hoc/:slug` | Chi tiết khóa học, lịch khai giảng, học phí, hotline / Zalo |
 | `/hoat-dong` | Hoạt động và sự kiện; bài đăng trong 7 ngày gần nhất có nhãn **MỚI** |

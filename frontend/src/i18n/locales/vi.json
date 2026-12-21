@@ -227,7 +227,8 @@
         "title": "Văn hóa đọc & động lực học",
         "text": "Thư viện hơn 2000 đầu sách ngoại văn, cùng hoạt động thu thập sao đổi quà ghi nhận cả thành tích lẫn hành vi tốt."
       }
-    }
+    },
+    "more": "Tìm hiểu thêm về ASTRA"
   },
   "sixcs": {
     "eyebrow": "Lý do chọn ASTRA",
@@ -307,5 +308,70 @@
     "hello": "Xin chào, {{name}}",
     "quoteIntro": "ASTRA trong tiếng Latin có nghĩa là “những vì sao”, được lấy cảm hứng từ câu ngạn ngữ",
     "quoteText": "Những vì sao có thể ảnh hưởng, nhưng không quyết định số phận của chúng ta."
+  },
+  "aboutPage": {
+    "welcome": "Chào mừng bạn đến với",
+    "subtitle": "Đôi nét giới thiệu về Trung tâm Ngoại ngữ Astra",
+    "intro": "Với sứ mệnh mang đến cho học viên một môi trường giáo dục ngôn ngữ thú vị và hiệu quả, chúng tôi sẽ giúp bạn vượt qua những rào cản trong việc tiếp thu và ứng dụng ngoại ngữ vào học tập, làm việc và đời sống giao tiếp hàng ngày.",
+    "sign": "Đội ngũ Astra",
+    "photoAlt": "Giáo viên và học viên ASTRA trong thư viện của trung tâm",
+    "stats": {
+      "books": {
+        "value": "2000+",
+        "label": "đầu sách ngoại văn trong thư viện"
+      },
+      "screen": {
+        "value": "65\"",
+        "label": "màn hình tương tác trong lớp học"
+      },
+      "field": {
+        "value": "Sân riêng",
+        "label": "cho giờ ngoại khóa và thể thao"
+      }
+    },
+    "vision": {
+      "title": "Tầm nhìn",
+      "text": "Nhiều quốc gia ở các châu lục đều hướng đến toàn cầu hóa (globalization), vì thế năng lực ngoại ngữ là điều không thể thiếu cho hiện tại và tương lai. Astra mong muốn nhân tài trong nước có cơ hội mở rộng tầm nhìn, mang về thêm kiến thức cho bản thân và xã hội, kết nối với các quốc gia để tạo nên quan hệ ngoại giao tốt đẹp."
+    },
+    "mission": {
+      "title": "Sứ mệnh",
+      "text": "Chúng tôi tâm niệm mỗi đứa trẻ là một cá thể riêng biệt, và việc khai phá khả năng tiềm ẩn để trở thành phiên bản tốt hơn mỗi ngày, đặc biệt trong năng lực ngôn ngữ, là điều vô cùng quan trọng. Khi sử dụng ngôn ngữ hiệu quả, chúng ta đang mở rộng bước đi, để tương lai có nhiều cơ hội và hy vọng hơn.",
+      "more": "Trung tâm Ngoại ngữ Astra quyết tâm giải quyết những vấn đề tâm lý trong học ngoại ngữ: đảm bảo môi trường học tập vui vẻ, tích cực, năng động, với phương pháp dạy luôn hướng đến thực tiễn để học viên có thể giao tiếp với người nước ngoài và người bản địa."
+    },
+    "campus": {
+      "eyebrow": "Môi trường học tập",
+      "title": "Học vui, học thật tại ASTRA",
+      "smart": {
+        "title": "Lớp học thông minh",
+        "text": "Bàn Lego linh hoạt sắp xếp để học viên dễ dàng tương tác với nhau khi làm việc nhóm. Lớp học dùng màn hình tương tác 65 inch giúp mỗi giờ học sinh động, thu hút.",
+        "alt": "Lớp học với bàn Lego và màn hình tương tác"
+      },
+      "physical": {
+        "title": "Chú trọng thể chất",
+        "text": "Phòng học cho học viên tuổi thiếu niên dùng bóng yoga giúp tự điều chỉnh tư thế ngồi. Astra còn có sân thể thao riêng cho các giờ ngoại khóa và phong trào của trung tâm, giúp học viên rèn luyện thể chất song song với giờ học trên lớp.",
+        "alt": "Học viên chơi bóng trên sân và ngồi học trên bóng yoga"
+      },
+      "reading": {
+        "title": "Xây dựng văn hóa đọc & động lực học tập",
+        "text": "Thư viện ASTRA với hơn 2000 đầu sách ngoại văn giúp học viên thỏa sức khám phá tri thức và xây dựng văn hóa đọc ngay từ lứa tuổi mầm non. ASTRA ghi nhận thành quả của học viên qua hoạt động thu thập sao đổi quà; sao không chỉ dành cho thành tích học tập mà còn cho những hành vi, cử chỉ tốt đáng khen ngợi.",
+        "alt": "Thư viện và góc đọc sách của ASTRA"
+      }
+    },
+    "team": {
+      "eyebrow": "Những người đồng hành",
+      "title": "Đội ngũ Astra",
+      "roles": {
+        "ceo": "Tổng Giám đốc",
+        "academic": "Trưởng phòng Chuyên môn",
+        "training": "Chuyên viên Đào tạo",
+        "it": "Công nghệ thông tin",
+        "english": "Chuyên viên tiếng Anh Kids & Teens"
+      }
+    },
+    "cta": {
+      "lead": "Đừng bỏ lỡ điều thú vị từ",
+      "consult": "Tư vấn ngay",
+      "courses": "Xem các khóa học"
+    }
   }
 }

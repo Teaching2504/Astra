@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import students1 from "../assets/astra/students-1.jpg";
 import students2 from "../assets/astra/students-2.jpg";
@@ -34,6 +35,9 @@ export function AboutSection() {
               <span>{t("about.quote")}</span>
             </blockquote>
             <p className="m-0">{t("about.mission")}</p>
+            <Link to="/ve-astra" className="btn mt-6">
+              {t("about.more")}
+            </Link>
           </div>
           <div className="relative">
             <img src={campus} alt="" aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-6 w-2/3 opacity-60 dark:invert dark:opacity-25" />

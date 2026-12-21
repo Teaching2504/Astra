@@ -320,7 +320,7 @@ export default function Banner({ courses }) {
                 {t("banner.mission")} <span aria-hidden="true">→</span>
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link to="/#ve-astra" className="btn">
+                <Link to="/ve-astra" className="btn">
                   {t("banner.about")}
                 </Link>
                 <button type="button" className="btn line" onClick={() => openLead()}>
