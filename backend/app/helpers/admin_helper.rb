@@ -1,6 +1,8 @@
 module AdminHelper
   def rich_editor_ready?
-    Rails.application.assets.load_path.find("ckeditor5/ckeditor5.js").present?
+    %w[rich_editor.js ckeditor5/ckeditor5.js ckeditor5/vi.js ckeditor5/ckeditor5.css].all? do |path|
+      Rails.application.assets.load_path.find(path).present?
+    end
   end
 
   def admin_cover_thumbnail(record, size: "h-11 w-16")
