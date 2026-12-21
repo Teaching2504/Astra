@@ -22,7 +22,7 @@ export const postPath = (post) => `/bai-viet/${post.slug}`;
 export function PostMeta({ post, className = "" }) {
   const { t, i18n } = useTranslation();
   return (
-    <div className={`flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-navy/60 dark:text-white/60 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-navy/60 ${className}`}>
       <span>{t(`postType.${post.post_type}`)}</span>
       {post.published_at && (
         <>
@@ -60,7 +60,7 @@ export default function PostCard({ post, index = 0 }) {
         <PostMeta post={post} />
         <h3 className="text-[15px] font-bold">{post.title}</h3>
         {post.excerpt && <p className="m-0 line-clamp-3 text-[12.5px]">{post.excerpt}</p>}
-        <span className="mt-auto inline-flex items-center gap-1 pt-3 text-[12px] font-semibold text-navy group-hover:gap-2 dark:text-yellow">
+        <span className="mt-auto inline-flex items-center gap-1 pt-3 text-[12px] font-semibold text-navy group-hover:gap-2">
           {t("posts.read")}
           <span aria-hidden="true">→</span>
         </span>

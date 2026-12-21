@@ -1125,8 +1125,13 @@ h1, h2, h3 {
 }
 
 .dark .card {
-  background: var(--color-night-surface);
-  color: rgba(255, 255, 255, 0.8);
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.7);
+}
+
+.dark .card :is(h2, h3, h4) {
+  color: var(--color-navy);
 }
 
 .lede {
@@ -2861,7 +2866,7 @@ h1, h2, h3 {
 }
 
 .dark .badge-card {
-  background: #eef1fb;
+  background: #fff;
   box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 28px -6px rgba(130, 151, 227, 0.45);
 }
 
@@ -2998,8 +3003,28 @@ h1, h2, h3 {
 }
 
 .dark .about-cta {
-  background: radial-gradient(120% 120% at 50% 0%, #3550c4 0%, #22338f 70%);
-  box-shadow: 0 0 0 1px rgb(255 202 0 / 0.35), 0 30px 60px -30px rgb(0 0 0 / 0.8);
+  background: #fff;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8);
+}
+
+.dark .about-cta-lead {
+  color: var(--color-navy);
+}
+
+.dark .about-cta-title {
+  --hop-color: var(--color-yellow);
+  color: var(--color-navy) !important;
+}
+
+.dark .btn.line.about-cta-ghost {
+  border-color: var(--color-navy);
+  color: var(--color-navy);
+}
+
+.dark .btn.line.about-cta-ghost:hover,
+.dark .btn.line.about-cta-ghost:focus-visible {
+  background: var(--color-navy);
+  color: #fff;
 }
 
 .fb-page-box {

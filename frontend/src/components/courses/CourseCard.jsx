@@ -37,11 +37,11 @@ export default function CourseCard({ course }) {
       <div className="flex grow flex-col p-5">
         <div className="flex flex-wrap items-center gap-2">
           <CategoryPill category={course.category} />
-          {course.age_group && <span className="text-xs font-medium text-navy/60 dark:text-white/60">{t("courses.age", { age: course.age_group })}</span>}
+          {course.age_group && <span className="text-xs font-medium text-navy/60">{t("courses.age", { age: course.age_group })}</span>}
         </div>
         <h3 className="mt-3 text-[15px] font-bold">{course.title}</h3>
         {course.summary && <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed">{course.summary}</p>}
-        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-[12px] font-semibold text-navy group-hover:gap-2 dark:text-yellow">
+        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-[12px] font-semibold text-navy group-hover:gap-2">
           {t("courses.detail")}
           <span aria-hidden="true" className="transition-all">→</span>
         </span>
