@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
+import useReveal from "../../hooks/useReveal";
 import preschool from "../../assets/astra/course-preschool.svg";
 import kids from "../../assets/astra/course-kids.svg";
 import teens from "../../assets/astra/course-communication.svg";
@@ -54,6 +55,7 @@ function Chevron({ direction }) {
 export default function CourseCarousel({ courses, title, text }) {
   const { t } = useTranslation();
   const track = useRef(null);
+  const section = useRef(null);
   const [paused, setPaused] = useState(false);
   const [reduce] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -79,17 +81,22 @@ export default function CourseCarousel({ courses, title, text }) {
     return () => window.clearInterval(timer);
   }, [reduce, paused, courses.length, step]);
 
+  useReveal(section, courses.length > 0);
+
   if (courses.length === 0) return null;
 
   return (
-    <section className="bg-[#fef6d026] pb-24 pt-16 dark:bg-transparent" aria-roledescription="carousel">
+    <section ref={section} className="bg-[#fef6d026] pb-24 pt-16 dark:bg-transparent" aria-roledescription="carousel">
       <div className="mx-auto max-w-[1440px] px-2 sm:px-6">
+        <div data-reveal>
         <h2 className="text-center text-[30px] font-bold sm:text-[40px] md:text-[50px] lg:text-[60px]">{title ?? t("home.coursesTitle")}</h2>
         {(text ?? t("home.coursesText")) && (
           <p className="mx-auto mt-5 max-w-[480px] px-4 text-center text-[14px] leading-[1.8] text-ink sm:text-[16px] dark:text-white/75">{text ?? t("home.coursesText")}</p>
         )}
+        </div>
 
         <div
+          data-reveal="fade"
           className="relative mt-12"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}

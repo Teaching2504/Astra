@@ -2401,6 +2401,8 @@ h1, h2, h3 {
 [data-reveal="left"] { transform: translateX(-48px); }
 [data-reveal="right"] { transform: translateX(48px); }
 [data-reveal="zoom"] { transform: scale(0.92); }
+[data-reveal="fade"] { transform: none; transition-duration: 1.25s; }
+[data-reveal="zoom-in"] { transform: scale(0.3); transition-duration: 1.25s, 1.25s; }
 
 [data-reveal].is-revealed {
   opacity: 1;

@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 
-export default function useReveal(rootRef) {
+export default function useReveal(rootRef, ready = true) {
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return undefined;
+    if (!root || !ready) return undefined;
     const items = root.querySelectorAll("[data-reveal]");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -24,5 +24,5 @@ export default function useReveal(rootRef) {
     );
     items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
-  }, [rootRef]);
+  }, [rootRef, ready]);
 }

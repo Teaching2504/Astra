@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import astronautRope from "../../assets/astra/astronaut-rope.svg";
 import { PostCover, postPath } from "../posts/PostCard";
 import { formatDate } from "../../utils/format";
 
@@ -92,8 +91,6 @@ export default function NewsShowcase({ activities, jobs }) {
 
   return (
     <section className="relative pb-20 pt-24 lg:pt-36">
-      <img src={astronautRope} alt="" aria-hidden="true" className="pointer-events-none absolute left-[2%] top-[110px] z-10 hidden w-[150px] xl:left-[8%] xl:block" />
-
       <div className="mx-auto max-w-[1440px] px-6 lg:px-20">
         <h2 className="text-center text-[30px] font-bold sm:text-[40px] md:text-[50px] lg:text-[60px]">{t("home.newsTitle")}</h2>
 
