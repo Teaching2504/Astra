@@ -1,5 +1,16 @@
 # ASTRA – Website Trung tâm Ngoại ngữ ASTRA
 
+![Ruby](https://img.shields.io/badge/Ruby-4.0-CC342D?logo=ruby&logoColor=white)
+![Rails](https://img.shields.io/badge/Rails-8.1-D30001?logo=rubyonrails&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
+![ActiveAdmin](https://img.shields.io/badge/ActiveAdmin-4.0-101F6B)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![i18next](https://img.shields.io/badge/i18next-vi%20%7C%20en%20%7C%20zh--Hans-26A69A?logo=i18next&logoColor=white)
+![Claude](https://img.shields.io/badge/Chatbot-Claude-D97757?logo=anthropic&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-125%20passed-2EA44F)
+
 Làm lại website **Trung tâm Ngoại ngữ ASTRA** (Công ty TNHH Giáo dục Đào tạo GIANTS) – website cũ: <https://astra.edu.vn/>.
 
 Dự án thực tập (10 tuần, 05/10/2026 – 13/12/2026), Khoa Công nghệ Thông tin – Trường Đại học Mở TP.HCM.
