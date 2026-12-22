@@ -1370,6 +1370,21 @@ h1, h2, h3 {
   cursor: text !important;
 }
 
+.star-cursor dialog[open],
+.star-cursor dialog[open] * {
+  cursor: auto !important;
+}
+
+.star-cursor dialog[open] button,
+.star-cursor dialog[open] a {
+  cursor: pointer !important;
+}
+
+.star-cursor:has(dialog[open]) .cursor-star,
+.star-cursor:has(dialog[open]) .cursor-ring {
+  opacity: 0 !important;
+}
+
 .cursor-star,
 .cursor-ring {
   position: fixed;
