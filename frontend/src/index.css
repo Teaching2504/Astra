@@ -4053,7 +4053,7 @@ a.astra-scene-line {
 }
 
 .ab-shadows {
-  opacity: calc(var(--lights, 0) * 0.86);
+  opacity: calc(var(--lights, 0) * (1 - var(--finale, 0)) * 0.86);
   fill: #1e1636;
   color: #1e1636;
   pointer-events: none;
