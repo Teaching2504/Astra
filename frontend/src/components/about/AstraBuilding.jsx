@@ -164,6 +164,91 @@ function Murals() {
   );
 }
 
+function Student({ x, base, s = 1, tail = false }) {
+  const shoulder = base - 13 * s;
+  return (
+    <g>
+      {tail && <circle cx={x + 5 * s} cy={base - 18 * s} r={3.4 * s} />}
+      <circle cx={x} cy={base - 20 * s} r={5.6 * s} />
+      <path d={`M${x - 10 * s} ${base}C${x - 10 * s} ${shoulder + s} ${x - 6 * s} ${shoulder} ${x} ${shoulder}C${x + 6 * s} ${shoulder} ${x + 10 * s} ${shoulder + s} ${x + 10 * s} ${base}z`} />
+    </g>
+  );
+}
+
+function Teacher({ x, base, s = 1, facing = 1 }) {
+  const shoulderY = base - 26 * s;
+  return (
+    <g>
+      <circle cx={x} cy={base - 38 * s} r={5.6 * s} />
+      <path d={`M${x - 8 * s} ${base}V${base - 24 * s}Q${x - 8 * s} ${base - 31 * s} ${x} ${base - 31 * s}Q${x + 8 * s} ${base - 31 * s} ${x + 8 * s} ${base - 24 * s}V${base}z`} />
+      <path
+        className="ab-teach-arm"
+        style={{ transformOrigin: `${x + 6 * s * facing}px ${shoulderY}px` }}
+        d={`M${x + 6 * s * facing} ${shoulderY}L${x + 17 * s * facing} ${base - 37 * s}`}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={3.4 * s}
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+function Classes() {
+  return (
+    <g className="ab-shadows" aria-hidden="true">
+      <Student x={258} base={310} s={0.95} />
+      <Student x={284} base={310} s={0.95} tail />
+      <Teacher x={439} base={310} s={1.05} />
+      <Student x={466} base={310} s={0.95} tail />
+      <Student x={618} base={310} s={0.95} tail />
+      <Student x={644} base={310} s={0.95} />
+      <Student x={348} base={378} s={0.85} />
+      <Student x={374} base={378} s={0.85} tail />
+      <Teacher x={528} base={378} s={0.95} />
+      <Student x={556} base={378} s={0.85} />
+      <Teacher x={246} base={508} s={1.9} />
+      <Student x={278} base={508} s={1.45} tail />
+      <Student x={294} base={508} s={1.3} />
+      <Student x={434} base={508} s={1.5} />
+      <Student x={464} base={508} s={1.5} tail />
+      <Student x={630} base={508} s={1.5} />
+      <Student x={921} base={310} s={0.9} tail />
+      <Student x={979} base={378} s={0.8} />
+      <Student x={776} base={276} s={0.9} />
+      <Teacher x={804} base={276} s={1} facing={-1} />
+      <Student x={541} base={232} s={0.9} tail />
+    </g>
+  );
+}
+
+function ShuttleBus({ className, x, flip = false }) {
+  return (
+    <g className={className}>
+      <g transform={`translate(${x} 562)${flip ? " scale(-1 1)" : ""}`}>
+        <rect x="0" y="-60" width="168" height="50" rx="12" fill="#ffca00" />
+        <rect x="0" y="-60" width="168" height="10" rx="6" fill="#ffd84d" />
+        {[0, 1, 2, 3, 4].map((index) => (
+          <rect key={index} x={12 + index * 23} y="-50" width="18" height="15" rx="3" fill="#cfe4fb" />
+        ))}
+        <rect x="130" y="-50" width="16" height="36" rx="2" fill="#cfe4fb" stroke="#e0a800" strokeWidth="1.5" />
+        <path d="M150-50h9q6 0 7 7v8h-16z" fill="#cfe4fb" />
+        <rect x="0" y="-32" width="126" height="12" fill="#101f6b" />
+        <text x="63" y="-23" textAnchor="middle" className="ab-bus-text" transform={flip ? "translate(126 0) scale(-1 1)" : undefined}>
+          ASTRA
+        </text>
+        <rect x="-2" y="-14" width="172" height="5" rx="2.5" fill="#3a3f5c" />
+        <rect x="162" y="-26" width="6" height="6" rx="2" fill="#fff3b0" />
+        <rect x="0" y="-26" width="4" height="6" rx="1.5" fill="#ff6b6b" />
+        <circle cx="34" cy="-8" r="10" fill="#1f2440" />
+        <circle cx="134" cy="-8" r="10" fill="#1f2440" />
+        <circle cx="34" cy="-8" r="4" fill="#c9cede" />
+        <circle cx="134" cy="-8" r="4" fill="#c9cede" />
+      </g>
+    </g>
+  );
+}
+
 const UPLIGHTS = PILASTERS.flatMap((x) => [
   [x, 244],
   [x, 320],
@@ -358,6 +443,8 @@ export default function AstraBuilding({ title }) {
         <Lamp x={960} />
 
         <Frames />
+        <ShuttleBus className="ab-bus ab-bus-left" x={-12} />
+        <ShuttleBus className="ab-bus ab-bus-right" x={1212} flip />
         <Car className="ab-car ab-car-a" body="#ffffff" />
         <Car className="ab-car ab-car-b" body="#2f5fd0" />
       </g>
@@ -392,6 +479,8 @@ export default function AstraBuilding({ title }) {
         </text>
         <rect x="730" y="414" width="120" height="30" rx="2" fill="#f2f6ff" />
       </g>
+
+      <Classes />
     </svg>
   );
 }

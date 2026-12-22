@@ -4036,3 +4036,246 @@ a.astra-scene-line {
     }
   }
 }
+
+.ab-shadows {
+  opacity: calc(var(--lights, 0) * 0.86);
+  fill: #1e1636;
+  color: #1e1636;
+  pointer-events: none;
+}
+
+.ab-teach-arm {
+  animation: ab-teach 2.6s ease-in-out infinite;
+}
+
+@keyframes ab-teach {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: -22deg; }
+}
+
+.ab-bus {
+  opacity: var(--bus, 0);
+}
+
+.ab-bus-left {
+  transform: translateX(calc((1 - var(--bus-in, 0)) * -320px));
+}
+
+.ab-bus-right {
+  transform: translateX(calc((1 - var(--bus-in, 0)) * 320px));
+}
+
+.ab-bus-text {
+  font-family: Unbounded, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  fill: #ffca00;
+}
+
+.astra-scene-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  padding: 0 2px;
+  background: linear-gradient(transparent 62%, rgba(255, 202, 0, 0.55) 62%);
+  color: var(--color-navy);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.astra-scene-open::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.astra-scene-open:hover,
+.astra-scene-open:focus-visible {
+  background: rgba(255, 202, 0, 0.55);
+}
+
+.learning-gallery {
+  width: min(1100px, 94vw);
+  max-width: none;
+  max-height: 94vh;
+  margin: auto;
+  border: 0;
+  border-radius: 24px;
+  padding: 0;
+  background: #0f1a52;
+  color: #fff;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.learning-gallery::backdrop {
+  background: rgba(8, 12, 40, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.learning-gallery[open] {
+  animation: learning-gallery-in 0.3s ease;
+}
+
+@keyframes learning-gallery-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+
+.learning-gallery-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px 20px;
+}
+
+.learning-gallery-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.learning-gallery-head h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #fff !important;
+}
+
+.learning-gallery-head span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.learning-gallery-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+}
+
+.learning-gallery-close svg,
+.learning-gallery-nav svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.learning-gallery-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: min(62vh, 620px);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.learning-gallery-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  animation: learning-photo-in 0.35s ease;
+}
+
+@keyframes learning-photo-in {
+  from { opacity: 0; scale: 0.98; }
+}
+
+.learning-gallery-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  translate: 0 -50%;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-yellow);
+  color: var(--color-navy);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.learning-gallery-nav.prev { left: 12px; }
+.learning-gallery-nav.next { right: 12px; }
+
+.learning-gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 2px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.learning-gallery-thumbs button {
+  display: block;
+  width: 92px;
+  height: 64px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.learning-gallery-thumbs button:hover,
+.learning-gallery-thumbs button.is-active {
+  border-color: var(--color-yellow);
+  opacity: 1;
+}
+
+.learning-gallery-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .learning-gallery-body {
+    padding: 14px;
+  }
+
+  .learning-gallery-stage {
+    height: 52vh;
+  }
+
+  .learning-gallery-nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .learning-gallery-thumbs button {
+    width: 68px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-teach-arm,
+  .learning-gallery[open],
+  .learning-gallery-stage img {
+    animation: none;
+  }
+}

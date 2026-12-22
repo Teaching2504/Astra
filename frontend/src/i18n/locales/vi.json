@@ -391,15 +391,24 @@
       },
       "night": {
         "title": "ASTRA lên đèn",
-        "text": "Phố lên đèn, bảng hiệu ASTRA sáng lên trên đường N1, phường Trấn Biên. Ghé ASTRA để được tư vấn lộ trình học phù hợp với bạn."
+        "text": "Phố đã lên đèn, bảng hiệu ASTRA sáng rực trên đường N1, phường Trấn Biên. Sau những khung cửa, thầy cô và các bạn học viên vẫn say sưa với lớp học buổi tối."
       },
       "morning": {
         "title": "Buổi sáng ở ASTRA",
-        "text": "Nắng sớm chạm lên mái vòm ASTRA. Bên trong, những chiếc bàn Lego đã sẵn sàng cho các bạn nhỏ học tiếng Anh, tiếng Trung và tin học."
+        "text": "Nắng sớm chạm lên mái vòm ASTRA. Các bạn học viên đã sẵn sàng với cặp sách trên vai, háo hức bước vào giờ học tiếng Anh, tiếng Trung và tin học bên những chiếc bàn Lego."
       },
       "noon": {
         "title": "Giữa trưa đầy nắng",
-        "text": "Nắng lên cao. Trong lớp, màn hình tương tác 65 inch làm giờ học thêm sinh động; ở thư viện, hơn 2000 đầu sách ngoại văn đang chờ được mở ra."
+        "text": "Nắng lên cao. Trong lớp, màn hình tương tác 65 inch làm giờ học thêm sinh động; ở thư viện, hơn 2000 đầu sách ngoại văn đang chờ được <open>mở ra</open>."
+      },
+      "gallery": {
+        "title": "Giờ học ở ASTRA",
+        "open": "Xem ảnh giờ học của học viên",
+        "close": "Đóng",
+        "prev": "Ảnh trước",
+        "next": "Ảnh tiếp theo",
+        "alt": "Học viên ASTRA trong giờ học – ảnh {{n}}",
+        "count": "{{n}} / {{total}}"
       }
     }
   },

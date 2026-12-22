@@ -391,15 +391,24 @@
       },
       "night": {
         "title": "ASTRA lights up",
-        "text": "The street lights up and the ASTRA sign glows on N1 Street, Tran Bien Ward. Drop by ASTRA for advice on the learning path that suits you."
+        "text": "The street lights up and the ASTRA sign glows on N1 Street, Tran Bien Ward. Behind the windows, teachers and learners are still deep in their evening classes."
       },
       "morning": {
         "title": "Morning at ASTRA",
-        "text": "Early sunlight touches the ASTRA dome. Inside, the Lego tables are ready for young learners of English, Chinese and computing."
+        "text": "Early sunlight touches the ASTRA dome. Backpacks on, our learners are ready and eager to start their English, Chinese and computing classes around the Lego tables."
       },
       "noon": {
         "title": "A sunny afternoon",
-        "text": "The sun climbs high. In class, 65-inch interactive screens bring lessons to life; in the library, over 2,000 foreign-language books are waiting to be opened."
+        "text": "The sun climbs high. In class, 65-inch interactive screens bring lessons to life; in the library, over 2,000 foreign-language books are waiting to be <open>opened</open>."
+      },
+      "gallery": {
+        "title": "Class time at ASTRA",
+        "open": "See photos of our learners in class",
+        "close": "Close",
+        "prev": "Previous photo",
+        "next": "Next photo",
+        "alt": "ASTRA learners in class – photo {{n}}",
+        "count": "{{n}} / {{total}}"
       }
     }
   },

@@ -1,5 +1,6 @@
-import { useCallback, useRef } from "react";
-import { useTranslation } from "react-i18next";
+import { useCallback, useRef, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
+import LearningGallery from "./LearningGallery";
 import AstraBuilding from "./AstraBuilding";
 import useScrollProgress from "../../hooks/useScrollProgress";
 import { telHref, useSettings } from "../../contexts/SettingsContext";
@@ -42,6 +43,7 @@ export default function AstraScene() {
   const settings = useSettings();
   const openLead = useLeadModal();
   const sceneRef = useRef(null);
+  const [galleryOpen, setGalleryOpen] = useState(false);
 
   const onProgress = useCallback((progress) => {
     const scene = sceneRef.current;
@@ -51,6 +53,7 @@ export default function AstraScene() {
     const noon = range(progress, 0.1, 0.26);
     const dusk = range(progress, 0.34, 0.5);
     const night = range(progress, 0.54, 0.68);
+    const busIn = range(progress, 0.3, 0.44);
     const values = {
       "--p": progress,
       "--noon": noon,
@@ -65,6 +68,8 @@ export default function AstraScene() {
       "--moon-x": 14 + 10 * moonPath,
       "--moon-y": 62 - 46 * Math.sin((Math.PI / 2) * moonPath),
       "--finale": range(progress, 0.8, 0.92),
+      "--bus-in": busIn,
+      "--bus": busIn * (1 - range(progress, 0.56, 0.64)),
     };
     Object.entries(values).forEach(([key, value]) => scene.style.setProperty(key, value.toFixed(4)));
     scene.classList.toggle("is-finale", progress > 0.82);
@@ -160,11 +165,20 @@ export default function AstraScene() {
           <li key={step} className="astra-scene-step">
             <div className="astra-scene-card">
               <h3>{t(`aboutPage.scene.${step}.title`)}</h3>
-              <p>{t(`aboutPage.scene.${step}.text`)}</p>
+              <p>
+                <Trans
+                  i18nKey={`aboutPage.scene.${step}.text`}
+                  components={{
+                    open: <button type="button" className="astra-scene-open" onClick={() => setGalleryOpen(true)} title={t("aboutPage.scene.gallery.open")} />,
+                  }}
+                />
+              </p>
             </div>
           </li>
         ))}
       </ol>
+
+      <LearningGallery open={galleryOpen} onClose={() => setGalleryOpen(false)} />
     </section>
   );
 }
