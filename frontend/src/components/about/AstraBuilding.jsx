@@ -262,30 +262,35 @@ function Classes() {
   );
 }
 
-function ParentBike({ className, x, body, shirt, helmet, kidShirt, kidHelmet }) {
+function ParentBike({ className, x, body, trim, shirt, helmet, kidShirt, kidHelmet }) {
+  const ink = "#2b2f45";
+  const pants = "#3a4268";
   return (
     <g className={className}>
       <g transform={`translate(${x} 562)`}>
-        <circle cx="13" cy="-9" r="9" fill="#1f2440" />
-        <circle cx="60" cy="-9" r="9" fill="#1f2440" />
-        <circle cx="13" cy="-9" r="3.5" fill="#c9cede" />
-        <circle cx="60" cy="-9" r="3.5" fill="#c9cede" />
-        <path d="M14 -40l-4 22" stroke={kidShirt} strokeWidth="5" strokeLinecap="round" />
-        <path d="M11 -38v-14" stroke={kidShirt} strokeWidth="9" strokeLinecap="round" />
-        <path d="M14 -48l14 4" stroke={kidShirt} strokeWidth="3.5" strokeLinecap="round" />
-        <circle cx="12" cy="-59" r="6.5" fill={kidHelmet} />
-        <path d="M14 -61h5v4h-4z" fill="#1f2440" opacity="0.6" />
-        <path d="M2 -14q0-20 20-20h20q7 0 7 8v12H8z" fill={body} />
-        <rect x="12" y="-40" width="30" height="6" rx="3" fill="#3a2d2a" />
-        <rect x="30" y="-18" width="24" height="5" rx="2" fill="#3a3f5c" />
-        <path d="M50 -14l6-34h7l-3 34z" fill={body} />
-        <path d="M54 -48l12-3" stroke="#1f2440" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="64" cy="-41" r="3" fill="#fff3b0" />
-        <path d="M28 -38l18 4 2 15" fill="none" stroke="#2f3a66" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M28 -38l3 -23" stroke={shirt} strokeWidth="12" strokeLinecap="round" />
-        <path d="M33 -57l22 9" stroke={shirt} strokeWidth="4.5" strokeLinecap="round" />
-        <circle cx="32" cy="-71" r="8" fill={helmet} />
-        <path d="M34 -74h7v6h-6z" fill="#1f2440" opacity="0.6" />
+        <ellipse cx="36" cy="-1" rx="34" ry="2.5" fill="#1d1b33" opacity="0.18" />
+        <path d="M18 -35l8 8v8" fill="none" stroke={pants} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M17 -36l2 -14" stroke={kidShirt} strokeWidth="9" strokeLinecap="round" />
+        <circle cx="19" cy="-58" r="5.5" fill={kidHelmet} />
+        <path d="M20.5 -59.5h4.5v3h-4z" fill={ink} opacity="0.55" />
+        <path d="M30 -36l14 5 2 13" fill="none" stroke={pants} strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M30 -37l3 -20" stroke={shirt} strokeWidth="11" strokeLinecap="round" />
+        <path d="M21 -48l12 2" stroke={kidShirt} strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M34 -53l17 6" stroke={shirt} strokeWidth="4" strokeLinecap="round" />
+        <circle cx="34" cy="-66" r="7" fill={helmet} />
+        <path d="M36 -68.5h6v4.5h-5z" fill={ink} opacity="0.55" />
+        <path d="M4 -12C4 -25 10 -31 22 -31h17c4 0 6 3 6 7v10H8z" fill={body} />
+        <rect x="13" y="-36" width="27" height="5.5" rx="2.75" fill="#3b3550" />
+        <path d="M30 -16h22v4H30z" fill={trim} />
+        <path d="M49 -12l4 -30q1 -4 5 -4h3l-2 34z" fill={body} />
+        <path d="M46 -12q10 -11 22 0" fill="none" stroke={trim} strokeWidth="3" strokeLinecap="round" />
+        <path d="M57 -46l-6 -4" stroke={ink} strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx="61" cy="-40" r="2.2" fill="#fff6d6" />
+        <circle cx="5" cy="-20" r="1.8" fill="#f3a5a5" />
+        <circle cx="14" cy="-8" r="8" fill={ink} />
+        <circle cx="58" cy="-8" r="8" fill={ink} />
+        <circle cx="14" cy="-8" r="3" fill="#d8dbe6" />
+        <circle cx="58" cy="-8" r="3" fill="#d8dbe6" />
       </g>
     </g>
   );
@@ -512,8 +517,8 @@ export default function AstraBuilding({ title }) {
         <Lamp x={960} />
 
         <Frames />
-        <ParentBike className="ab-arrive ab-arrive-left ab-arrive-far" x={6} body="#e94b5a" shirt="#5aa9e6" helmet="#ffca00" kidShirt="#43b96a" kidHelmet="#f78fb3" />
-        <ParentBike className="ab-arrive ab-arrive-left" x={84} body="#4fc3a1" shirt="#f4a261" helmet="#ffffff" kidShirt="#ffffff" kidHelmet="#7aa7e8" />
+        <ParentBike className="ab-arrive ab-arrive-left ab-arrive-far" x={6} body="#9db1dc" trim="#7e93c4" shirt="#f3ead6" helmet="#ffffff" kidShirt="#efbfcb" kidHelmet="#fff1b8" />
+        <ParentBike className="ab-arrive ab-arrive-left" x={84} body="#c3b8e3" trim="#a296cc" shirt="#6672ad" helmet="#e6def8" kidShirt="#c4e6d6" kidHelmet="#ffffff" />
         <ShuttleBus className="ab-arrive ab-arrive-right" x={1212} flip />
         <Car className="ab-car ab-car-a" body="#ffffff" />
         <Car className="ab-car ab-car-b" body="#2f5fd0" />
