@@ -43,7 +43,19 @@
     "careersText": "Grow with our students. Send your CV by email to apply.",
     "contactTitle": "Contact ASTRA",
     "contactText": "Visit us, call the hotline or leave your details for a consultation.",
-    "address": "Address"
+    "address": "Address",
+    "unlockLine": "Language is the key that opens the door to a future full of great opportunities",
+    "unlockQuote": "“UNLOCKS YOUR FUTURE”",
+    "coursesTitle": "Our courses",
+    "coursesText": "Many options for many different personal growth goals",
+    "details": "Details",
+    "prev": "Previous course",
+    "next": "Next course",
+    "whyTitle": "Why choose Astra",
+    "advisorTitle": "Academic advisor",
+    "advisorQuote": "Genius is 1% inspiration and 99% perspiration",
+    "newsTitle": "Activities & Events",
+    "readMore": "read more"
   },
   "courses": {
     "title": "Courses",
@@ -270,7 +282,7 @@
     "advisor": {
       "role": "Academic advisor",
       "name": "Andy Ridgway",
-      "text": "Master’s degree in Education from UWS/SQH – University of Stirling. Extensive teaching experience with a focus on maths, and many years as a head of school."
+      "text": "Master’s degree in Education from UWS/SQH – University of Stirling. Andy has a wealth of experience in education, with a focus on maths. An experienced head of school for many years."
     }
   },
   "auth": {

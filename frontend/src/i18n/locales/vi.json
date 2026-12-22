@@ -43,7 +43,19 @@
     "careersText": "Cùng ASTRA đồng hành với học viên. Gửi CV qua email để ứng tuyển.",
     "contactTitle": "Liên hệ ASTRA",
     "contactText": "Ghé trung tâm, gọi hotline hoặc để lại thông tin để được tư vấn.",
-    "address": "Địa chỉ"
+    "address": "Địa chỉ",
+    "unlockLine": "Ngôn ngữ là chiếc chìa khoá mở cánh cửa tương lai tới những cơ hội tốt đẹp",
+    "unlockQuote": "“UNLOCKS YOUR FUTURE”",
+    "coursesTitle": "Các khoá học",
+    "coursesText": "Nhiều lựa chọn cho nhiều nhu cầu phát triển cá nhân khác nhau",
+    "details": "Chi tiết / details",
+    "prev": "Khoá học trước",
+    "next": "Khoá học tiếp theo",
+    "whyTitle": "Lý do chọn Astra",
+    "advisorTitle": "Cố vấn học thuật",
+    "advisorQuote": "Thiên tài 1% là cảm hứng, còn 99% là mồ hôi",
+    "newsTitle": "Hoạt động & Sự kiện",
+    "readMore": "xem thêm"
   },
   "courses": {
     "title": "Khóa học",
@@ -239,32 +251,32 @@
       "communication": {
         "en": "Communication",
         "title": "Giao tiếp",
-        "text": "Thuyết trình và thảo luận nhóm để tăng sự tự tin và khả năng giao tiếp hiệu quả."
+        "text": "Tham gia thuyết trình và thảo luận nhóm để tăng cường sự tự tin và nâng cao khả năng giao tiếp hiệu quả."
       },
       "collaboration": {
         "en": "Collaboration",
         "title": "Làm việc nhóm",
-        "text": "Xây dựng kỹ năng phối hợp đội nhóm để cùng hoàn thành mục tiêu, nâng cao tinh thần đoàn kết."
+        "text": "Xây dựng kỹ năng phối hợp đội nhóm để cùng hoàn thành mục tiêu, qua đó nâng cao tinh thần đoàn kết trong tổ chức."
       },
       "critical": {
         "en": "Critical thinking",
         "title": "Tư duy phản biện",
-        "text": "Khuyến khích học viên đặt câu hỏi, phân tích, diễn giải và suy nghĩ đa chiều."
+        "text": "Khuyến khích học viên đặt câu hỏi, phân tích diễn giải và suy nghĩ đa chiều."
       },
       "creativity": {
         "en": "Creativity",
         "title": "Sáng tạo",
-        "text": "Thỏa sức sáng tạo, thể hiện và khám phá bản thân qua các dự án xuyên suốt khóa học."
+        "text": "Cho phép học viên thoả sức sáng tạo, thể hiện và khám phá bản thân thông qua các dự án xuyên suốt khoá học."
       },
       "citizenship": {
         "en": "Citizenship",
         "title": "Công dân toàn cầu",
-        "text": "Tiếp xúc nhiều nét đẹp văn hóa, trân trọng văn hóa nước nhà và sẵn sàng hội nhập."
+        "text": "Học viên được tiếp xúc với nhiều nét đẹp văn hoá khác nhau, nhận thức được giá trị văn hoá nước nhà, sẵn sàng hội nhập để trở thành công dân toàn cầu."
       },
       "connectivity": {
         "en": "Connectivity",
         "title": "Tư duy liên kết",
-        "text": "Kết nối với thế giới qua thiết bị hiện đại và nền tảng học tập để phát triển tiềm năng."
+        "text": "Giúp học viên kết nối bản thân với thế giới thông qua việc tương tác với các trang thiết bị hiện đại và các nền tảng học tập để khám phá và phát triển tiềm năng của bản thân."
       }
     },
     "advisor": {

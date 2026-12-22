@@ -39,7 +39,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" id="lien-he">
       <svg className="site-footer-arc" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 64C40 78 76 92 110 106 430 -28 1010 -28 1330 106 1364 92 1400 78 1440 64V120H0z" />
       </svg>

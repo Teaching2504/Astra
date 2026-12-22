@@ -43,7 +43,19 @@
     "careersText": "与学员一同成长。请通过电子邮件发送简历申请。",
     "contactTitle": "联系 ASTRA",
     "contactText": "欢迎到访、拨打热线或留下信息获取咨询。",
-    "address": "地址"
+    "address": "地址",
+    "unlockLine": "语言是开启未来大门、通往美好机会的钥匙",
+    "unlockQuote": "“UNLOCKS YOUR FUTURE”",
+    "coursesTitle": "课程",
+    "coursesText": "多种选择，满足不同的个人发展需求",
+    "details": "详情 / details",
+    "prev": "上一个课程",
+    "next": "下一个课程",
+    "whyTitle": "选择 Astra 的理由",
+    "advisorTitle": "学术顾问",
+    "advisorQuote": "天才是百分之一的灵感加百分之九十九的汗水",
+    "newsTitle": "活动与赛事",
+    "readMore": "查看更多"
   },
   "courses": {
     "title": "课程",
