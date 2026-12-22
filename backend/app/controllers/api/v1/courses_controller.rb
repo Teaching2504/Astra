@@ -10,7 +10,7 @@ module Api
       end
 
       def show
-        @course = Course.visible.includes(:translations).find_by!(slug: params[:slug].to_s)
+        @course = Course.visible.includes(:translations).with_cover.with_page_photos.find_by!(slug: params[:slug].to_s)
       end
 
       def schedules

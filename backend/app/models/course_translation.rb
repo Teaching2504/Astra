@@ -8,4 +8,5 @@ class CourseTranslation < ApplicationRecord
   validates :locale, inclusion: { in: LOCALES }, uniqueness: { scope: :course_id }
   validates :title, presence: true, length: { maximum: 255 }
   validates :summary, length: { maximum: 1000 }
+  validates :intro_title, length: { maximum: 255 }
 end

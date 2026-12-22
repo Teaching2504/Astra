@@ -65,6 +65,42 @@ class AdminCoursesTest < AdminTestCase
     assert_not course.reload.cover_photo.attached?
   end
 
+  test "uploads course page photos that the API returns as full urls" do
+    course = create_course("ielts")
+
+    patch "/admin/courses/#{course.id}", params: { course: {
+      banner_photo: fixture_file_upload("cover.png", "image/png"),
+      intro_photo: fixture_file_upload("cover.png", "image/png"),
+      gallery_photos: [ "", fixture_file_upload("cover.png", "image/png"), fixture_file_upload("cover.png", "image/png") ]
+    } }
+
+    assert_redirected_to "/admin/courses/#{course.id}"
+    get "/api/v1/courses/ielts"
+    body = response.parsed_body
+    assert_match %r{\Ahttp://www.example.com/rails/active_storage/blobs/.+/cover.png\z}, body["banner_image"]
+    assert_match %r{/cover.png\z}, body["intro_image"]
+    assert_equal 2, body["gallery"].size
+  end
+
+  test "keeps gallery photos when the gallery field is left empty" do
+    course = create_course("ielts")
+    course.gallery_photos.attach(io: file_fixture("cover.png").open, filename: "cover.png", content_type: "image/png")
+
+    patch "/admin/courses/#{course.id}", params: { course: { position: 3, gallery_photos: [ "" ] } }
+
+    assert_redirected_to "/admin/courses/#{course.id}"
+    assert_equal 1, course.reload.gallery_photos.count
+  end
+
+  test "rejects gallery files that are not images" do
+    course = create_course("ielts")
+
+    patch "/admin/courses/#{course.id}", params: { course: { gallery_photos: [ fixture_file_upload("not_image.txt", "text/plain") ] } }
+
+    assert_response :unprocessable_content
+    assert_includes response.body, "chỉ nhận ảnh JPG, PNG hoặc WEBP"
+  end
+
   test "hides a course" do
     course = create_course("ielts")
 

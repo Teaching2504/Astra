@@ -100,6 +100,17 @@ module Api
         assert_equal "Intensive IELTS", body["title"]
         assert_equal "Chi tiết Intensive IELTS", body["description"]
         assert_equal %w[en vi], body["available_locales"]
+        assert_nil body["banner_image"]
+        assert_nil body["intro_image"]
+        assert_equal [], body["gallery"]
+      end
+
+      test "returns the intro title of the requested locale" do
+        Course.find_by!(slug: "ielts").translations.find_by!(locale: "en").update!(intro_title: "Maximize your potential")
+
+        get "/api/v1/courses/ielts", params: { locale: "en" }
+
+        assert_equal "Maximize your potential", response.parsed_body["intro_title"]
       end
 
       test "returns 404 for draft, hidden and unknown courses" do

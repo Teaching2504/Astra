@@ -2,7 +2,9 @@ ActiveAdmin.register Course do
   menu priority: 3
 
   permit_params :slug, :category, :age_group, :status, :position, :cover_image, :cover_photo, :remove_cover_photo,
-                translations_attributes: %i[id locale title summary description _destroy],
+                :banner_photo, :remove_banner_photo, :intro_photo, :remove_intro_photo, :remove_gallery_photos,
+                gallery_photos: [],
+                translations_attributes: %i[id locale title summary intro_title description _destroy],
                 schedules_attributes: %i[id start_date schedule_text tuition_fee status _destroy]
 
   config.sort_order = "position_asc"
@@ -30,6 +32,23 @@ ActiveAdmin.register Course do
   controller do
     def build_new_resource
       super.tap { |course| course.translations.build(locale: Course::DEFAULT_LOCALE) if action_name == "new" }
+    end
+
+    def create
+      drop_blank_gallery
+      super
+    end
+
+    def update
+      drop_blank_gallery
+      super
+    end
+
+    def drop_blank_gallery
+      course_params = params[:course]
+      return if course_params.nil? || !course_params.key?(:gallery_photos)
+
+      course_params.delete(:gallery_photos) if Array(course_params[:gallery_photos]).compact_blank.empty?
     end
 
     def destroy
@@ -71,6 +90,13 @@ ActiveAdmin.register Course do
       row :position
       row(:cover_photo) { |course| admin_cover_thumbnail(course, size: "h-40 w-64") }
       row :cover_image
+      row(:banner_photo) { |course| image_tag(url_for(course.banner_photo), class: "h-32 rounded object-cover") if course.banner_photo.attached? }
+      row(:intro_photo) { |course| image_tag(url_for(course.intro_photo), class: "h-32 rounded object-cover") if course.intro_photo.attached? }
+      row(:gallery_photos) do |course|
+        div class: "flex flex-wrap gap-2" do
+          course.gallery_photos.each { |photo| span image_tag(url_for(photo), class: "h-20 rounded object-cover") }
+        end
+      end
       row :created_at
       row :updated_at
     end
@@ -80,6 +106,7 @@ ActiveAdmin.register Course do
         column :locale
         column :title
         column :summary
+        column :intro_title
         column(:description) { |translation| translation.description.to_s.truncate(200) }
       end
     end
@@ -108,11 +135,22 @@ ActiveAdmin.register Course do
       f.input :cover_image, hint: "Không bắt buộc: dán URL ảnh nếu không tải ảnh lên"
     end
 
+    f.inputs "Ảnh trang chi tiết khóa học" do
+      f.input :banner_photo, as: :file, hint: "Ảnh ngang ở đầu trang, nên để trống bên trái cho tên khóa học. Khoảng 1500×700"
+      f.input :remove_banner_photo, as: :boolean if f.object.banner_photo.attached?
+      f.input :intro_photo, as: :file, hint: "Ảnh bên cạnh phần giới thiệu chương trình"
+      f.input :remove_intro_photo, as: :boolean if f.object.intro_photo.attached?
+      f.input :gallery_photos, as: :file, input_html: { multiple: true, accept: "image/jpeg,image/png,image/webp" },
+                               hint: "Chọn nhiều ảnh cùng lúc. Tải ảnh mới sẽ thay toàn bộ ảnh lớp học cũ"
+      f.input :remove_gallery_photos, as: :boolean if f.object.gallery_photos.attached?
+    end
+
     f.has_many :translations, heading: "Nội dung theo ngôn ngữ (bắt buộc có tiếng Việt)", allow_destroy: true, new_record: "Thêm ngôn ngữ" do |t|
       t.input :locale, as: :select, collection: Course::LOCALES, include_blank: false
       t.input :title
       t.input :summary, input_html: { rows: 3 }
-      t.input :description, input_html: { rows: 8 }
+      t.input :intro_title, hint: "Ví dụ: Chương Trình Joy English. Để trống sẽ dùng tên khóa học"
+      t.input :description, input_html: { rows: 10 }, hint: "Mỗi đoạn cách nhau một dòng trống. 2 đoạn đầu hiện cạnh ảnh giới thiệu"
     end
 
     f.has_many :schedules, heading: "Lịch khai giảng và học phí", allow_destroy: true, new_record: "Thêm lịch" do |s|

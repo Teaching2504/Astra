@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_121556) do
   create_table "active_storage_attachments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -70,6 +70,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_100000) do
     t.text "description", size: :medium
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "intro_title"
     t.index ["course_id", "locale"], name: "index_course_translations_on_course_id_and_locale", unique: true
     t.index ["course_id"], name: "index_course_translations_on_course_id"
   end
