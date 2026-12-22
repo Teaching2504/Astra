@@ -517,8 +517,8 @@ export default function AstraBuilding({ title }) {
         <Lamp x={960} />
 
         <Frames />
-        <ParentBike className="ab-arrive ab-arrive-left ab-arrive-far" x={6} body="#9db1dc" trim="#7e93c4" shirt="#f3ead6" helmet="#ffffff" kidShirt="#efbfcb" kidHelmet="#fff1b8" />
-        <ParentBike className="ab-arrive ab-arrive-left" x={84} body="#c3b8e3" trim="#a296cc" shirt="#6672ad" helmet="#e6def8" kidShirt="#c4e6d6" kidHelmet="#ffffff" />
+        <ParentBike className="ab-arrive ab-arrive-left ab-arrive-far" x={6} body="#2f3a66" trim="#1f2850" shirt="#cfe0f5" helmet="#ffffff" kidShirt="#efbfcb" kidHelmet="#fff1b8" />
+        <ParentBike className="ab-arrive ab-arrive-left" x={84} body="#4a4f60" trim="#353947" shirt="#6672ad" helmet="#e6def8" kidShirt="#c4e6d6" kidHelmet="#ffffff" />
         <ShuttleBus className="ab-arrive ab-arrive-right" x={1212} flip />
         <Car className="ab-car ab-car-a" body="#ffffff" />
         <Car className="ab-car ab-car-b" body="#2f5fd0" />
