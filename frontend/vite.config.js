@@ -4,6 +4,9 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    assetsDir: "static",
+  },
   server: {
     port: 5173,
     allowedHosts: [".app.github.dev"],

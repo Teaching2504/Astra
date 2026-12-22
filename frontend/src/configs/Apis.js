@@ -18,7 +18,7 @@ export const endpoints = {
   me: "/auth/me",
 };
 
-const Apis = axios.create({ baseURL: "/api/v1", timeout: 15000 });
+const Apis = axios.create({ baseURL: import.meta.env.VITE_API_URL || "/api/v1", timeout: 15000 });
 
 Apis.interceptors.request.use((config) => {
   const token = localStorage.getItem(TOKEN_KEY);

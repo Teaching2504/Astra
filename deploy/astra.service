@@ -1,0 +1,15 @@
+[Unit]
+Description=ASTRA Rails (Puma)
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=astra
+WorkingDirectory=/home/astra/Astra/backend
+EnvironmentFile=/home/astra/astra.env
+ExecStart=/home/astra/.rbenv/shims/bundle exec puma -C config/puma.rb
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
