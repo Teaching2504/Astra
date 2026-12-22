@@ -6,16 +6,24 @@ const PHOTOS = Object.values(import.meta.glob("../../assets/about/learning/*.web
 export default function LearningGallery({ open, onClose }) {
   const { t } = useTranslation();
   const dialog = useRef(null);
-  const [index, setIndex] = useState(0);
+  const [view, setView] = useState({ index: 0, prev: null, dir: 1 });
   const total = PHOTOS.length;
+  const { index, prev, dir } = view;
 
-  const go = useCallback((step) => setIndex((value) => (value + step + total) % total), [total]);
+  const show = useCallback((next, direction) => {
+    setView((current) => {
+      if (next === current.index) return current;
+      return { index: next, prev: current.index, dir: direction ?? (next > current.index ? 1 : -1) };
+    });
+  }, []);
+
+  const go = useCallback((step) => show((index + step + total) % total, step), [index, total, show]);
 
   useEffect(() => {
     const element = dialog.current;
     if (!element) return;
     if (open && !element.open) {
-      setIndex(0);
+      setView({ index: 0, prev: null, dir: 1 });
       element.showModal();
     }
     if (!open && element.open) element.close();
@@ -47,13 +55,14 @@ export default function LearningGallery({ open, onClose }) {
             </button>
           </header>
 
-          <div className="learning-gallery-stage">
+          <div className="learning-gallery-stage" style={{ "--dir": dir }}>
+            {prev !== null && <img key={`out-${prev}-${index}`} src={PHOTOS[prev]} alt="" aria-hidden="true" className="learning-photo is-leaving" />}
+            <img key={`in-${index}`} src={PHOTOS[index]} alt={t("aboutPage.scene.gallery.alt", { n: index + 1 })} className="learning-photo is-entering" />
             <button type="button" className="learning-gallery-nav prev" onClick={() => go(-1)} aria-label={t("aboutPage.scene.gallery.prev")}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M15 4 7 12l8 8" />
               </svg>
             </button>
-            <img key={index} src={PHOTOS[index]} alt={t("aboutPage.scene.gallery.alt", { n: index + 1 })} />
             <button type="button" className="learning-gallery-nav next" onClick={() => go(1)} aria-label={t("aboutPage.scene.gallery.next")}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 4l8 8-8 8" />
@@ -69,7 +78,9 @@ export default function LearningGallery({ open, onClose }) {
                   className={photoIndex === index ? "is-active" : undefined}
                   aria-current={photoIndex === index}
                   aria-label={t("aboutPage.scene.gallery.alt", { n: photoIndex + 1 })}
-                  onClick={() => setIndex(photoIndex)}
+                  onMouseEnter={() => show(photoIndex)}
+                  onFocus={() => show(photoIndex)}
+                  onClick={() => show(photoIndex)}
                 >
                   <img src={photo} alt="" loading="lazy" />
                 </button>
