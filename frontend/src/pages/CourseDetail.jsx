@@ -1,14 +1,22 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import Apis, { endpoints } from "../configs/Apis";
-import { CategoryPill, CourseCover } from "../components/courses/CourseCard";
 import { ErrorMessage, Spinner } from "../components/common/Status";
-import { PhoneIcon } from "../components/layout/Header";
-import { telHref, useSettings } from "../contexts/SettingsContext";
+import CourseCarousel from "../components/courses/CourseCarousel";
+import useAllCourses from "../hooks/useAllCourses";
 import useDocumentTitle from "../hooks/useDocumentTitle";
+import useReveal from "../hooks/useReveal";
 import { formatDate, formatMoney } from "../utils/format";
 import { useLeadModal } from "../contexts/LeadModalContext";
+
+const AUTOPLAY = 5000;
+
+const paragraphsOf = (text) =>
+  (text || "")
+    .split(/\n\s*\n/)
+    .map((part) => part.trim())
+    .filter(Boolean);
 
 export default function CourseDetail() {
   const { slug } = useParams();
@@ -18,6 +26,7 @@ export default function CourseDetail() {
   const [schedules, setSchedules] = useState([]);
   const [state, setState] = useState({ loading: true, error: null, notFound: false });
   const [reloadKey, setReloadKey] = useState(0);
+  const { courses } = useAllCourses(locale);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -55,101 +64,231 @@ export default function CourseDetail() {
     );
   }
 
+  const paragraphs = paragraphsOf(course.description);
+  const otherCourses = courses.filter((item) => item.slug !== course.slug);
+
   return (
-    <article className="mx-auto max-w-[1280px] px-6 pt-8 lg:pt-12">
-      <Link to="/khoa-hoc" className="inline-flex items-center gap-2 text-sm font-semibold text-navy/70 hover:text-navy dark:text-white/70 dark:hover:text-white">
-        <span aria-hidden="true">←</span> {t("course.back")}
-      </Link>
-
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-        <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <CategoryPill category={course.category} />
-            {course.age_group && <span className="text-sm font-medium text-navy/60 dark:text-white/60">{t("courses.age", { age: course.age_group })}</span>}
-          </div>
-          <h1 className="mt-4 text-[clamp(24px,3.4vw,40px)] font-bold leading-tight">{course.title}</h1>
-          {course.summary && <p className="mt-5 text-lg leading-relaxed text-navy/75 dark:text-white/75">{course.summary}</p>}
-          {course.locale !== locale && (
-            <p className="mt-5 rounded-xl bg-lemon px-4 py-3 text-sm text-navy dark:bg-yellow/15 dark:text-yellow">{t("course.fallback")}</p>
-          )}
-        </div>
-        <div className="aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl">
-          <CourseCover course={course} />
-        </div>
-      </div>
-
-      <div className="mt-14 grid gap-10 lg:grid-cols-[2fr_1fr]">
-        <div className="space-y-10">
-          {course.description && (
-            <section>
-              <h2 className="text-xl font-bold">{t("course.about")}</h2>
-              <p className="mt-4 whitespace-pre-line leading-relaxed text-navy/80 dark:text-white/80">{course.description}</p>
-            </section>
-          )}
-
-          <section>
-            <h2 className="text-xl font-bold">{t("course.schedules")}</h2>
-            {schedules.length === 0 ? (
-              <p className="mt-4 rounded-2xl border border-dashed border-line px-6 py-8 text-navy/70 dark:border-white/15 dark:text-white/70">{t("course.noSchedules")}</p>
-            ) : (
-              <ul className="mt-4 space-y-3">
-                {schedules.map((schedule) => (
-                  <li key={schedule.id} className="grid gap-3 rounded-2xl border border-line bg-white p-5 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-6 dark:border-white/10 dark:bg-night-surface">
-                    <div className="rounded-xl bg-sky px-4 py-2 text-center text-navy dark:bg-white/10 dark:text-white">
-                      <div className="text-xs font-medium uppercase tracking-wide opacity-70">{t("course.startDate")}</div>
-                      <div className="font-display text-lg font-bold">{formatDate(schedule.start_date, locale)}</div>
-                    </div>
-                    <div>
-                      <div className="text-xs font-medium uppercase tracking-wide text-navy/50 dark:text-white/50">{t("course.time")}</div>
-                      <div className="font-medium">{schedule.schedule_text}</div>
-                    </div>
-                    <div className="sm:text-right">
-                      <div className="text-xs font-medium uppercase tracking-wide text-navy/50 dark:text-white/50">{t("course.fee")}</div>
-                      <div className="font-display text-lg font-bold">
-                        {schedule.tuition_fee ? formatMoney(schedule.tuition_fee, locale) : t("course.contactFee")}
-                      </div>
-                      <span className={`mt-1 inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${schedule.status === "open" ? "bg-mint text-navy" : "bg-navy/10 text-navy/70 dark:bg-white/10 dark:text-white/70"}`}>
-                        {t(`course.${schedule.status === "open" ? "open" : "closed"}`)}
-                      </span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        </div>
-
-        <ContactBox courseId={course.id} />
-      </div>
+    <article className="course-page">
+      <CourseHero course={course} />
+      <CourseIntro course={course} paragraphs={paragraphs} fallback={course.locale !== locale} />
+      <CourseGallery key={course.slug} photos={course.gallery} title={course.title} />
+      {schedules.length > 0 && <CourseSchedules schedules={schedules} />}
+      <CourseCta courseId={course.id} />
+      {otherCourses.length > 0 && <CourseCarousel courses={otherCourses} title={t("course.allCourses")} text="" />}
     </article>
   );
 }
 
-function ContactBox({ courseId }) {
-  const { t } = useTranslation();
-  const openLead = useLeadModal();
-  const { hotline, zalo_url: zaloUrl } = useSettings();
+function CourseHero({ course }) {
+  const image = course.banner_image || course.cover_image;
+  const centered = course.category === "chinese";
 
   return (
-    <aside className="h-fit rounded-3xl bg-navy p-8 text-white lg:sticky lg:top-28 dark:bg-night-surface">
-      <h2 className="text-xl font-bold !text-white">{t("course.ctaTitle")}</h2>
-      <p className="mt-3 text-white/80">{t("course.ctaText")}</p>
-      <div className="mt-6 flex flex-col gap-3">
-        <button type="button" className="btn" onClick={() => openLead(courseId)}>
-          {t("lead.cta")}
-        </button>
-        {hotline && (
-          <a href={telHref(hotline)} className="btn line !border-white !text-white">
-            <PhoneIcon />
-            {hotline}
-          </a>
-        )}
-        {zaloUrl && (
-          <a href={zaloUrl} target="_blank" rel="noreferrer" className="btn line !border-white/40 !text-white">
-            {t("course.zalo")}
-          </a>
-        )}
+    <section className={`course-hero ${centered ? "is-centered" : ""}`} style={image ? { backgroundImage: `url("${image}")` } : undefined}>
+      <div className="course-hero-inner">
+        <h1 className="course-hero-title">{course.title}</h1>
       </div>
-    </aside>
+    </section>
+  );
+}
+
+function CourseIntro({ course, paragraphs, fallback }) {
+  const { t } = useTranslation();
+  const image = course.intro_image || course.cover_image;
+  const side = paragraphs.slice(0, 2);
+  const rest = paragraphs.slice(2);
+
+  return (
+    <section className="course-intro">
+      <div className={`course-intro-grid ${image ? "" : "no-image"}`}>
+        {image && (
+          <div className="course-intro-photo">
+            <img src={image} alt={course.intro_title || course.title} loading="lazy" />
+          </div>
+        )}
+        <div className="course-intro-text">
+          <h2>{course.intro_title || course.title}</h2>
+          {fallback && <p className="course-fallback">{t("course.fallback")}</p>}
+          {side.length > 0 ? side.map((text) => <p key={text}>{text}</p>) : course.summary && <p>{course.summary}</p>}
+        </div>
+      </div>
+      {rest.length > 0 && (
+        <div className="course-intro-rest">
+          {rest.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function usePerView() {
+  const query = () => (window.matchMedia("(min-width: 1025px)").matches ? 3 : window.matchMedia("(min-width: 641px)").matches ? 2 : 1);
+  const [perView, setPerView] = useState(query);
+
+  useEffect(() => {
+    const onResize = () => setPerView(query());
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  return perView;
+}
+
+function CourseGallery({ photos, title }) {
+  const { t } = useTranslation();
+  const perView = usePerView();
+  const total = photos?.length || 0;
+  const loop = total > perView;
+  const slides = loop ? [...photos.slice(-perView), ...photos, ...photos.slice(0, perView)] : photos || [];
+  const [index, setIndex] = useState(loop ? perView : 0);
+  const [animate, setAnimate] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const reduced = useRef(typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  useEffect(() => {
+    setAnimate(false);
+    setIndex(loop ? perView : 0);
+  }, [perView, loop]);
+
+  useEffect(() => {
+    if (animate) return undefined;
+    const frame = requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
+    return () => cancelAnimationFrame(frame);
+  }, [animate]);
+
+  const go = useCallback(
+    (step) => {
+      if (!loop) return;
+      setAnimate(!reduced.current);
+      setIndex((value) => value + step);
+    },
+    [loop],
+  );
+
+  useEffect(() => {
+    if (!loop || reduced.current) return;
+    if (index >= total + perView) {
+      const timer = setTimeout(() => {
+        setAnimate(false);
+        setIndex(index - total);
+      }, 520);
+      return () => clearTimeout(timer);
+    }
+    if (index < perView) {
+      const timer = setTimeout(() => {
+        setAnimate(false);
+        setIndex(index + total);
+      }, 520);
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [index, loop, total, perView]);
+
+  useEffect(() => {
+    if (!loop || !reduced.current) return;
+    if (index >= total + perView) setIndex(index - total);
+    if (index < perView) setIndex(index + total);
+  }, [index, loop, total, perView]);
+
+  useEffect(() => {
+    if (!loop || paused || reduced.current) return undefined;
+    const timer = setInterval(() => go(1), AUTOPLAY);
+    return () => clearInterval(timer);
+  }, [loop, paused, go]);
+
+  if (total === 0) return null;
+
+  return (
+    <section
+      className="course-gallery"
+      aria-roledescription="carousel"
+      aria-label={t("course.gallery", { title })}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      style={{ "--per-view": perView }}
+    >
+      <div className="course-gallery-viewport">
+        <ul
+          className="course-gallery-track"
+          style={{ transform: `translateX(calc(${-index} * (100% + var(--gap)) / var(--per-view)))`, transition: animate ? "transform 500ms ease" : "none" }}
+        >
+          {slides.map((photo, slideIndex) => (
+            <li key={`${photo}-${slideIndex}`} className="course-gallery-slide">
+              <img src={photo} alt={t("course.photo", { title, n: ((slideIndex - (loop ? perView : 0) + total) % total) + 1 })} loading="lazy" />
+            </li>
+          ))}
+        </ul>
+      </div>
+      {loop && (
+        <>
+          <button type="button" className="course-gallery-nav prev" onClick={() => go(-1)} aria-label={t("home.prev")}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <button type="button" className="course-gallery-nav next" onClick={() => go(1)} aria-label={t("home.next")}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </>
+      )}
+    </section>
+  );
+}
+
+function CourseSchedules({ schedules }) {
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language;
+
+  return (
+    <section className="course-schedules">
+      <h2>{t("course.schedules")}</h2>
+      <ul>
+        {schedules.map((schedule) => (
+          <li key={schedule.id}>
+            <div className="course-schedule-date">
+              <span>{t("course.startDate")}</span>
+              <strong>{formatDate(schedule.start_date, locale)}</strong>
+            </div>
+            <div>
+              <span>{t("course.time")}</span>
+              <strong>{schedule.schedule_text}</strong>
+            </div>
+            <div className="course-schedule-fee">
+              <span>{t("course.fee")}</span>
+              <strong>{schedule.tuition_fee ? formatMoney(schedule.tuition_fee, locale) : t("course.contactFee")}</strong>
+              <em className={schedule.status === "open" ? "is-open" : undefined}>{t(`course.${schedule.status === "open" ? "open" : "closed"}`)}</em>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function CourseCta({ courseId }) {
+  const { t } = useTranslation();
+  const openLead = useLeadModal();
+  const section = useRef(null);
+
+  useReveal(section);
+
+  return (
+    <section ref={section} className="course-cta">
+      <div data-reveal="fade">
+        <h2>
+          {t("course.missLine")}
+          <strong>ASTRA</strong>
+        </h2>
+        <button type="button" className="course-cta-btn" onClick={() => openLead(courseId)}>
+          {t("course.consultNow")}
+        </button>
+      </div>
+    </section>
   );
 }

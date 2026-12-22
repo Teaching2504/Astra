@@ -85,7 +85,12 @@
     "ctaTitle": "Cần tư vấn lộ trình?",
     "ctaText": "Gọi hotline hoặc nhắn Zalo để được tư vấn miễn phí và xếp lớp phù hợp.",
     "zalo": "Nhắn Zalo",
-    "notFound": "Không tìm thấy khóa học này."
+    "notFound": "Không tìm thấy khóa học này.",
+    "allCourses": "Các khoá học",
+    "missLine": "Đừng bỏ lỡ điều thú vị từ",
+    "consultNow": "Tư vấn ngay",
+    "gallery": "Ảnh lớp học {{title}}",
+    "photo": "{{title}} – ảnh lớp học {{n}}"
   },
   "footer": {
     "contact": "Liên hệ",

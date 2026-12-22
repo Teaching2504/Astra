@@ -85,7 +85,12 @@
     "ctaTitle": "Need advice on a learning path?",
     "ctaText": "Call our hotline or message us on Zalo for free advice and class placement.",
     "zalo": "Message on Zalo",
-    "notFound": "This course could not be found."
+    "notFound": "This course could not be found.",
+    "allCourses": "Courses",
+    "missLine": "Don’t Miss the Thrills from",
+    "consultNow": "Consult now",
+    "gallery": "{{title}} class photos",
+    "photo": "{{title}} – class photo {{n}}"
   },
   "footer": {
     "contact": "Contact",

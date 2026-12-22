@@ -85,7 +85,12 @@
     "ctaTitle": "需要学习规划建议？",
     "ctaText": "拨打热线或通过 Zalo 留言，获取免费咨询和分班建议。",
     "zalo": "Zalo 留言",
-    "notFound": "未找到该课程。"
+    "notFound": "未找到该课程。",
+    "allCourses": "课程",
+    "missLine": "精彩内容不容错过，尽在",
+    "consultNow": "立即咨询",
+    "gallery": "{{title}} 课堂照片",
+    "photo": "{{title}} – 课堂照片 {{n}}"
   },
   "footer": {
     "contact": "联系方式",
