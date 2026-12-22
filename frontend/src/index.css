@@ -4068,15 +4068,19 @@ a.astra-scene-line {
   50% { rotate: -22deg; }
 }
 
-.ab-bus {
+.ab-arrive {
   opacity: var(--bus, 0);
 }
 
-.ab-bus-left {
+.ab-arrive-left {
   transform: translateX(calc((1 - var(--bus-in, 0)) * -320px));
 }
 
-.ab-bus-right {
+.ab-arrive-left.ab-arrive-far {
+  transform: translateX(calc((1 - var(--bus-in, 0)) * -440px));
+}
+
+.ab-arrive-right {
   transform: translateX(calc((1 - var(--bus-in, 0)) * 320px));
 }
 

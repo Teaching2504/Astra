@@ -222,6 +222,35 @@ function Classes() {
   );
 }
 
+function ParentBike({ className, x, body, shirt, helmet, kidShirt, kidHelmet }) {
+  return (
+    <g className={className}>
+      <g transform={`translate(${x} 562)`}>
+        <circle cx="13" cy="-9" r="9" fill="#1f2440" />
+        <circle cx="60" cy="-9" r="9" fill="#1f2440" />
+        <circle cx="13" cy="-9" r="3.5" fill="#c9cede" />
+        <circle cx="60" cy="-9" r="3.5" fill="#c9cede" />
+        <path d="M14 -40l-4 22" stroke={kidShirt} strokeWidth="5" strokeLinecap="round" />
+        <path d="M11 -38v-14" stroke={kidShirt} strokeWidth="9" strokeLinecap="round" />
+        <path d="M14 -48l14 4" stroke={kidShirt} strokeWidth="3.5" strokeLinecap="round" />
+        <circle cx="12" cy="-59" r="6.5" fill={kidHelmet} />
+        <path d="M14 -61h5v4h-4z" fill="#1f2440" opacity="0.6" />
+        <path d="M2 -14q0-20 20-20h20q7 0 7 8v12H8z" fill={body} />
+        <rect x="12" y="-40" width="30" height="6" rx="3" fill="#3a2d2a" />
+        <rect x="30" y="-18" width="24" height="5" rx="2" fill="#3a3f5c" />
+        <path d="M50 -14l6-34h7l-3 34z" fill={body} />
+        <path d="M54 -48l12-3" stroke="#1f2440" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="64" cy="-41" r="3" fill="#fff3b0" />
+        <path d="M28 -38l18 4 2 15" fill="none" stroke="#2f3a66" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M28 -38l3 -23" stroke={shirt} strokeWidth="12" strokeLinecap="round" />
+        <path d="M33 -57l22 9" stroke={shirt} strokeWidth="4.5" strokeLinecap="round" />
+        <circle cx="32" cy="-71" r="8" fill={helmet} />
+        <path d="M34 -74h7v6h-6z" fill="#1f2440" opacity="0.6" />
+      </g>
+    </g>
+  );
+}
+
 function ShuttleBus({ className, x, flip = false }) {
   return (
     <g className={className}>
@@ -443,8 +472,9 @@ export default function AstraBuilding({ title }) {
         <Lamp x={960} />
 
         <Frames />
-        <ShuttleBus className="ab-bus ab-bus-left" x={-12} />
-        <ShuttleBus className="ab-bus ab-bus-right" x={1212} flip />
+        <ParentBike className="ab-arrive ab-arrive-left ab-arrive-far" x={6} body="#e94b5a" shirt="#5aa9e6" helmet="#ffca00" kidShirt="#43b96a" kidHelmet="#f78fb3" />
+        <ParentBike className="ab-arrive ab-arrive-left" x={84} body="#4fc3a1" shirt="#f4a261" helmet="#ffffff" kidShirt="#ffffff" kidHelmet="#7aa7e8" />
+        <ShuttleBus className="ab-arrive ab-arrive-right" x={1212} flip />
         <Car className="ab-car ab-car-a" body="#ffffff" />
         <Car className="ab-car ab-car-b" body="#2f5fd0" />
       </g>
