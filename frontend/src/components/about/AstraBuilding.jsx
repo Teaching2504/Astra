@@ -194,30 +194,70 @@ function Teacher({ x, base, s = 1, facing = 1 }) {
   );
 }
 
+const CLASSROOMS = [
+  { x: 244, y: 258, w: 54, h: 52, s: 0.9, panes: ["s", "g"] },
+  { x: 424, y: 258, w: 54, h: 52, s: 0.9, panes: ["t", "g"] },
+  { x: 604, y: 258, w: 54, h: 52, s: 0.9, panes: ["g", "s"] },
+  { x: 334, y: 334, w: 54, h: 44, s: 0.78, panes: ["s", "g"] },
+  { x: 514, y: 334, w: 54, h: 44, s: 0.78, panes: ["t", "s"] },
+  { x: 514, y: 168, w: 54, h: 64, s: 0.85, arch: true, panes: [null, "g"] },
+  { x: 760, y: 226, w: 60, h: 50, s: 0.85, panes: ["s", "T"] },
+  { x: 904, y: 258, w: 34, h: 52, s: 0.85, single: true, panes: ["g"] },
+  { x: 962, y: 334, w: 34, h: 44, s: 0.75, single: true, panes: ["s"] },
+  { x: 238, y: 408, w: 66, h: 102, s: 1.45, single: true, panes: ["t", "g"] },
+  { x: 418, y: 408, w: 66, h: 102, s: 1.3, single: true, panes: ["s", "g"] },
+  { x: 598, y: 408, w: 66, h: 102, s: 1.3, single: true, panes: ["g", "s"] },
+];
+
+function panesOf(room) {
+  const inset = 1.5;
+  if (room.single) {
+    const width = (room.w - inset * 2) / room.panes.length;
+    return room.panes.map((kind, index) => ({ kind, left: room.x + inset + index * width, width }));
+  }
+  const half = room.w / 2;
+  return [
+    { kind: room.panes[0], left: room.x + inset, width: half - inset - 1.5 },
+    { kind: room.panes[1], left: room.x + half + 1.5, width: half - inset - 1.5 },
+  ];
+}
+
+function Seat({ cx, base, s, tail }) {
+  const deskTop = base - 10 * s;
+  const half = 12 * s;
+  return (
+    <g>
+      <Student x={cx} base={deskTop} s={s} tail={tail} />
+      <rect x={cx - half} y={deskTop} width={half * 2} height={2.6 * s} rx={0.8 * s} />
+      <rect x={cx - half + 1.5 * s} y={deskTop} width={1.8 * s} height={10 * s} />
+      <rect x={cx + half - 3.3 * s} y={deskTop} width={1.8 * s} height={10 * s} />
+    </g>
+  );
+}
+
 function Classes() {
   return (
     <g className="ab-shadows" aria-hidden="true">
-      <Student x={258} base={310} s={0.95} />
-      <Student x={284} base={310} s={0.95} tail />
-      <Teacher x={439} base={310} s={1.05} />
-      <Student x={466} base={310} s={0.95} tail />
-      <Student x={618} base={310} s={0.95} tail />
-      <Student x={644} base={310} s={0.95} />
-      <Student x={348} base={378} s={0.85} />
-      <Student x={374} base={378} s={0.85} tail />
-      <Teacher x={528} base={378} s={0.95} />
-      <Student x={556} base={378} s={0.85} />
-      <Teacher x={246} base={508} s={1.9} />
-      <Student x={278} base={508} s={1.45} tail />
-      <Student x={294} base={508} s={1.3} />
-      <Student x={434} base={508} s={1.5} />
-      <Student x={464} base={508} s={1.5} tail />
-      <Student x={630} base={508} s={1.5} />
-      <Student x={921} base={310} s={0.9} tail />
-      <Student x={979} base={378} s={0.8} />
-      <Student x={776} base={276} s={0.9} />
-      <Teacher x={804} base={276} s={1} facing={-1} />
-      <Student x={541} base={232} s={0.9} tail />
+      {CLASSROOMS.map((room) => {
+        const base = room.y + room.h - 1.5;
+        return panesOf(room).map((pane, index) => {
+          if (!pane.kind) return null;
+          const id = `ab-pane-${room.x}-${room.y}-${index}`;
+          const cx = pane.left + pane.width / 2;
+          return (
+            <g key={id}>
+              <clipPath id={id}>
+                <rect x={pane.left} y={room.arch ? room.y + 30 : room.y + 1.5} width={pane.width} height={room.arch ? room.h - 31.5 : room.h - 3} />
+              </clipPath>
+              <g clipPath={`url(#${id})`}>
+                {pane.kind === "t" && <Teacher x={pane.left + 7 * room.s} base={base} s={room.s} />}
+                {pane.kind === "T" && <Teacher x={pane.left + pane.width - 7 * room.s} base={base} s={room.s} facing={-1} />}
+                {(pane.kind === "s" || pane.kind === "g") && <Seat cx={cx} base={base} s={room.s} tail={pane.kind === "g"} />}
+              </g>
+            </g>
+          );
+        });
+      })}
     </g>
   );
 }
