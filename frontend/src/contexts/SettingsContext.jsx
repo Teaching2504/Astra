@@ -8,10 +8,22 @@ export function SettingsProvider({ children }) {
 
   useEffect(() => {
     const controller = new AbortController();
-    Apis.get(endpoints.settings, { signal: controller.signal })
-      .then((res) => setSettings(res.data))
-      .catch(() => {});
-    return () => controller.abort();
+    let timer;
+
+    const load = (attempt) => {
+      Apis.get(endpoints.settings, { signal: controller.signal })
+        .then((res) => setSettings(res.data))
+        .catch(() => {
+          if (controller.signal.aborted) return;
+          timer = setTimeout(() => load(attempt + 1), Math.min(2000 * 2 ** attempt, 30000));
+        });
+    };
+
+    load(0);
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
   }, []);
 
   return <SettingsContext.Provider value={settings}>{children}</SettingsContext.Provider>;
