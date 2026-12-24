@@ -15,7 +15,7 @@ bundle config set --local without "development test"
 bundle install
 npm ci
 npm run build:css
-bin/rails assets:precompile
+SKIP_CSS_BUILD=1 bin/rails assets:precompile
 bin/rails db:prepare
 
 cd "$APP/frontend"

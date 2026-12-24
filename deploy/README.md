@@ -44,7 +44,7 @@ ssh -p 24700 root@IP_MAY_CHU
 Trên máy chủ:
 
 ```bash
-apt update && apt upgrade -y
+apt update && apt upgrade --with-new-pkgs -y
 adduser --disabled-password --gecos "" astra
 fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
 echo '/swapfile none swap sw 0 0' >> /etc/fstab
@@ -62,6 +62,7 @@ apt install -y git curl rsync ufw build-essential libssl-dev libyaml-dev zlib1g-
 curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
 apt install -y nodejs
 ufw allow 24700/tcp && ufw allow 'Nginx Full' && ufw --force enable
+systemctl enable ufw
 ```
 
 ## Bước 4. Tạo database
