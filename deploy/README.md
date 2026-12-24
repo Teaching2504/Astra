@@ -38,29 +38,30 @@ Nếu đã có bản ghi `astra` trỏ về hosting cũ (`103.75.184.20`) thì s
 Trên máy Windows, mở PowerShell:
 
 ```bash
-ssh root@IP_MAY_CHU
+ssh -p 24700 root@IP_MAY_CHU
 ```
 
 Trên máy chủ:
 
 ```bash
 apt update && apt upgrade -y
-adduser astra
-usermod -aG sudo astra
-ufw allow OpenSSH && ufw allow 'Nginx Full' && ufw --force enable
+adduser --disabled-password --gecos "" astra
 fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
 echo '/swapfile none swap sw 0 0' >> /etc/fstab
 ```
+
+iNET đặt SSH ở cổng `24700`, không phải 22: phải mở đúng cổng này trước khi bật tường lửa, nếu không sẽ bị khóa khỏi máy chủ. Vì vậy lệnh `ufw` phải chạy sau khi cài Nginx (bước 3).
 
 Swap 2 GB giúp máy 2 GB RAM không bị treo lúc cài đặt và build.
 
 ## Bước 3. Cài phần mềm
 
 ```bash
-apt install -y git curl build-essential libssl-dev libyaml-dev zlib1g-dev libffi-dev \
+apt install -y git curl rsync ufw build-essential libssl-dev libyaml-dev zlib1g-dev libffi-dev \
   libreadline-dev libgmp-dev libvips mysql-server libmysqlclient-dev nginx certbot python3-certbot-nginx
 curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
 apt install -y nodejs
+ufw allow 24700/tcp && ufw allow 'Nginx Full' && ufw --force enable
 ```
 
 ## Bước 4. Tạo database
@@ -105,7 +106,7 @@ cd ~
 git clone https://github.com/Teaching2504/Astra.git
 cp ~/Astra/deploy/astra.env.example ~/astra.env
 chmod 600 ~/astra.env
-cd ~/Astra/backend && bundle exec rails secret
+openssl rand -hex 64
 ```
 
 Nếu repo để chế độ riêng tư (private), GitHub sẽ hỏi đăng nhập: dùng tên tài khoản và một **Personal access token** thay cho mật khẩu.
@@ -129,7 +130,7 @@ Lưu bằng `Ctrl+O`, Enter, thoát bằng `Ctrl+X`.
 Quay lại root (`exit`), rồi:
 
 ```bash
-echo 'astra ALL=(root) NOPASSWD: /usr/bin/rsync, /usr/bin/systemctl restart astra' > /etc/sudoers.d/astra
+echo 'astra ALL=(root) NOPASSWD: /usr/bin/rsync -a --delete dist/ /var/www/astra/, /usr/bin/systemctl restart astra' > /etc/sudoers.d/astra
 chmod 440 /etc/sudoers.d/astra
 mkdir -p /var/www/astra
 cp /home/astra/Astra/deploy/astra.service /etc/systemd/system/astra.service
@@ -190,7 +191,8 @@ Bản sao lưu nằm ở `/home/astra/backups`, tự xóa bản cũ hơn 7 ngày
 Sau khi push code lên GitHub:
 
 ```bash
-ssh astra@IP_MAY_CHU
+ssh -p 24700 root@IP_MAY_CHU
+su - astra
 bash ~/Astra/deploy/update.sh
 ```
 
