@@ -6,6 +6,13 @@ const FB_LOCALES = { vi: "vi_VN", en: "en_US", "zh-Hans": "zh_CN" };
 const MIN_WIDTH = 180;
 const MAX_WIDTH = 500;
 
+const cardHeight = (width) => {
+  if (width >= 325) return 336;
+  if (width >= 275) return 360;
+  if (width >= 230) return 384;
+  return 505;
+};
+
 export default function FacebookPage({ className = "" }) {
   const { t, i18n } = useTranslation();
   const { facebook_url: pageUrl } = useSettings();
@@ -25,7 +32,7 @@ export default function FacebookPage({ className = "" }) {
 
   if (!pageUrl) return null;
 
-  const height = width < 400 ? 340 : 312;
+  const height = cardHeight(width);
 
   const params = new URLSearchParams({
     href: pageUrl,
