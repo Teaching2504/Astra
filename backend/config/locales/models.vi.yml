@@ -1,4 +1,9 @@
 vi:
+  languages:
+    vi: "Tiếng Việt"
+    en: "Tiếng Anh"
+    zh-Hans: "Tiếng Trung (Giản thể)"
+    zh-Hant: "Tiếng Trung (Phồn thể)"
   devise:
     failure:
       unauthenticated: "Vui lòng đăng nhập để tiếp tục."
@@ -59,6 +64,7 @@ vi:
         password: "Mật khẩu"
         password_confirmation: "Nhập lại mật khẩu"
       course:
+        translation_mode: "Cách nhập bản dịch"
         slug: "Đường dẫn (slug)"
         category: "Nhóm"
         age_group: "Độ tuổi"
@@ -103,6 +109,7 @@ vi:
         open: "Đang nhận ghi danh"
         closed: "Đã đóng"
       post:
+        translation_mode: "Cách nhập bản dịch"
         slug: "Đường dẫn (slug)"
         post_type: "Loại bài"
         status: "Trạng thái"

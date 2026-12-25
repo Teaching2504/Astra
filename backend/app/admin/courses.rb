@@ -5,7 +5,7 @@ ActiveAdmin.register Course do
 
   menu priority: 3
 
-  permit_params :slug, :category, :age_group, :status, :position, :cover_image, :cover_photo, :remove_cover_photo,
+  permit_params :translation_mode, :slug, :category, :age_group, :status, :position, :cover_image, :cover_photo, :remove_cover_photo,
                 :banner_photo, :remove_banner_photo, :intro_photo, :remove_intro_photo, :remove_gallery_photos,
                 gallery_photos: [],
                 translations_attributes: %i[id locale title summary intro_title description _destroy],
@@ -34,10 +34,6 @@ ActiveAdmin.register Course do
   end
 
   controller do
-    def build_new_resource
-      super.tap { |course| course.translations.build(locale: Course::DEFAULT_LOCALE) if action_name == "new" }
-    end
-
     def create
       drop_blank_gallery
       super
@@ -107,9 +103,9 @@ ActiveAdmin.register Course do
 
     panel "Nội dung theo ngôn ngữ" do
       missing = ContentTranslator.missing_locales(resource)
-      para "Còn thiếu nội dung: #{missing.join(', ')}. #{AzureTranslator.configured? ? 'Nếu vừa lưu, hãy tải lại trang sau khoảng một phút.' : 'Hãy bấm Sửa để nhập bản dịch.'}" if missing.any?
+      para "Còn thiếu nội dung: #{admin_locale_names(missing)}. Hãy bấm Sửa để tự nhập hoặc nhờ AI dịch." if missing.any?
       table_for resource.translations.reorder(:locale) do
-        column :locale
+        column(:locale) { |translation| admin_locale_names([ translation.locale ]) }
         column :title
         column :summary
         column :intro_title
@@ -151,9 +147,8 @@ ActiveAdmin.register Course do
       f.input :remove_gallery_photos, as: :boolean if f.object.gallery_photos.attached?
     end
 
-    f.has_many :translations, heading: "Nội dung theo ngôn ngữ (bắt buộc có tiếng Việt)", allow_destroy: true, new_record: "Thêm ngôn ngữ" do |t|
-      t.input :locale, as: :select, collection: Course::LOCALES, include_blank: false
-      t.input :title
+    admin_translation_inputs(f) do |t|
+      t.input :title, required: t.object.locale == Course::DEFAULT_LOCALE
       t.input :summary, input_html: { rows: 3 }
       t.input :intro_title, hint: "Ví dụ: Chương Trình Joy English. Để trống sẽ dùng tên khóa học"
       t.input :description, input_html: { rows: 10 }, hint: "Mỗi đoạn cách nhau một dòng trống. 2 đoạn đầu hiện cạnh ảnh giới thiệu"

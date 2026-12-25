@@ -170,7 +170,7 @@ Mở `backend/.env` và điền:
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Tài khoản quản trị được tạo khi chạy `db:seed` (mật khẩu 12–128 ký tự) | `admin@example.com` |
 | `FRONTEND_URL` | Địa chỉ nút "Về trang chủ website" ở trang đăng nhập admin | `http://localhost:5173` |
 | `ANTHROPIC_API_KEY` | Khóa API Claude cho chatbot (tạo ở Claude Console). Để trống thì chatbot tự trả lời theo dữ liệu (không dùng AI) | `sk-ant-...` |
-| `AZURE_TRANSLATOR_KEY`, `AZURE_TRANSLATOR_REGION` | Khóa và vùng của Azure AI Translator (gói F0 miễn phí). Có khóa thì lưu khóa học, bài viết ở `/admin` sẽ tự dịch sang tiếng Anh, giản thể, phồn thể. Để trống thì nhập bản dịch bằng tay | `southeastasia` |
+| `GEMINI_API_KEY` | Khóa Google Gemini, tạo miễn phí ở https://aistudio.google.com/apikey (đổi model bằng `GEMINI_MODEL` nếu cần). Có khóa thì khi soạn khóa học, bài viết ở `/admin` có thể chọn "nhờ AI dịch" sang tiếng Anh, giản thể, phồn thể; hết lượt miễn phí thì trang báo và chuyển sang tự nhập. Để trống thì chỉ tự nhập được | (để trống) |
 
 Ví dụ một file `backend/.env` hoàn chỉnh (giá trị chỉ để minh họa, hãy thay bằng thông tin của máy bạn và **không** đưa file này lên Git):
 

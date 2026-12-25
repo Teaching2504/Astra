@@ -5,7 +5,7 @@ ActiveAdmin.register Post do
 
   menu priority: 4
 
-  permit_params :slug, :post_type, :status, :published_at, :apply_url, :cover_image, :cover_photo, :remove_cover_photo,
+  permit_params :translation_mode, :slug, :post_type, :status, :published_at, :apply_url, :cover_image, :cover_photo, :remove_cover_photo,
                 translations_attributes: %i[id locale title excerpt body _destroy]
 
   config.sort_order = "published_at_desc"
@@ -29,12 +29,6 @@ ActiveAdmin.register Post do
 
   action_item :hide, only: :show, if: proc { !resource.hidden? } do
     link_to "Ẩn bài viết", hide_admin_post_path(resource), method: :put, data: { confirm: "Ẩn bài viết này khỏi website?" }
-  end
-
-  controller do
-    def build_new_resource
-      super.tap { |post| post.translations.build(locale: Post::DEFAULT_LOCALE) if action_name == "new" }
-    end
   end
 
   index do
@@ -78,9 +72,9 @@ ActiveAdmin.register Post do
 
     panel "Nội dung theo ngôn ngữ" do
       missing = ContentTranslator.missing_locales(resource)
-      para "Còn thiếu nội dung: #{missing.join(', ')}. #{AzureTranslator.configured? ? 'Nếu vừa lưu, hãy tải lại trang sau khoảng một phút.' : 'Hãy bấm Sửa để nhập bản dịch.'}" if missing.any?
+      para "Còn thiếu nội dung: #{admin_locale_names(missing)}. Hãy bấm Sửa để tự nhập hoặc nhờ AI dịch." if missing.any?
       table_for resource.translations.reorder(:locale) do
-        column :locale
+        column(:locale) { |translation| admin_locale_names([ translation.locale ]) }
         column :title
         column :excerpt
         column(:body) { |translation| strip_tags(translation.body.to_s).squish.truncate(300) }
@@ -104,9 +98,8 @@ ActiveAdmin.register Post do
       f.input :cover_image, hint: "Không bắt buộc: dán URL ảnh nếu không tải ảnh lên"
     end
 
-    f.has_many :translations, heading: "Nội dung theo ngôn ngữ (bắt buộc có tiếng Việt)", allow_destroy: true, new_record: "Thêm ngôn ngữ" do |t|
-      t.input :locale, as: :select, collection: Post::LOCALES, include_blank: false
-      t.input :title
+    admin_translation_inputs(f) do |t|
+      t.input :title, required: t.object.locale == Post::DEFAULT_LOCALE
       t.input :excerpt, input_html: { rows: 3 }
       t.input :body, input_html: { rows: 12, data: { rich_editor: true } }
     end

@@ -1,35 +1,56 @@
 require "test_helper"
 
-class AzureTranslatorTest < ActiveSupport::TestCase
+class GeminiTranslatorTest < ActiveSupport::TestCase
   setup do
-    @key = ENV["AZURE_TRANSLATOR_KEY"]
-    ENV["AZURE_TRANSLATOR_KEY"] = "test-key"
+    @key = ENV["GEMINI_API_KEY"]
+    ENV["GEMINI_API_KEY"] = "test-key"
   end
 
-  teardown { ENV["AZURE_TRANSLATOR_KEY"] = @key }
+  teardown { ENV["GEMINI_API_KEY"] = @key }
 
-  test "sends the texts and returns them in order" do
+  test "sends the texts as JSON and returns them by field" do
     sent = nil
-    response = [ { translations: [ { text: "課程", to: "zh-Hant" } ] }, { translations: [ { text: "活動", to: "zh-Hant" } ] } ].to_json
-    translator = translator_with { |uri, body| sent = [ uri, body ]; response }
+    texts = { "title" => "Khóa học", "body" => '<p><a href="/a?b=1&amp;c=2">Xem</a></p>' }
+    answer = { "title" => "課程", "body" => '<p><a href="/a?b=1&amp;c=2">查看</a></p>' }
+    translator = translator_with { |body| sent = JSON.parse(body); reply(answer.to_json) }
 
-    assert_equal %w[課程 活動], translator.translate([ "Khóa học", "Hoạt động" ], to: "zh-Hant", html: true)
-    assert_equal({ "api-version" => "3.0", "from" => "vi", "to" => "zh-Hant", "textType" => "html" }, URI.decode_www_form(sent.first.query).to_h)
-    assert_equal [ { "Text" => "Khóa học" }, { "Text" => "Hoạt động" } ], JSON.parse(sent.last)
+    assert_equal answer, translator.translate(texts, to: "zh-Hant")
+    assert_equal texts, JSON.parse(sent.dig("contents", 0, "parts", 0, "text"))
+    assert_includes sent.dig("systemInstruction", "parts", 0, "text"), "Traditional Chinese"
+    assert_equal %w[title body], sent.dig("generationConfig", "responseJsonSchema", "required")
   end
 
-  test "rejects unexpected answers, long texts and a missing key" do
-    assert_raises(AzureTranslator::Error) { translator_with { "{}" }.translate([ "a" ], to: "en") }
-    assert_raises(AzureTranslator::Error) { translator_with { "[]" }.translate([ "a" ], to: "en") }
-    assert_raises(AzureTranslator::Error) { AzureTranslator.new.translate([ "a" * 50_001 ], to: "en") }
+  test "rejects incomplete, cut off or altered answers" do
+    text = { "title" => '<img src="/a.png">' }
+    [ "{}", reply("{}"), reply("not json"), reply({ title: "" }.to_json), reply({ title: '<img src="/b.png">' }.to_json),
+      reply({ title: '<img src="/a.png">' }.to_json, finish: "MAX_TOKENS"), { promptFeedback: { blockReason: "SAFETY" } }.to_json ].each do |body|
+      assert_raises(GeminiTranslator::Error, body) { translator_with { body }.translate(text, to: "en") }
+    end
+  end
 
-    ENV["AZURE_TRANSLATOR_KEY"] = ""
-    assert_raises(AzureTranslator::Error) { AzureTranslator.new.translate([ "a" ], to: "en") }
+  test "rejects long texts and a missing key" do
+    assert_raises(GeminiTranslator::Error) { GeminiTranslator.new.translate({ "title" => "a" * 50_001 }, to: "en") }
+    ENV["GEMINI_API_KEY"] = ""
+    assert_raises(GeminiTranslator::Error) { GeminiTranslator.new.translate({ "title" => "a" }, to: "en") }
+  end
+
+  test "tells an exhausted quota apart from other errors" do
+    {
+      [ 429, "GenerateRequestsPerDayPerProjectPerModel-FreeTier" ] => GeminiTranslator::QuotaExceeded,
+      [ 429, "" ] => GeminiTranslator::QuotaExceeded,
+      [ 429, "GenerateRequestsPerMinutePerProjectPerModel-FreeTier" ] => GeminiTranslator::TemporaryError,
+      [ 503, "" ] => GeminiTranslator::TemporaryError,
+      [ 400, "" ] => GeminiTranslator::Error
+    }.each { |arguments, type| assert_instance_of type, GeminiTranslator.new.send(:error_for, *arguments) }
   end
 
   private
 
+  def reply(text, finish: "STOP")
+    { candidates: [ { finishReason: finish, content: { parts: [ { text: "thinking", thought: true }, { text: text } ] } } ] }.to_json
+  end
+
   def translator_with(&answer)
-    AzureTranslator.new.tap { |translator| translator.define_singleton_method(:deliver) { |uri, body| answer.call(uri, body) } }
+    GeminiTranslator.new.tap { |translator| translator.define_singleton_method(:deliver) { |body| answer.call(body) } }
   end
 end

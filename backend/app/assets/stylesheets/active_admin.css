@@ -3,8 +3,8 @@
 @config "../../../tailwind-active_admin.config.mjs";
 
 @theme {
-  --font-sans: "Unbounded", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Unbounded", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Unbounded", "Noto Sans SC", "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", "Noto Sans SC", "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
 
   --color-blue-50: #f0f3fb;
   --color-blue-100: #dfe5f7;
@@ -751,4 +751,102 @@ html.dark .ck-content :is(h2, h3, h4) {
 
 html.dark .ck-content blockquote {
   background: rgb(255 202 0 / 0.08);
+}
+
+.translation-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.translation-tabs[hidden], .translation-panel[hidden] {
+  display: none;
+}
+
+.translation-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--color-astra-line);
+  border-radius: 0.6rem;
+  background-color: var(--color-white);
+  color: var(--color-astra-navy);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.translation-tab:hover {
+  background-color: var(--color-astra-sky);
+}
+
+.translation-tab:focus-visible {
+  outline: 3px solid rgb(255 202 0 / 0.6);
+  outline-offset: 2px;
+}
+
+.translation-tab[aria-selected=true] {
+  background-color: var(--color-astra-navy);
+  border-color: var(--color-astra-navy);
+  color: var(--color-white);
+}
+
+.translation-tab-note {
+  border-radius: 9999px;
+  padding: 0.1rem 0.5rem;
+  background-color: var(--color-astra-lemon);
+  color: #6b5200;
+  font-size: 0.6875rem;
+}
+
+html.dark .translation-tab {
+  background-color: var(--color-astra-surface);
+  border-color: var(--color-astra-line-dark);
+  color: var(--color-gray-200);
+}
+
+html.dark .translation-tab:hover {
+  background-color: var(--color-gray-800);
+}
+
+html.dark .translation-tab[aria-selected=true] {
+  background-color: var(--color-astra-yellow);
+  border-color: var(--color-astra-yellow);
+  color: var(--color-astra-navy);
+}
+
+.formtastic fieldset.inputs {
+  min-width: 0;
+}
+
+.formtastic input[type=file] {
+  max-width: 100%;
+}
+
+.formtastic .translation-panel > legend {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-astra-navy);
+}
+
+html.dark .formtastic .translation-panel > legend {
+  color: var(--color-white);
+}
+
+html.dark .formtastic input[type=radio]:checked {
+  background-color: var(--color-astra-navy);
+  border-color: var(--color-astra-yellow);
+  box-shadow: 0 0 0 2px var(--color-astra-yellow);
+}
+
+.formtastic input[type=radio]:disabled, .formtastic label:has(input[type=radio]:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+html.dark .ck.ck-editor__main > .ck-editor__editable.ck-editor__editable_inline {
+  background-color: #0f1a4d;
 }

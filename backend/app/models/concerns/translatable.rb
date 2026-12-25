@@ -1,7 +1,11 @@
 module Translatable
   extend ActiveSupport::Concern
 
+  TRANSLATION_MODES = %w[manual ai].freeze
+
   included do
+    attribute :translation_mode, :string
+
     has_many :translations, class_name: "#{name}Translation", inverse_of: name.underscore.to_sym, dependent: :destroy
     accepts_nested_attributes_for :translations, allow_destroy: true
 
@@ -20,6 +24,11 @@ module Translatable
 
   def display_name
     translation_for(self.class::DEFAULT_LOCALE)&.title || slug
+  end
+
+  def form_translations
+    by_locale = translations.index_by(&:locale)
+    self.class::LOCALES.map { |locale| by_locale[locale] || translations.build(locale: locale) }
   end
 
   def translation_for(locale)

@@ -123,7 +123,7 @@ nano ~/astra.env
 - `DB_PASSWORD` = `MAT_KHAU_DB` ở bước 4
 - `ADMIN_EMAIL`, `ADMIN_PASSWORD` = tài khoản đăng nhập `/admin`
 - `ANTHROPIC_API_KEY` = khóa chatbot (để trống thì chatbot trả lời theo dữ liệu có sẵn)
-- `AZURE_TRANSLATOR_KEY`, `AZURE_TRANSLATOR_REGION` = khóa và vùng của Azure AI Translator để tự dịch bài viết, khóa học (để trống thì nhập bản dịch bằng tay)
+- `GEMINI_API_KEY` = khóa Google Gemini (tạo ở https://aistudio.google.com/apikey) để bật lựa chọn "nhờ AI dịch" cho bài viết, khóa học (để trống thì chỉ tự nhập được)
 
 Lưu bằng `Ctrl+O`, Enter, thoát bằng `Ctrl+X`.
 
