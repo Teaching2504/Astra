@@ -81,7 +81,7 @@ export default function LanguageSwitcher({ className = "", align = "right" }) {
                 onClick={() => choose(locale)}
                 className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-[12.5px] font-semibold text-navy hover:bg-paper focus:bg-paper focus:outline-none dark:text-white dark:hover:bg-white/5 dark:focus:bg-white/5 ${locale === current ? "bg-paper dark:bg-white/5" : ""}`}
               >
-                <span className="grow">{t(`language.${locale}`)}</span>
+                <span className="grow whitespace-nowrap">{t(`language.${locale}`)}</span>
                 {locale === current && (
                   <span aria-hidden="true" className="text-[#d99d00] dark:text-yellow">
                     ✓
