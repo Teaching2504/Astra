@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import Apis, { endpoints } from "../configs/Apis";
 import PostCard, { NewTag, PostCover, PostMeta, isNewPost } from "../components/posts/PostCard";
+import ApplyLink from "../components/posts/ApplyLink";
 import { ErrorMessage, Spinner } from "../components/common/Status";
 import { useSettings } from "../contexts/SettingsContext";
 import usePosts from "../hooks/usePosts";
@@ -33,6 +34,7 @@ export default function PostDetail() {
   }, [slug, i18n.language, reloadKey, t]);
 
   const isJob = post?.post_type === "recruitment";
+  const applyEmail = settings.hr_email || settings.email;
   const backTo = isJob ? "/tuyen-dung" : "/hoat-dong";
   const others = related.posts.filter((item) => item.slug !== slug).slice(0, 3);
 
@@ -60,7 +62,7 @@ export default function PostDetail() {
       <div className="mx-auto mt-6 max-w-3xl">
         <div className="flex flex-wrap items-center gap-3">
           {isNewPost(post) && <NewTag />}
-          <PostMeta post={post} />
+          <PostMeta post={post} className="dark:!text-white/60" />
         </div>
         <h1 className="mt-3 text-[clamp(24px,3.4vw,40px)] font-bold leading-tight">{post.title}</h1>
         {post.excerpt && <p className="mt-4 text-[15px] leading-relaxed">{post.excerpt}</p>}
@@ -68,8 +70,8 @@ export default function PostDetail() {
       </div>
 
       {post.cover_image && (
-        <div className="mx-auto mt-8 aspect-[16/8] max-w-4xl overflow-hidden rounded-3xl">
-          <PostCover post={post} />
+        <div className={`mx-auto mt-8 overflow-hidden rounded-3xl ${isJob ? "max-w-3xl" : "aspect-[16/8] max-w-4xl"}`}>
+          {isJob ? <img src={post.cover_image} alt={post.title} className="h-auto w-full" /> : <PostCover post={post} />}
         </div>
       )}
 
@@ -80,13 +82,18 @@ export default function PostDetail() {
           <p className="text-navy/60 dark:text-white/60">{t("posts.noBody")}</p>
         )}
 
-        {isJob && settings.email && (
+        {isJob && (post.apply_url || applyEmail) && (
           <div className="mt-10 rounded-3xl bg-yellow p-7 text-navy">
             <h2 className="text-lg font-bold !text-navy">{t("posts.applyTitle")}</h2>
             <p className="mt-2 !text-navy">{t("posts.applyText")}</p>
-            <a href={`mailto:${settings.email}?subject=${encodeURIComponent(`${t("posts.applySubject")}: ${post.title}`)}`} className="btn line mt-4 !border-navy !text-navy">
-              {settings.email}
-            </a>
+            {applyEmail && (
+              <p className="mt-2 !text-navy">
+                <a href={`mailto:${applyEmail}`} className="font-semibold underline underline-offset-4">
+                  {applyEmail}
+                </a>
+              </p>
+            )}
+            <ApplyLink post={post} className="btn line mt-4 !border-navy !text-navy" />
           </div>
         )}
       </div>

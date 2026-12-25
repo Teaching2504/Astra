@@ -7,10 +7,10 @@ const MIN_WIDTH = 180;
 const MAX_WIDTH = 500;
 
 const cardHeight = (width) => {
-  if (width >= 325) return 336;
-  if (width >= 275) return 360;
-  if (width >= 230) return 384;
-  return 505;
+  if (width >= 325) return 343;
+  if (width >= 275) return 367;
+  if (width >= 230) return 391;
+  return 512;
 };
 
 export default function FacebookPage({ className = "" }) {
@@ -48,16 +48,18 @@ export default function FacebookPage({ className = "" }) {
 
   return (
     <div ref={boxRef} className={`fb-page-box ${className}`}>
-      <iframe
-        key={`${width}-${i18n.language}`}
-        title={t("aboutPage.cta.facebook")}
-        src={`https://www.facebook.com/plugins/page.php?${params}`}
-        width={width}
-        height={height}
-        loading="lazy"
-        allow="encrypted-media"
-        style={{ border: "none", overflow: "hidden" }}
-      />
+      <div className="fb-page-card">
+        <iframe
+          key={`${width}-${i18n.language}`}
+          title={t("aboutPage.cta.facebook")}
+          src={`https://www.facebook.com/plugins/page.php?${params}`}
+          width={width}
+          height={height}
+          loading="lazy"
+          allow="encrypted-media"
+          style={{ border: "none", overflow: "hidden" }}
+        />
+      </div>
     </div>
   );
 }

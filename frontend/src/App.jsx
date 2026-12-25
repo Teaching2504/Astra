@@ -7,7 +7,9 @@ import About from "./pages/About";
 import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
 import Posts from "./pages/Posts";
+import Careers from "./pages/Careers";
 import PostDetail from "./pages/PostDetail";
+import Contact from "./pages/Contact";
 import Search from "./pages/Search";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
@@ -26,9 +28,10 @@ export default function App() {
               <Route path="ve-astra" element={<About />} />
               <Route path="khoa-hoc" element={<Courses />} />
               <Route path="khoa-hoc/:slug" element={<CourseDetail />} />
-              <Route path="hoat-dong" element={<Posts key="news" kind="news" />} />
-              <Route path="tuyen-dung" element={<Posts key="jobs" kind="jobs" />} />
+              <Route path="hoat-dong" element={<Posts />} />
+              <Route path="tuyen-dung" element={<Careers />} />
               <Route path="bai-viet/:slug" element={<PostDetail />} />
+              <Route path="lien-he" element={<Contact />} />
               <Route path="tim-kiem" element={<Search />} />
               <Route path="*" element={<NotFound />} />
             </Route>

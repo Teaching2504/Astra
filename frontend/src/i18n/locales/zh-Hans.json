@@ -92,6 +92,11 @@
     "gallery": "{{title}} 课堂照片",
     "photo": "{{title}} – 课堂照片 {{n}}"
   },
+  "contact": {
+    "center": "外语中心",
+    "formTitle": "联系我们",
+    "map": "ASTRA 位置地图"
+  },
   "footer": {
     "contact": "联系方式",
     "follow": "关注 ASTRA",
@@ -193,8 +198,7 @@
     "newsTitle": "活动与事件",
     "newsText": "ASTRA 学员的学习活动、事件与精彩瞬间。",
     "jobsTitle": "招聘",
-    "jobsText": "加入 ASTRA，陪伴学员踏上外语学习之旅。",
-    "sendCv": "通过邮件发送简历",
+    "jobsEmpty": "目前暂无招聘职位。",
     "search": "搜索文章…",
     "found_one": "{{count}} 篇文章",
     "found_other": "{{count}} 篇文章",
@@ -207,11 +211,10 @@
     "fallback": "本文暂无您所选语言的版本，正在显示越南语版本。",
     "noBody": "详细内容正在更新。",
     "related": "其他文章",
+    "apply": "立即应聘",
     "applyTitle": "申请此职位",
-    "applyText": "请通过邮件发送简历并注明职位，ASTRA 将与您联系。",
+    "applyText": "请填写申请表，或将简历和应聘职位发送至邮箱，ASTRA 会与您联系。",
     "applySubject": "应聘",
-    "jobsCtaTitle": "您是家长或学员吗？",
-    "jobsCtaText": "留下信息，ASTRA 将为您推荐合适的课程。",
     "new": "新"
   },
   "search": {

@@ -92,6 +92,11 @@
     "gallery": "Ảnh lớp học {{title}}",
     "photo": "{{title}} – ảnh lớp học {{n}}"
   },
+  "contact": {
+    "center": "Trung tâm ngoại ngữ",
+    "formTitle": "Liên hệ với chúng tôi",
+    "map": "Bản đồ đường đến ASTRA"
+  },
   "footer": {
     "contact": "Liên hệ",
     "follow": "Theo dõi ASTRA",
@@ -193,8 +198,7 @@
     "newsTitle": "Hoạt động & sự kiện",
     "newsText": "Cập nhật hoạt động học tập, sự kiện và khoảnh khắc của học viên ASTRA.",
     "jobsTitle": "Tuyển dụng",
-    "jobsText": "Cùng ASTRA đồng hành với học viên trên hành trình chinh phục ngoại ngữ.",
-    "sendCv": "Gửi CV qua email",
+    "jobsEmpty": "Hiện chưa có vị trí tuyển dụng nào.",
     "search": "Tìm bài viết…",
     "found_one": "{{count}} bài viết",
     "found_other": "{{count}} bài viết",
@@ -207,11 +211,10 @@
     "fallback": "Bài viết này chưa có bản dịch cho ngôn ngữ bạn chọn, đang hiển thị bản tiếng Việt.",
     "noBody": "Nội dung chi tiết đang được cập nhật.",
     "related": "Bài viết khác",
+    "apply": "Ứng tuyển",
     "applyTitle": "Ứng tuyển vị trí này",
-    "applyText": "Gửi CV kèm vị trí ứng tuyển qua email, ASTRA sẽ liên hệ lại với bạn.",
+    "applyText": "Điền biểu mẫu ứng tuyển hoặc gửi CV kèm vị trí ứng tuyển qua email, ASTRA sẽ liên hệ lại với bạn.",
     "applySubject": "Ứng tuyển",
-    "jobsCtaTitle": "Bạn là phụ huynh hoặc học viên?",
-    "jobsCtaText": "Để lại thông tin để ASTRA tư vấn khóa học phù hợp.",
     "new": "Mới"
   },
   "search": {

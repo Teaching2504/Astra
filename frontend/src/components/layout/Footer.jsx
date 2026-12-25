@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import logoStacked from "../../assets/astra-logo-stacked.svg";
-import { telHref, useSettings } from "../../contexts/SettingsContext";
+import { displayHotline, telHref, useSettings } from "../../contexts/SettingsContext";
 
 const SOCIALS = [
   {
@@ -26,12 +26,6 @@ const SOCIALS = [
     icon: <path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z" />,
   },
 ];
-
-const displayHotline = (hotline) => {
-  const digits = hotline.replace(/\D/g, "");
-  if (digits.length !== 10 || !digits.startsWith("0")) return hotline;
-  return `+84 ${digits.slice(1, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
-};
 
 export default function Footer() {
   const { t } = useTranslation();

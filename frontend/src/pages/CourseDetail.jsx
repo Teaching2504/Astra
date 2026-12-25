@@ -81,10 +81,12 @@ export default function CourseDetail() {
 
 function CourseHero({ course }) {
   const image = course.banner_image || course.cover_image;
-  const centered = course.category === "chinese";
+  const faded = !course.banner_image && Boolean(image);
+  const centered = course.category === "chinese" && !faded;
+  const classes = ["course-hero", centered && "is-centered", faded && "is-faded", faded && course.title.length > 24 && "is-long"].filter(Boolean).join(" ");
 
   return (
-    <section className={`course-hero ${centered ? "is-centered" : ""}`} style={image ? { backgroundImage: `url("${image}")` } : undefined}>
+    <section className={classes} style={image ? { [faded ? "--hero-image" : "backgroundImage"]: `url("${image}")` } : undefined}>
       <div className="course-hero-inner">
         <h1 className="course-hero-title">{course.title}</h1>
       </div>

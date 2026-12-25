@@ -17,6 +17,7 @@ const COURSE_LINKS = [
 const LINKS = [
   { to: "/hoat-dong", key: "nav.activities" },
   { to: "/tuyen-dung", key: "nav.careers" },
+  { to: "/lien-he", key: "nav.contact" },
 ];
 
 const itemClass = "block whitespace-nowrap rounded-full px-3.5 py-3 text-[13px] font-semibold text-navy transition hover:text-[#d99d00] xl:px-2 2xl:px-3 dark:text-white dark:hover:text-yellow";
@@ -48,7 +49,7 @@ export default function Header() {
     };
   }, [coursesOpen]);
 
-  const navLinkClass = ({ isActive }) => `${itemClass} ${isActive ? "text-[#d99d00] dark:text-yellow" : ""}`;
+  const navLinkClass = ({ isActive }) => `${itemClass} ${isActive ? "!text-[#d99d00] dark:!text-yellow" : ""}`;
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 h-[78px] bg-white shadow-[0_2px_18px_rgba(16,31,107,0.08)] dark:bg-night dark:shadow-[0_2px_18px_rgba(0,0,0,0.35)]">
@@ -73,7 +74,7 @@ export default function Header() {
           <div ref={menuRef} className="relative">
             <button
               type="button"
-              className={`${itemClass} flex w-full items-center justify-between gap-1.5 xl:w-auto ${pathname.startsWith("/khoa-hoc") ? "text-[#d99d00] dark:text-yellow" : ""}`}
+              className={`${itemClass} flex w-full items-center justify-between gap-1.5 xl:w-auto ${pathname.startsWith("/khoa-hoc") ? "!text-[#d99d00] dark:!text-yellow" : ""}`}
               aria-expanded={coursesOpen}
               aria-controls="courses-menu"
               onClick={() => setCoursesOpen((value) => !value)}
@@ -106,9 +107,6 @@ export default function Header() {
               {t(item.key)}
             </NavLink>
           ))}
-          <Link to="/#lien-he" className={itemClass}>
-            {t("nav.contact")}
-          </Link>
 
           <div className="mt-3 flex flex-wrap items-center gap-3 sm:hidden">
             <LanguageSwitcher align="left" />

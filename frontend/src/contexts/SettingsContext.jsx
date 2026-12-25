@@ -32,3 +32,9 @@ export function SettingsProvider({ children }) {
 export const useSettings = () => useContext(SettingsContext);
 
 export const telHref = (phone) => (phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : undefined);
+
+export const displayHotline = (hotline) => {
+  const digits = hotline.replace(/\D/g, "");
+  if (digits.length !== 10 || !digits.startsWith("0")) return hotline;
+  return `+84 ${digits.slice(1, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
+};

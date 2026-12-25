@@ -92,6 +92,11 @@
     "gallery": "{{title}} class photos",
     "photo": "{{title}} – class photo {{n}}"
   },
+  "contact": {
+    "center": "Language centre",
+    "formTitle": "Contact us",
+    "map": "Map to ASTRA"
+  },
   "footer": {
     "contact": "Contact",
     "follow": "Follow ASTRA",
@@ -193,8 +198,7 @@
     "newsTitle": "Activities & events",
     "newsText": "News about lessons, events and memorable moments of ASTRA students.",
     "jobsTitle": "Careers",
-    "jobsText": "Join ASTRA and guide students on their language journey.",
-    "sendCv": "Send your CV by email",
+    "jobsEmpty": "There are no open positions at the moment.",
     "search": "Search posts…",
     "found_one": "{{count}} post",
     "found_other": "{{count}} posts",
@@ -207,11 +211,10 @@
     "fallback": "This post is not yet available in your language, showing the Vietnamese version.",
     "noBody": "Full content is being updated.",
     "related": "More posts",
+    "apply": "Apply now",
     "applyTitle": "Apply for this position",
-    "applyText": "Email your CV with the position name and ASTRA will get back to you.",
+    "applyText": "Fill in the application form or email your CV with the position you want, and ASTRA will get back to you.",
     "applySubject": "Application",
-    "jobsCtaTitle": "Are you a parent or student?",
-    "jobsCtaText": "Leave your details and ASTRA will suggest a suitable course.",
     "new": "New"
   },
   "search": {

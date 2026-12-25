@@ -3032,12 +3032,27 @@ h1, h2, h3 {
   margin-inline: auto;
 }
 
-.fb-page-box iframe {
+.fb-page-card {
+  position: relative;
+  max-width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.fb-page-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ccced4;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.fb-page-card iframe {
   display: block;
   max-width: 100%;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 14px 34px -18px rgba(16, 31, 107, 0.45);
+  color-scheme: light;
 }
 
 .about-fb {
@@ -4416,6 +4431,168 @@ a.astra-scene-line {
   max-width: none;
 }
 
+.course-hero.is-faded {
+  isolation: isolate;
+  background: #fffefa;
+}
+
+.course-hero.is-faded::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  height: 100%;
+  min-width: 62%;
+  aspect-ratio: 3 / 2;
+  background: var(--hero-image) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 6%, #000 46%);
+  mask-image: linear-gradient(90deg, transparent 6%, #000 46%);
+}
+
+.course-hero.is-faded .course-hero-title {
+  max-width: 7.6em;
+}
+
+.course-hero.is-faded.is-long .course-hero-title {
+  max-width: 13em;
+  font-size: clamp(17px, 2.5vw, 38px);
+}
+
+@media (max-width: 640px) {
+  .course-hero.is-faded::before {
+    width: 64%;
+    min-width: 0;
+    aspect-ratio: auto;
+    background-position: 58% center;
+  }
+
+  .course-hero.is-faded.is-long .course-hero-title {
+    max-width: 9em;
+  }
+}
+
+.contact-page {
+  margin-bottom: -6rem;
+  padding-bottom: clamp(56px, 7vw, 96px);
+  background: #fffefa;
+  color: var(--color-navy);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 90px) clamp(20px, 6vw, 60px) clamp(32px, 4vw, 56px);
+}
+
+.contact-info h2 {
+  margin: 0 0 26px;
+  color: var(--color-navy) !important;
+  font-size: clamp(24px, 2.7vw, 36px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.contact-info h2 strong {
+  display: block;
+  font-weight: 800;
+}
+
+.contact-info ul {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-info li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  color: var(--color-ink);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.contact-info li svg {
+  width: 30px;
+  height: 30px;
+  fill: var(--color-yellow);
+}
+
+.contact-info li a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.contact-info li a:hover {
+  text-decoration: underline;
+}
+
+.contact-info .contact-phone {
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 700;
+}
+
+.contact-card {
+  border: 1px solid #dfe3f5;
+  border-radius: 14px;
+  padding: clamp(24px, 3.4vw, 48px);
+  background: #fbfcff;
+}
+
+.contact-card h2 {
+  margin: 0 0 26px;
+  color: var(--color-navy) !important;
+  font-size: clamp(23px, 2.5vw, 34px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.contact-map {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 6vw, 60px);
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 36vw, 480px);
+  border: 1px solid #cfd3e4;
+  border-radius: 14px;
+  background: var(--color-sky);
+}
+
+@media (max-width: 860px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dark .contact-page {
+  background: transparent;
+}
+
+.dark .contact-info h2,
+.dark .contact-card h2 {
+  color: #fff !important;
+}
+
+.dark .contact-info li {
+  color: #dfe4ff;
+}
+
+.dark .contact-card {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: var(--color-night-surface);
+}
+
 .course-intro {
   max-width: 1240px;
   margin: 0 auto;
@@ -4723,5 +4900,248 @@ a.astra-scene-line {
 @media (prefers-reduced-motion: reduce) {
   .course-cta .is-revealed .course-cta-btn {
     animation: none;
+  }
+}
+
+.careers-page {
+  margin-bottom: -6rem;
+  padding-bottom: clamp(56px, 7vw, 96px);
+}
+
+.careers-hero {
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 1920 / 730;
+  background: #fffefa;
+}
+
+.careers-hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: center / cover no-repeat;
+  animation: careers-zoom 14s ease-out both;
+}
+
+.careers-hero .course-hero-title {
+  max-width: none;
+  animation: careers-title 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.careers-list {
+  display: grid;
+  gap: clamp(32px, 4vw, 52px);
+  max-width: 1148px;
+  margin: 0 auto;
+  padding: clamp(24px, 3vw, 40px) 24px 0;
+}
+
+.job-item h2 {
+  margin: 0;
+}
+
+.job-toggle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid #d5d8dc;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--color-navy);
+  font-size: clamp(14px, 1.4vw, 18px);
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease, border-radius 0.3s ease;
+}
+
+.job-toggle:hover,
+.job-item.is-open .job-toggle {
+  background: var(--color-lemon);
+}
+
+.job-item.is-open .job-toggle {
+  border-radius: 14px 14px 0 0;
+}
+
+.job-toggle:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+.job-sign {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.job-sign::before,
+.job-sign::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.35s ease;
+}
+
+.job-sign::after {
+  transform: rotate(90deg);
+}
+
+.job-item.is-open .job-sign::after {
+  transform: rotate(0deg);
+}
+
+.job-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.job-item.is-open .job-panel {
+  grid-template-rows: 1fr;
+}
+
+.job-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.job-content {
+  padding: 22px clamp(18px, 2.4vw, 30px) 28px;
+  border: 1px solid #d5d8dc;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  background: #fff;
+}
+
+.job-content .post-body h3 {
+  color: var(--color-navy);
+  font-size: 1.08em;
+  text-transform: uppercase;
+}
+
+.job-content .post-body > h3:first-child {
+  margin-top: 0;
+}
+
+.job-content .post-body h3 + * {
+  margin-top: 0.5em;
+}
+
+.job-content .post-body li::marker {
+  color: var(--color-yellow-dark);
+}
+
+.job-content .post-body ul ul {
+  margin-top: 0.35em;
+  list-style: "–  ";
+}
+
+.is-revealed .job-item.is-open .post-body li {
+  animation: job-line 0.5s ease both;
+  animation-delay: calc(min(var(--line, 0), 10) * 45ms);
+}
+
+.job-content .post-body li:nth-child(2) { --line: 1; }
+.job-content .post-body li:nth-child(3) { --line: 2; }
+.job-content .post-body li:nth-child(4) { --line: 3; }
+.job-content .post-body li:nth-child(5) { --line: 4; }
+.job-content .post-body li:nth-child(6) { --line: 5; }
+.job-content .post-body li:nth-child(7) { --line: 6; }
+.job-content .post-body li:nth-child(8) { --line: 7; }
+.job-content .post-body li:nth-child(n + 9) { --line: 8; }
+
+.job-note {
+  margin-bottom: 18px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: var(--color-lemon);
+  color: var(--color-navy);
+  font-size: 12.5px;
+}
+
+.job-poster {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin: 24px auto 0;
+  border-radius: 14px;
+}
+
+.job-apply {
+  position: relative;
+  overflow: hidden;
+  margin-top: 16px;
+  text-transform: uppercase;
+}
+
+.job-apply::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.65) 50%, transparent 65%);
+  transform: translateX(-100%);
+}
+
+.job-apply:hover::after {
+  transform: translateX(100%);
+  transition: transform 0.7s ease;
+}
+
+.dark .job-toggle,
+.dark .job-content {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: var(--color-night-surface);
+}
+
+.dark .job-toggle {
+  color: #fff;
+}
+
+.dark .job-toggle:hover,
+.dark .job-item.is-open .job-toggle {
+  background: #1c2a6b;
+}
+
+.dark .job-content .post-body h3 {
+  color: var(--color-yellow);
+}
+
+@keyframes careers-zoom {
+  from { transform: scale(1.08); }
+  to { transform: none; }
+}
+
+@keyframes careers-title {
+  from { opacity: 0; transform: translateX(-48px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes job-line {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careers-hero-photo,
+  .careers-hero .course-hero-title,
+  .is-revealed .job-item.is-open .post-body li {
+    animation: none;
+  }
+
+  .job-panel,
+  .job-sign::before,
+  .job-sign::after,
+  .job-apply:hover::after {
+    transition: none;
   }
 }
