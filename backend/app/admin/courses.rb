@@ -148,7 +148,7 @@ ActiveAdmin.register Course do
     end
 
     admin_translation_inputs(f) do |t|
-      t.input :title, required: t.object.locale == Course::DEFAULT_LOCALE
+      t.input :title
       t.input :summary, input_html: { rows: 3 }
       t.input :intro_title, hint: "Ví dụ: Chương Trình Joy English. Để trống sẽ dùng tên khóa học"
       t.input :description, input_html: { rows: 10 }, hint: "Mỗi đoạn cách nhau một dòng trống. 2 đoạn đầu hiện cạnh ảnh giới thiệu"

@@ -99,7 +99,7 @@ ActiveAdmin.register Post do
     end
 
     admin_translation_inputs(f) do |t|
-      t.input :title, required: t.object.locale == Post::DEFAULT_LOCALE
+      t.input :title
       t.input :excerpt, input_html: { rows: 3 }
       t.input :body, input_html: { rows: 12, data: { rich_editor: true } }
     end

@@ -150,6 +150,14 @@ class AdminAutoTranslationTest < AdminTestCase
     assert_select "input[type=radio][value=ai][checked]"
   end
 
+  test "marks the title as required in every language" do
+    %w[courses posts].each do |path|
+      get "/admin/#{path}/new"
+
+      assert_select "[data-translation-locale] li[id$=_title_input].required label abbr, [data-translation-locale] li[id$=_title_input].required label .required", 4, path
+    end
+  end
+
   test "retranslates everything from Vietnamese on request" do
     course = create_course("ielts")
     course.translations.create!(locale: "en", title: "Old")
