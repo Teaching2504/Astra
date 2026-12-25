@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import mark from "../../assets/astra-mark.svg";
 import { useSettings } from "../../contexts/SettingsContext";
 
-const FB_LOCALES = { vi: "vi_VN", en: "en_US", "zh-Hans": "zh_CN" };
+const FB_LOCALES = { vi: "vi_VN", en: "en_US", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW" };
 const MIN_WIDTH = 180;
 const MAX_WIDTH = 500;
 const FB_PROBE = "https://www.facebook.com/favicon.ico";

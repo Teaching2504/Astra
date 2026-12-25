@@ -21,6 +21,22 @@ class AdminCoursesTest < AdminTestCase
     assert_equal 4_500_000, course.schedules.first.tuition_fee
   end
 
+  test "saves weekdays and times picked in the schedule form" do
+    course = create_course("ielts")
+
+    patch "/admin/courses/#{course.id}", params: { course: { schedules_attributes: {
+      "0" => { start_date: (Date.current + 10).iso8601, weekdays: [ "", "2", "4" ], start_time: "17:30", end_time: "19:00", schedule_text: "", status: "open" }
+    } } }
+
+    assert_redirected_to "/admin/courses/#{course.id}"
+    schedule = course.schedules.first
+    assert_equal [ 2, 4 ], schedule.weekdays
+    assert_equal "Thứ 3 – Thứ 5, 17:30 – 19:00", schedule.schedule_text
+
+    get "/admin/courses/#{course.id}/edit"
+    assert_select "input[type=checkbox][name*=weekdays][checked]", 2
+  end
+
   test "refuses a course without a Vietnamese translation" do
     assert_no_difference "Course.count" do
       post "/admin/courses", params: { course: {

@@ -30,6 +30,31 @@ module Api
         assert_nil response.parsed_body["results"].first["tuition_fee"]
       end
 
+      test "shows weekdays and times in the requested language" do
+        @ielts.schedules.create!(start_date: Date.current + 1, weekdays: [ "", "5", "1", "3" ], start_time: "18:00", end_time: "19:30")
+
+        {
+          "vi" => "Thứ 2 – Thứ 4 – Thứ 6, 18:00 – 19:30",
+          "en" => "Mon, Wed, Fri, 18:00 – 19:30",
+          "zh-Hans" => "周一、周三、周五 18:00 – 19:30",
+          "zh-Hant" => "週一、週三、週五 18:00 – 19:30"
+        }.each do |locale, text|
+          get "/api/v1/courses/ielts/schedules", params: { locale: locale }
+
+          assert_equal text, response.parsed_body["results"].second["schedule_text"]
+        end
+      end
+
+      test "requires weekdays and a valid time range" do
+        build = ->(**times) { @ielts.schedules.new(start_date: Date.current, schedule_text: "x", **times) }
+
+        assert build.call(weekdays: [ 7 ]).valid?
+        assert_not build.call(start_time: "18:00", end_time: "19:00").valid?
+        assert_not build.call(weekdays: [ 1 ], start_time: "18:00").valid?
+        assert_not build.call(weekdays: [ 1 ], start_time: "19:00", end_time: "18:00").valid?
+        assert_not build.call(weekdays: [ 1 ], start_time: "25:00", end_time: "26:00").valid?
+      end
+
       test "returns an empty list for a course without schedules" do
         create_course("giao-tiep")
 

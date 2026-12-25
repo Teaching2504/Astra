@@ -66,6 +66,7 @@ class ChatFaqTest < ActiveSupport::TestCase
     assert_not_includes reply, "IELTS"
 
     assert_includes faq("zh-Hans").reply("孩子20岁"), "网站上暂时没有标明适合 20 岁的课程"
+    assert_includes faq("zh-Hant").reply("孩子20歲"), "網站上目前沒有標明適合 20 歲的課程"
   end
 
   test "lists the courses of a category" do
@@ -99,6 +100,8 @@ class ChatFaqTest < ActiveSupport::TestCase
     assert_operator reply.index("2027年01月05日"), :<, reply.index("2027年02月01日")
     assert_includes reply, "雅思"
     assert_includes reply, "4,500,000 越南盾"
+
+    assert_includes faq("zh-Hant").reply("最近什麼時候開課？"), "近期開課："
   end
 
   test "answers address and contact questions from settings" do

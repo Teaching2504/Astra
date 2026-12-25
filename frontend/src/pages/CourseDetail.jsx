@@ -34,7 +34,7 @@ export default function CourseDetail() {
 
     Promise.all([
       Apis.get(endpoints.course(slug), { params: { locale }, signal: controller.signal }),
-      Apis.get(endpoints.schedules(slug), { signal: controller.signal }),
+      Apis.get(endpoints.schedules(slug), { params: { locale }, signal: controller.signal }),
     ])
       .then(([courseRes, schedulesRes]) => {
         setCourse(courseRes.data);

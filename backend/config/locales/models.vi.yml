@@ -26,7 +26,10 @@ vi:
     excerpt: "Tóm tắt"
     body: "Nội dung"
     start_date: "Ngày khai giảng"
-    schedule_text: "Lịch học"
+    weekdays: "Các thứ trong tuần"
+    start_time: "Giờ bắt đầu"
+    end_time: "Giờ kết thúc"
+    schedule_text: "Lịch học khác"
     tuition_fee: "Học phí (VNĐ)"
     status: "Trạng thái"
   formtastic:
@@ -47,6 +50,7 @@ vi:
       post_translation: "Bản dịch bài viết"
       lead: "Phản hồi tư vấn"
       setting: "Cài đặt"
+      setting_translation: "Bản dịch cài đặt"
       user: "Người dùng"
       user_session: "Phiên đăng nhập"
     attributes:
@@ -89,7 +93,10 @@ vi:
         description: "Nội dung chi tiết"
       course_schedule:
         start_date: "Ngày khai giảng"
-        schedule_text: "Lịch học"
+        weekdays: "Các thứ trong tuần"
+        start_time: "Giờ bắt đầu"
+        end_time: "Giờ kết thúc"
+        schedule_text: "Lịch học khác"
         tuition_fee: "Học phí (VNĐ)"
         status: "Trạng thái"
       course_schedule/status:
@@ -154,9 +161,15 @@ vi:
       setting:
         key: "Khóa"
         value: "Giá trị"
+        translations: "Bản dịch"
+      setting_translation:
+        locale: "Ngôn ngữ"
+        value: "Giá trị"
     errors:
       messages:
         missing_default_locale: "phải có bản tiếng Việt (vi)"
+        missing_weekdays: "phải chọn ít nhất một thứ khi có giờ học"
+        end_before_start: "phải sau giờ bắt đầu"
         invalid_image_type: "chỉ nhận ảnh JPG, PNG hoặc WEBP"
         image_too_large: "tối đa 5 MB"
         only_one_admin: "Chỉ được có một tài khoản quản trị"

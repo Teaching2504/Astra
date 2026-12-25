@@ -1,8 +1,12 @@
 vi:
   api:
+    schedule:
+      weekdays: ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ nhật"]
+      separator: " – "
+      with_time: "%{days}, %{from} – %{to}"
     errors:
       not_found: "Không tìm thấy nội dung bạn yêu cầu."
-      invalid_locale: "Ngôn ngữ không được hỗ trợ. Chỉ nhận: vi, en, zh-Hans."
+      invalid_locale: "Ngôn ngữ không được hỗ trợ. Chỉ nhận: vi, en, zh-Hans, zh-Hant."
       invalid_category: "Nhóm khóa học không hợp lệ. Chỉ nhận english, chinese hoặc computer."
       invalid_post_type: "Loại bài viết không hợp lệ. Chỉ nhận activity, event hoặc recruitment."
       invalid_page: "Số trang phải là số nguyên dương."

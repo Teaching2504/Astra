@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import HopText from "../common/HopText";
+import { intlLocale } from "../../utils/format";
 
 const OPENED_ON = new Date(2022, 2, 1);
 
@@ -76,7 +77,7 @@ export default function AboutStats() {
   const { t, i18n } = useTranslation();
   const listRef = useRef(null);
   const [round, setRound] = useState(0);
-  const locale = i18n.language === "vi" ? "vi-VN" : i18n.language === "zh-Hans" ? "zh-CN" : "en-US";
+  const locale = intlLocale(i18n.language);
 
   useEffect(() => {
     const node = listRef.current;

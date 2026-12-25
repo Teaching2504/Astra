@@ -18,7 +18,7 @@
 <text x="330.0" y="150.0" text-anchor="middle" font-size="11.5" fill="#d9e6fa">React Router · đường dẫn sạch</text>
 <rect x="215" y="178" width="230" height="56" rx="7" fill="#D9E6FA" stroke="#101F6B" stroke-width="1.5"/>
 <text x="330.0" y="203.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">i18next</text>
-<text x="330.0" y="220.0" text-anchor="middle" font-size="11.5" fill="#4a5470">vi · en · zh-Hans</text>
+<text x="330.0" y="220.0" text-anchor="middle" font-size="11.5" fill="#4a5470">vi · en · zh-Hans · zh-Hant</text>
 <rect x="215" y="248" width="230" height="56" rx="7" fill="#D9E6FA" stroke="#101F6B" stroke-width="1.5"/>
 <text x="330.0" y="273.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430">Tailwind CSS v4</text>
 <text x="330.0" y="290.0" text-anchor="middle" font-size="11.5" fill="#4a5470">giao diện Sáng / Tối</text>

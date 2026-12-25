@@ -85,10 +85,6 @@ courses = [
         title: "Tiếng Trung Trẻ Em",
         summary: "Chương trình Smart Chinese cho trẻ 4–12 tuổi, chia cấp độ theo độ tuổi.",
         description: "Trẻ luyện nghe, nói, đọc, viết qua trò chơi, bài hát, kể chuyện và học liệu đa phương tiện."
-      },
-      "zh-Hans": {
-        title: "少儿中文",
-        summary: "Smart Chinese 课程，面向 4–12 岁儿童，按年龄分级教学。"
       }
     }
   }

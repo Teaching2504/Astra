@@ -1,0 +1,445 @@
+{
+  "nav": {
+    "home": "首頁",
+    "courses": "課程",
+    "menu": "開啟選單",
+    "close": "關閉選單",
+    "call": "電話諮詢",
+    "allCourses": "全部課程",
+    "activities": "活動",
+    "careers": "人才招募",
+    "contact": "聯絡我們",
+    "about": "關於 ASTRA"
+  },
+  "language": {
+    "label": "語言",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "zh-Hans": "简体中文",
+    "zh-Hant": "繁體中文"
+  },
+  "theme": {
+    "toLight": "切換至淺色模式",
+    "toDark": "切換至深色模式"
+  },
+  "category": {
+    "all": "全部",
+    "english": "英語",
+    "chinese": "中文",
+    "computer": "資訊科技"
+  },
+  "home": {
+    "title": "首頁",
+    "eyebrow": "外語中心",
+    "tagline": "Unlocks your future",
+    "intro": "為兒童、青少年與成人提供英語、中文及資訊科技課程——快樂學習，進步看得見，與家庭一路同行。",
+    "explore": "查看課程",
+    "featured": "ASTRA 課程",
+    "featuredText": "選擇適合您年齡與目標的課程。",
+    "seeAll": "查看全部課程",
+    "groups": "課程分類",
+    "activities": "活動與賽事",
+    "activitiesText": "ASTRA 師生近期的活動。",
+    "careers": "加入 ASTRA",
+    "careersText": "與學員一同成長。請透過電子郵件寄送履歷應徵。",
+    "contactTitle": "聯絡 ASTRA",
+    "contactText": "歡迎蒞臨、撥打熱線或留下資料，我們將為您提供諮詢。",
+    "address": "地址",
+    "unlockLine": "語言是開啟未來大門、通往美好機會的鑰匙",
+    "unlockQuote": "「UNLOCKS YOUR FUTURE」",
+    "coursesTitle": "課程",
+    "coursesText": "多種選擇，滿足不同的個人發展需求",
+    "details": "詳情 / details",
+    "prev": "上一個課程",
+    "next": "下一個課程",
+    "whyTitle": "選擇 Astra 的理由",
+    "advisorTitle": "學術顧問",
+    "advisorQuote": "天才是百分之一的靈感加上百分之九十九的汗水",
+    "newsTitle": "活動與賽事",
+    "readMore": "查看更多"
+  },
+  "courses": {
+    "title": "課程",
+    "intro": "ASTRA 正在招生的全部課程。",
+    "search": "搜尋課程…",
+    "searchLabel": "搜尋課程",
+    "found_one": "{{count}} 門課程",
+    "found_other": "{{count}} 門課程",
+    "empty": "找不到相關課程。",
+    "loadMore": "載入更多",
+    "age": "{{age}} 歲",
+    "detail": "查看詳情"
+  },
+  "course": {
+    "back": "全部課程",
+    "about": "課程介紹",
+    "schedules": "開課時間",
+    "noSchedules": "目前沒有新的開課安排，請聯絡我們，以便第一時間收到通知。",
+    "startDate": "開課日期",
+    "time": "上課時間",
+    "fee": "學費",
+    "status": "狀態",
+    "contactFee": "請洽詢",
+    "open": "報名中",
+    "closed": "已截止",
+    "fallback": "本課程尚無您所選語言的內容，目前顯示越南語版本。",
+    "ctaTitle": "需要學習規劃建議？",
+    "ctaText": "撥打熱線或透過 Zalo 留言，取得免費諮詢與分班建議。",
+    "zalo": "Zalo 留言",
+    "notFound": "找不到該課程。",
+    "allCourses": "課程",
+    "missLine": "精彩內容不容錯過，盡在",
+    "consultNow": "立即諮詢",
+    "gallery": "{{title}} 課堂照片",
+    "photo": "{{title}} – 課堂照片 {{n}}"
+  },
+  "contact": {
+    "center": "外語中心",
+    "formTitle": "聯絡我們",
+    "map": "ASTRA 位置地圖"
+  },
+  "footer": {
+    "contact": "聯絡方式",
+    "follow": "追蹤 ASTRA",
+    "taxCode": "稅號",
+    "map": "查看地圖",
+    "rights": "版權所有。",
+    "links": "連結",
+    "address": "地址"
+  },
+  "common": {
+    "loading": "載入中…",
+    "error": "無法載入資料，請稍後再試。",
+    "retry": "重試"
+  },
+  "notFound": {
+    "title": "頁面不存在",
+    "text": "您造訪的頁面不存在或已被移動。",
+    "home": "返回首頁"
+  },
+  "lead": {
+    "cta": "免費諮詢",
+    "title": "免費諮詢",
+    "text": "請填寫以下資料，以便 ASTRA 顧問為您提供最準確的協助！",
+    "name": "姓名",
+    "phone": "電話號碼",
+    "email": "電子郵件",
+    "course": "課程",
+    "message": "其他諮詢需求",
+    "submit": "送出資料",
+    "sending": "正在送出…",
+    "thanks": "謝謝您！ASTRA 將盡快與您聯絡。",
+    "failed": "送出失敗，請重試或撥打熱線。",
+    "required": "請填寫姓名、電話號碼並選擇課程。",
+    "close": "關閉",
+    "ufo": "點擊取得免費諮詢"
+  },
+  "fab": {
+    "map": "查看地圖",
+    "call": "撥打"
+  },
+  "banner": {
+    "label": "ASTRA 介紹",
+    "introLead": "外語中心",
+    "planetHint": "點擊探索",
+    "planetTitle": "選擇你的星星",
+    "newBadge": "最新",
+    "newLead": "最新",
+    "newTitle": "課程",
+    "prev": "上一頁",
+    "next": "下一頁",
+    "english": {
+      "lead": "課程",
+      "text": "從幼兒到雅思，每條學習路線都貼合學員的年齡與目標。",
+      "primary": "選擇課程",
+      "chip1": "從幼兒到雅思",
+      "chip2": "每個年齡一條路線"
+    },
+    "chinese": {
+      "lead": "課程",
+      "text": "透過遊戲、說故事和練寫漢字，讓孩子記得牢，從第一堂課起就敢開口。",
+      "primary": "查看課程",
+      "secondary": "預約試聽",
+      "chip1": "寓教於樂",
+      "chip2": "練寫漢字"
+    },
+    "computer": {
+      "lead": "課程",
+      "text": "熟練操作電腦與辦公軟體，上機實作，老師全程陪練。",
+      "primary": "洽詢開課時間",
+      "chip1": "上機實作",
+      "chip2": "老師陪練"
+    },
+    "latin": "在拉丁語中，ASTRA 意為「群星」，靈感源自一句諺語",
+    "mottoText": "星辰可以影響我們，但不能決定我們的命運。",
+    "mission": "我們致力於打造充滿活力且高效的多語言學習環境，讓學員自信地探索世界、實現夢想",
+    "about": "關於 Astra",
+    "consult": "取得諮詢",
+    "planetSub": "每門課程都是一顆星——點擊探索。",
+    "planetNote": "在 Astra，每位學生都是一顆擁有獨特潛能的星星。透過教育，Astra 希望與孩子們一起開啟知識之門、發掘潛能，自信地展翅飛向未來。",
+    "planetAll": "查看課程",
+    "constellation": "ASTRA 星座",
+    "stars": {
+      "english": "英語",
+      "ielts": "IELTS",
+      "aptis": "APTIS ESOL",
+      "chinese": "中文",
+      "computer": "資訊科技"
+    },
+    "viewNewest": "查看最新課程",
+    "reserve": "預留名額",
+    "dustHint": "移動滑鼠，拂去星塵"
+  },
+  "postType": {
+    "activity": "活動",
+    "event": "賽事",
+    "recruitment": "人才招募"
+  },
+  "posts": {
+    "newsTitle": "活動與賽事",
+    "newsText": "ASTRA 學員的學習活動、賽事與精彩瞬間。",
+    "jobsTitle": "人才招募",
+    "jobsEmpty": "目前沒有招募中的職位。",
+    "search": "搜尋文章…",
+    "found_one": "{{count}} 篇文章",
+    "found_other": "{{count}} 篇文章",
+    "empty": "目前沒有相關文章。",
+    "read": "查看詳情",
+    "seeAll": "查看全部",
+    "seeJobs": "查看招募職位",
+    "back": "返回活動頁面",
+    "notFound": "找不到這篇文章。",
+    "fallback": "本文尚無您所選語言的版本，目前顯示越南語版本。",
+    "noBody": "詳細內容正在更新。",
+    "related": "其他文章",
+    "apply": "立即應徵",
+    "postedOn": "發布於 {{date}}",
+    "applyTitle": "應徵此職位",
+    "applyText": "請填寫應徵表單，或將履歷與應徵職位寄至信箱，ASTRA 會與您聯絡。",
+    "applySubject": "應徵",
+    "new": "新"
+  },
+  "search": {
+    "title": "搜尋",
+    "text": "搜尋 ASTRA 的課程和文章。",
+    "label": "搜尋",
+    "placeholder": "輸入關鍵字，例如：IELTS",
+    "hint": "輸入關鍵字開始搜尋。",
+    "found_one": "「{{q}}」共 {{count}} 筆結果",
+    "found_other": "「{{q}}」共 {{count}} 筆結果",
+    "posts": "文章",
+    "empty": "找不到相關結果，請換個關鍵字。"
+  },
+  "about": {
+    "eyebrow": "關於 ASTRA",
+    "title": "充滿熱情的外語學習環境",
+    "text": "ASTRA 致力於打造充滿熱情且高效的多語言學習環境，讓學員自信地探索世界、實現夢想。",
+    "quote": "語言是開啟未來美好機遇之門的鑰匙。",
+    "mission": "每個孩子都是獨特的個體。ASTRA 保證輕鬆、積極、活躍的學習環境，教學注重實踐，讓學員能自信地與外國人交流。",
+    "photoAlt": "ASTRA 學員上課中",
+    "features": {
+      "smart": {
+        "title": "智慧教室",
+        "text": "可靈活組合的樂高桌便於小組互動，65 吋互動螢幕讓每堂課生動有趣。"
+      },
+      "active": {
+        "title": "重視體能",
+        "text": "青少年教室使用瑜伽球幫助調整坐姿；ASTRA 擁有獨立運動場供課外活動使用。"
+      },
+      "reading": {
+        "title": "閱讀文化與學習動力",
+        "text": "圖書館藏有 2000 多本外文書籍，並以集星換禮的方式鼓勵學業成績和良好行為。"
+      }
+    },
+    "more": "進一步了解 ASTRA"
+  },
+  "sixcs": {
+    "eyebrow": "選擇 ASTRA 的理由",
+    "title": "以「6Cs」為培養標準",
+    "text": "培養思維開闊、品格優秀的年輕公民。",
+    "items": {
+      "communication": {
+        "en": "Communication",
+        "title": "溝通",
+        "text": "透過演講和小組討論增強自信，提升有效溝通能力。"
+      },
+      "collaboration": {
+        "en": "Collaboration",
+        "title": "團隊合作",
+        "text": "培養團隊協作能力，共同完成目標，增強團結精神。"
+      },
+      "critical": {
+        "en": "Critical thinking",
+        "title": "批判性思考",
+        "text": "鼓勵學員提問、分析、解釋並從多角度思考。"
+      },
+      "creativity": {
+        "en": "Creativity",
+        "title": "創造力",
+        "text": "透過貫穿課程的專題盡情創造、表達和探索自我。"
+      },
+      "citizenship": {
+        "en": "Citizenship",
+        "title": "全球公民",
+        "text": "接觸多元文化之美，珍視本國文化，做好融入世界的準備。"
+      },
+      "connectivity": {
+        "en": "Connectivity",
+        "title": "連結思維",
+        "text": "藉助現代設備和學習平台與世界連結，發展自身潛能。"
+      }
+    },
+    "advisor": {
+      "role": "學術顧問",
+      "name": "Andy Ridgway",
+      "text": "斯特靈大學（UWS/SQH）教育學碩士，教學經驗豐富，專長數學，曾多年擔任校長。"
+    }
+  },
+  "auth": {
+    "login": "登入",
+    "register": "註冊",
+    "logout": "登出",
+    "account": "帳戶",
+    "guestBadge": "訪客",
+    "loginTitle": "登入",
+    "loginText": "供 ASTRA 學員和家長使用。",
+    "loginField": "電話號碼或電子郵件",
+    "password": "密碼",
+    "showPassword": "顯示密碼",
+    "hidePassword": "隱藏密碼",
+    "guest": "以訪客身分瀏覽",
+    "noAccount": "還沒有帳戶？",
+    "registerNow": "立即註冊",
+    "registerTitle": "建立帳戶",
+    "registerText": "每個電子郵件只能建立一個帳戶。",
+    "fullName": "姓名",
+    "email": "電子郵件",
+    "phone": "電話號碼",
+    "optional": "選填",
+    "passwordHint": "至少 8 個字元",
+    "passwordConfirm": "再次輸入密碼",
+    "passwordMismatch": "兩次輸入的密碼不一致。",
+    "passwordShort": "密碼至少需要 8 個字元。",
+    "nameRequired": "請輸入姓名。",
+    "emailRequired": "請輸入電子郵件。",
+    "hasAccount": "已有帳戶？",
+    "loginNow": "登入",
+    "sending": "處理中…",
+    "loginRequired": "請輸入電話號碼/電子郵件和密碼。",
+    "failed": "無法連線至伺服器，請重試。",
+    "backHome": "返回 ASTRA 首頁",
+    "hello": "您好，{{name}}",
+    "quoteIntro": "ASTRA 在拉丁語中意為「群星」，靈感來自一句格言",
+    "quoteText": "星辰會影響我們，但不會決定我們的命運。"
+  },
+  "aboutPage": {
+    "welcome": "歡迎來到",
+    "subtitle": "ASTRA 外語中心簡介",
+    "intro": "我們的使命是為學員提供有趣而高效的語言學習環境，幫助您突破學習和運用外語的障礙，把外語用在學習、工作和日常交流中。",
+    "sign": "ASTRA 團隊",
+    "stats": {
+      "title": "ASTRA 亮點",
+      "years": "年辦學經驗（自 2022 年 3 月起）",
+      "learners": "名學員在 ASTRA 取得成功",
+      "books": "冊外文圖書館藏",
+      "skills": "培養準則"
+    },
+    "photoAlt": "ASTRA 老師和學員在中心圖書館",
+    "vision": {
+      "title": "願景",
+      "text": "各大洲的許多國家都在走向全球化，外語能力已成為現在和未來不可或缺的能力。ASTRA 希望本地人才拓寬視野，為自己和社會帶回更多知識，並與各國建立良好的聯繫。"
+    },
+    "mission": {
+      "title": "使命",
+      "text": "我們相信每個孩子都是獨一無二的，發掘潛能、每天成為更好的自己，尤其是在語言能力上，非常重要。能有效運用語言，就能走得更遠，未來也會有更多機會與希望。",
+      "more": "ASTRA 外語中心致力於消除學習外語時的心理障礙：營造愉快、積極、活躍的學習環境，教學始終注重實用，讓學員能與外國人和母語人士交流。"
+    },
+    "campus": {
+      "eyebrow": "學習環境",
+      "smart": {
+        "title": "智慧教室",
+        "text": "樂高課桌可靈活組合，方便學員小組合作與互動；65 吋互動螢幕讓每堂課都生動有趣。",
+        "alt": "配有樂高課桌和互動螢幕的教室"
+      },
+      "physical": {
+        "title": "重視體能",
+        "text": "青少年教室使用瑜伽球，幫助學員自行調整坐姿。ASTRA 還有專屬運動場，用於課外活動和中心活動，讓學員在課堂學習之餘鍛鍊身體。",
+        "alt": "學員在球場踢球、坐在瑜伽球上上課"
+      },
+      "reading": {
+        "title": "培養閱讀文化與學習動力",
+        "text": "ASTRA 圖書館藏有 2000 多冊外文圖書，讓學員從幼兒階段就自由探索、養成閱讀習慣。學員還可以收集星星兌換禮物，星星不僅獎勵學習成績，也獎勵值得表揚的良好行為。",
+        "alt": "ASTRA 圖書館與閱讀角"
+      }
+    },
+    "team": {
+      "eyebrow": "與你同行的人",
+      "title": "ASTRA 團隊",
+      "roles": {
+        "ceo": "總經理",
+        "academic": "教研部主任",
+        "training": "培訓專員",
+        "it": "資訊科技",
+        "english": "兒童與青少年英語專員"
+      }
+    },
+    "cta": {
+      "lead": "精彩內容，盡在",
+      "consult": "立即諮詢",
+      "courses": "查看課程",
+      "facebook": "ASTRA 的 Facebook 粉絲專頁",
+      "openFacebook": "開啟 Facebook 粉絲專頁"
+    },
+    "scene": {
+      "alt": "ASTRA 外語中心大樓",
+      "hint": "向下捲動，體驗 ASTRA 的一天",
+      "visit": "歡迎來訪 ASTRA",
+      "directions": "查看路線",
+      "book": "預約參觀",
+      "dusk": {
+        "title": "夕陽西下",
+        "text": "夕陽把外牆染成橙色。學員收集的每一顆星星，無論來自學習成績還是一個善意的舉動，都可以兌換禮物。"
+      },
+      "night": {
+        "title": "ASTRA 亮燈了",
+        "text": "街燈亮起，ASTRA 的招牌在鎮邊坊 N1 路上閃耀。窗戶後面，老師和學員們仍在專心上晚課。"
+      },
+      "morning": {
+        "title": "ASTRA 的早晨",
+        "text": "清晨的陽光灑在 ASTRA 的圓頂上。學員們背起書包，已經準備就緒，滿懷期待地圍坐在樂高課桌旁，開始英語、中文和電腦課。"
+      },
+      "noon": {
+        "title": "陽光明媚的中午",
+        "text": "太陽升高。教室裡，65 吋互動螢幕讓課堂更生動；圖書館裡，2000 多冊外文書籍等待被<open>翻開</open>。"
+      },
+      "gallery": {
+        "title": "ASTRA 的課堂時光",
+        "open": "查看學員上課的照片",
+        "close": "關閉",
+        "prev": "上一張",
+        "next": "下一張",
+        "alt": "ASTRA 學員上課中 – 第 {{n}} 張",
+        "count": "{{n}} / {{total}}"
+      }
+    }
+  },
+  "chat": {
+    "open": "諮詢 ASTRA 助理",
+    "close": "關閉聊天",
+    "title": "ASTRA 助理",
+    "subtitle": "快速了解課程、開課時間和學費",
+    "greeting": "您好！我是 ASTRA 助理。\n您想了解哪門課程？",
+    "suggestions": [
+      "有哪些英語課程？",
+      "最近什麼時候開課？",
+      "中心在哪裡？"
+    ],
+    "placeholder": "請輸入您的問題…",
+    "send": "傳送",
+    "typing": "助理正在回覆…",
+    "error": "暫時未收到回覆，請稍後再試。",
+    "note": "AI 助理可能出錯，請向 ASTRA 再次確認。",
+    "noteFaq": "正在根據網站資料自動回覆。",
+    "label": "諮詢 ASTRA"
+  }
+}

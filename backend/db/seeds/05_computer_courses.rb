@@ -11,10 +11,6 @@ computer_courses = [
       en: {
         title: "Computing for Kids",
         summary: "Basic computer skills, touch typing and block-based coding with Scratch through games and stories."
-      },
-      "zh-Hans": {
-        title: "少儿电脑课",
-        summary: "通过游戏和故事认识电脑、学习正确打字，并用 Scratch 进行积木式编程。"
       }
     }
   }

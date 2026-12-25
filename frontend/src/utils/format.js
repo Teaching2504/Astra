@@ -1,6 +1,6 @@
-export const LOCALES = ["vi", "en", "zh-Hans"];
+export const LOCALES = ["vi", "en", "zh-Hans", "zh-Hant"];
 
-const INTL_LOCALES = { vi: "vi-VN", en: "en-US", "zh-Hans": "zh-CN" };
+const INTL_LOCALES = { vi: "vi-VN", en: "en-US", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW" };
 
 export const intlLocale = (locale) => INTL_LOCALES[locale] || INTL_LOCALES.vi;
 

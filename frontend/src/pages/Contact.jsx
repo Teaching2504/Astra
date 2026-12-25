@@ -5,7 +5,7 @@ import { displayHotline, telHref, useSettings } from "../contexts/SettingsContex
 import useDocumentTitle from "../hooks/useDocumentTitle";
 
 const MAP_POINT = "10.9447461,106.830725";
-const MAP_LANGS = { vi: "vi", en: "en", "zh-Hans": "zh-CN" };
+const MAP_LANGS = { vi: "vi", en: "en", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW" };
 
 export default function Contact() {
   const { t, i18n } = useTranslation();

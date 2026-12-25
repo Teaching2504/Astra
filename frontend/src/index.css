@@ -4,7 +4,7 @@
 
 @theme {
   --font-sans: "Unbounded", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", var(--font-cjk), ui-sans-serif, system-ui, sans-serif;
 
   --color-navy: #101f6b;
   --color-navy-dark: #0b1650;
@@ -31,10 +31,17 @@
   }
 }
 
-:lang(zh-Hans) body {
-  font-family: "Unbounded", "Noto Sans SC", sans-serif;
+:root {
+  --font-cjk: "Noto Sans SC";
 }
 
+:root:lang(zh-Hant) {
+  --font-cjk: "Noto Sans TC";
+}
+
+:lang(zh) body {
+  font-family: "Unbounded", var(--font-cjk), sans-serif;
+}
 
 html {
   scroll-behavior: smooth;
@@ -1148,7 +1155,7 @@ h1, h2, h3 {
 .field input,
 .field select,
 .field textarea {
-  font: 400 13.5px "Unbounded", "Noto Sans SC", sans-serif;
+  font: 400 13.5px "Unbounded", var(--font-cjk), sans-serif;
   color: var(--color-ink);
   background: var(--color-paper);
   border: 2px solid transparent;
@@ -2117,7 +2124,7 @@ h1, h2, h3 {
   border-radius: 4px;
   background: #fff;
   color: var(--color-ink);
-  font: 400 14px "Unbounded", "Noto Sans SC", sans-serif;
+  font: 400 14px "Unbounded", var(--font-cjk), sans-serif;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
@@ -2173,7 +2180,7 @@ h1, h2, h3 {
   border-radius: 8px;
   background: var(--color-yellow);
   color: var(--color-navy);
-  font: 800 13.5px "Unbounded", "Noto Sans SC", sans-serif;
+  font: 800 13.5px "Unbounded", var(--font-cjk), sans-serif;
   text-transform: uppercase;
   cursor: pointer;
   transition: transform 0.15s, background-color 0.15s;

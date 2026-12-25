@@ -106,7 +106,7 @@ module Api
       end
 
       test "rejects an unsupported locale" do
-        post_chat(message: "你好", locale: "zh-Hant")
+        post_chat(message: "你好", locale: "fr")
 
         assert_response :bad_request
       end
@@ -128,6 +128,11 @@ module Api
         assert_response :ok
         assert_equal "faq", response.parsed_body["mode"]
         assert_includes response.parsed_body["reply"], "热线：0909 911 922"
+
+        post_chat(message: "熱線電話是多少？", locale: "zh-Hant")
+
+        assert_response :ok
+        assert_includes response.parsed_body["reply"], "熱線：0909 911 922"
       end
 
       test "answers from center data when no API key is configured" do

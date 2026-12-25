@@ -5,7 +5,7 @@ ActiveAdmin.register Course do
                 :banner_photo, :remove_banner_photo, :intro_photo, :remove_intro_photo, :remove_gallery_photos,
                 gallery_photos: [],
                 translations_attributes: %i[id locale title summary intro_title description _destroy],
-                schedules_attributes: %i[id start_date schedule_text tuition_fee status _destroy]
+                schedules_attributes: [ :id, :start_date, :start_time, :end_time, :schedule_text, :tuition_fee, :status, :_destroy, { weekdays: [] } ]
 
   config.sort_order = "position_asc"
   includes :translations
@@ -155,7 +155,11 @@ ActiveAdmin.register Course do
 
     f.has_many :schedules, heading: "Lịch khai giảng và học phí", allow_destroy: true, new_record: "Thêm lịch" do |s|
       s.input :start_date, as: :string, input_html: { type: "date", value: s.object.start_date&.iso8601 }
-      s.input :schedule_text, hint: "Ví dụ: Thứ 2 – 4 – 6, 18:00 – 19:30"
+      s.input :weekdays, as: :check_boxes, collection: I18n.t("api.schedule.weekdays", locale: :vi).zip(CourseSchedule::WEEKDAYS),
+                         hint: "Chọn thứ và giờ, website tự hiện đúng ngôn ngữ khách đang chọn"
+      s.input :start_time, as: :string, input_html: { type: "time" }
+      s.input :end_time, as: :string, input_html: { type: "time" }
+      s.input :schedule_text, required: false, hint: "Chỉ điền khi không chọn thứ ở trên. Phần tự nhập này không được dịch"
       s.input :tuition_fee, hint: "Để trống nếu muốn hiện \"Liên hệ\""
       s.input :status, as: :select, collection: CourseSchedule.enum_options(:status), include_blank: false
     end

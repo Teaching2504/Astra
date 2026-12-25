@@ -65,4 +65,17 @@ class AdminPostsLeadsSettingsTest < AdminTestCase
     post "/admin/settings", params: { setting: { key: "Sai Key", value: "x" } }
     assert_response :unprocessable_content
   end
+
+  test "saves setting translations" do
+    setting = Setting.create!(key: "address", value: "Đồng Nai")
+
+    patch "/admin/settings/#{setting.id}", params: { setting: { translations_attributes: { "0" => { locale: "en", value: "Dong Nai" } } } }
+
+    assert_equal "Dong Nai", Setting.to_h("en")["address"]
+    get "/admin/settings/#{setting.id}/edit"
+    assert_response :ok
+    assert_select "textarea", text: /Dong Nai/
+    get "/admin/settings/#{setting.id}"
+    assert_includes response.body, "Dong Nai"
+  end
 end

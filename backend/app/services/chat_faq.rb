@@ -2,22 +2,22 @@ class ChatFaq
   MAX_COURSES = 8
   MAX_SCHEDULES = 5
   MIN_TOKEN_LENGTH = 4
-  AGE_PATTERN = /(?<![a-z0-9])(\d{1,2}) ?(?:tuoi|years? old|yo|岁)/
+  AGE_PATTERN = /(?<![a-z0-9])(\d{1,2}) ?(?:tuoi|years? old|yo|岁|歲)/
 
   INTENTS = {
-    register: [ "dang ky", "ghi danh", "tu van", "register", "sign up", "enrol", "enroll", "consult", "报名", "咨询" ],
-    address: [ "dia chi", "o dau", "cho nao", "duong nao", "ban do", "address", "where", "location", "map", "地址", "在哪", "地图", "位置" ],
-    contact: [ "hotline", "so dien thoai", "sdt", "lien he", "zalo", "email", "phone", "contact", "call", "电话", "联系", "热线" ],
-    schedule: [ "khai giang", "lich", "bat dau", "khi nao", "bao gio", "start", "schedule", "when", "next class", "opening", "开课", "开班", "什么时候", "时间", "课表" ],
-    fee: [ "hoc phi", "chi phi", "bao nhieu tien", "gia bao nhieu", "bang gia", "fee", "price", "cost", "tuition", "how much", "学费", "价格", "费用", "多少钱" ],
-    courses: [ "khoa hoc", "khoa nao", "chuong trinh", "lop nao", "courses", "course", "program", "class", "课程", "有哪些", "班" ],
+    register: [ "dang ky", "ghi danh", "tu van", "register", "sign up", "enrol", "enroll", "consult", "报名", "咨询", "報名", "諮詢" ],
+    address: [ "dia chi", "o dau", "cho nao", "duong nao", "ban do", "address", "where", "location", "map", "地址", "在哪", "地图", "地圖", "位置" ],
+    contact: [ "hotline", "so dien thoai", "sdt", "lien he", "zalo", "email", "phone", "contact", "call", "电话", "联系", "热线", "電話", "聯絡", "聯繫", "熱線" ],
+    schedule: [ "khai giang", "lich", "bat dau", "khi nao", "bao gio", "start", "schedule", "when", "next class", "opening", "开课", "开班", "什么时候", "时间", "课表", "開課", "開班", "什麼時候", "時間", "課表" ],
+    fee: [ "hoc phi", "chi phi", "bao nhieu tien", "gia bao nhieu", "bang gia", "fee", "price", "cost", "tuition", "how much", "学费", "价格", "费用", "多少钱", "學費", "價格", "費用", "多少錢" ],
+    courses: [ "khoa hoc", "khoa nao", "chuong trinh", "lop nao", "courses", "course", "program", "class", "课程", "課程", "有哪些", "班" ],
     greeting: [ "xin chao", "chao", "hello", "hi", "hey", "你好", "您好" ]
   }.freeze
 
   CATEGORIES = {
-    "english" => [ "tieng anh", "anh van", "english", "英语", "英文" ],
-    "chinese" => [ "tieng trung", "tieng hoa", "chinese", "mandarin", "hsk", "中文", "汉语", "华语" ],
-    "computer" => [ "tin hoc", "may tinh", "computer", "computing", "电脑", "计算机" ]
+    "english" => [ "tieng anh", "anh van", "english", "英语", "英語", "英文" ],
+    "chinese" => [ "tieng trung", "tieng hoa", "chinese", "mandarin", "hsk", "中文", "汉语", "华语", "漢語", "華語" ],
+    "computer" => [ "tin hoc", "may tinh", "computer", "computing", "电脑", "计算机", "電腦", "資訊" ]
   }.freeze
 
   def self.normalize(text)
@@ -131,7 +131,7 @@ class ChatFaq
     schedules = upcoming(course)
     if schedules.any?
       lines << t("upcoming_intro")
-      schedules.each { |schedule| lines << "- #{date(schedule.start_date)} · #{schedule.schedule_text} · #{fee(schedule.tuition_fee)}" }
+      schedules.each { |schedule| lines << "- #{date(schedule.start_date)} · #{schedule.localized_text(@locale)} · #{fee(schedule.tuition_fee)}" }
     else
       lines << t("no_upcoming")
     end
@@ -172,7 +172,7 @@ class ChatFaq
     return t("no_upcoming") if rows.empty?
 
     lines = rows.map do |course, schedule|
-      "- #{date(schedule.start_date)} · #{course.translation_for(@locale).title} · #{schedule.schedule_text} · #{fee(schedule.tuition_fee)}"
+      "- #{date(schedule.start_date)} · #{course.translation_for(@locale).title} · #{schedule.localized_text(@locale)} · #{fee(schedule.tuition_fee)}"
     end
     [ t("upcoming_intro"), *lines ].join("\n")
   end
@@ -211,7 +211,7 @@ class ChatFaq
   end
 
   def settings
-    @settings ||= Setting.to_h
+    @settings ||= Setting.to_h(@locale)
   end
 
   def course_url(course)
