@@ -7,23 +7,43 @@
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
-![i18next](https://img.shields.io/badge/i18next-vi%20%7C%20en%20%7C%20zh--Hans-26A69A?logo=i18next&logoColor=white)
+![i18next](https://img.shields.io/badge/i18next-vi%20%7C%20en%20%7C%20zh--Hans%20%7C%20zh--Hant-26A69A?logo=i18next&logoColor=white)
 ![Claude](https://img.shields.io/badge/Chatbot-Claude-D97757?logo=anthropic&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-125%20passed-2EA44F)
+![Tests](https://img.shields.io/badge/tests-138%20passed-2EA44F)
 
 Làm lại website **Trung tâm Ngoại ngữ ASTRA** (Công ty TNHH Giáo dục Đào tạo GIANTS) – website cũ: <https://astra.edu.vn/>.
 
 Dự án thực tập (10 tuần, 05/10/2026 – 13/12/2026), Khoa Công nghệ Thông tin – Trường Đại học Mở TP.HCM.
 
+## Website chạy thử
+
+| Địa chỉ | Nội dung |
+|---|---|
+| <https://astra.genailab.vn> | Website ASTRA bản mới (chạy thử) |
+| <https://astra.genailab.vn/admin> | Trang quản trị (cần tài khoản quản trị) |
+| <https://astra.genailab.vn/api/v1/courses> | API trả danh sách khóa học dạng JSON |
+
+Tên miền chính <https://astra.edu.vn/> vẫn đang chạy website cũ.
+
 ## Tiến độ
+
+Cập nhật ngày 25/12/2026.
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
 | 1 | Cơ sở dữ liệu MySQL: migration + dữ liệu mẫu (seed) | ✅ Xong |
 | 2 | API Rails `/api/v1`: khóa học, lịch khai giảng, bài viết, tìm kiếm, cài đặt, biểu mẫu tư vấn (kiểm tra dữ liệu, giới hạn số lần gửi) | ✅ Xong |
 | 3 | Trang quản trị `/admin` (ActiveAdmin + Devise), giao diện theo màu ASTRA, chế độ Sáng/Tối | ✅ Xong |
-| 4 | Frontend React + Vite: trang chủ, danh sách khóa học (lọc nhóm, tìm kiếm, tải thêm), chi tiết khóa học + lịch khai giảng, bài viết, tìm kiếm, đăng nhập / đăng ký người dùng (`/dang-nhap`, `/dang-ky`, chế độ khách), 3 ngôn ngữ, Sáng/Tối | 🚧 Đang làm (xong phần khóa học) |
-| 5 | Chatbot (`POST /api/v1/chat`): gọi Claude qua Rails khi có khóa API, tự trả lời theo dữ liệu khi không có; khung chat trên website; hiệu ứng GSAP / Three.js | 🚧 Xong chatbot, chưa làm GSAP / Three.js |
+| 4 | Frontend React + Vite: trang chủ, Về ASTRA, khóa học (lọc nhóm, tìm kiếm, tải thêm) và chi tiết khóa học + lịch khai giảng, hoạt động, tuyển dụng, bài viết, liên hệ, tìm kiếm, đăng nhập / đăng ký người dùng (`/dang-nhap`, `/dang-ky`, chế độ khách), 4 ngôn ngữ, Sáng/Tối | ✅ Xong các trang chính, đang chỉnh giao diện và bổ sung nội dung |
+| 5 | Chatbot (`POST /api/v1/chat`): gọi Claude qua Rails khi có khóa API, tự trả lời theo dữ liệu khi không có; khung chat trên website | ✅ Xong (web chạy thử chưa gắn khóa API nên trả lời theo dữ liệu) |
+| 6 | Đưa lên máy chủ: Ubuntu 24.04, Nginx, HTTPS, tự sao lưu mỗi đêm (hướng dẫn ở [deploy/README.md](deploy/README.md)) | ✅ Xong, chạy thử từ 24/12/2026 |
+| 7 | Hiệu ứng nâng cao GSAP / Three.js | ⏳ Chưa làm (hiệu ứng hiện tại dùng CSS và SVG) |
+
+Việc còn lại:
+
+- Hỏi trung tâm các vị trí tuyển dụng còn nhận hồ sơ không, và mở quyền xem 3 Google Form ứng tuyển (hiện yêu cầu đăng nhập).
+- Nhờ giáo viên tiếng Trung của trung tâm đọc lại bản dịch giản thể và phồn thể.
+- Chuyển sang tên miền chính khi được đồng ý.
 
 ## Sơ đồ kiến trúc
 
@@ -42,7 +62,7 @@ Dự án thực tập (10 tuần, 05/10/2026 – 13/12/2026), Khoa Công nghệ 
 | Cơ sở dữ liệu | MySQL 8+ (gem `mysql2`) |
 | Quản trị | ActiveAdmin 4 (beta) + Devise, Tailwind CSS v4, Active Storage (ảnh bìa) |
 | Bảo mật API | `rack-cors` (chỉ cho phép tên miền khai báo), `rack-attack` (giới hạn số lần gọi) |
-| Đa ngôn ngữ | `vi`, `en`, `zh-Hans` (bảng `*_translations`, không có bản dịch thì trả bản `vi`) |
+| Đa ngôn ngữ | `vi`, `en`, `zh-Hans`, `zh-Hant` (bảng `*_translations`, không có bản dịch thì trả bản `vi`) |
 | Frontend | React 19, Vite 8, React Router, Tailwind CSS v4 (Sáng/Tối), i18next, axios |
 | Kiểm thử | Minitest (integration test cho API và admin), RuboCop |
 
@@ -51,6 +71,7 @@ Dự án thực tập (10 tuần, 05/10/2026 – 13/12/2026), Khoa Công nghệ 
 ```
 astra/
 ├── .github/assets/              # Ảnh dùng trong README (sơ đồ kiến trúc)
+├── deploy/                      # Cấu hình Nginx, dịch vụ, sao lưu và hướng dẫn đưa lên máy chủ
 ├── backend/                     # Rails 8: API /api/v1 + trang quản trị /admin
 │   ├── app/
 │   │   ├── admin/               # Trang quản trị ActiveAdmin: khóa học, bài viết, phản hồi, người dùng, cài đặt
@@ -71,7 +92,7 @@ astra/
 │   │   └── routes.rb            # /api/v1/... và /admin
 │   ├── db/
 │   │   ├── migrate/             # Lịch sử thay đổi cấu trúc bảng
-│   │   ├── seeds/               # Dữ liệu mẫu chia theo bước (00_admin_user → 06_cover_photos) + ảnh bìa
+│   │   ├── seeds/               # Dữ liệu mẫu chia theo bước (00_admin_user → 09_setting_translations) + ảnh bìa
 │   │   └── schema.rb
 │   └── test/
 │       ├── models/              # Kiểm thử model
@@ -85,22 +106,23 @@ astra/
         ├── configs/Apis.js      # axios baseURL /api/v1 + danh sách endpoints
         ├── contexts/            # AuthContext, SettingsContext, LeadModalContext
         ├── hooks/               # useCourses, usePosts, useDebounce, useReveal, useScrollProgress…
-        ├── i18n/locales/        # vi.json, en.json, zh-Hans.json
+        ├── i18n/locales/        # vi.json, en.json, zh-Hans.json, zh-Hant.json
         ├── utils/               # Hàm định dạng (ngày, tiền)
         ├── assets/              # Logo, ảnh khóa học (astra/), ảnh trang Về ASTRA (about/)
         ├── pages/               # Mỗi file là một trang, chỉ ghép các khối lại
         │   ├── Home.jsx         # /
         │   ├── About.jsx        # /ve-astra
         │   ├── Courses.jsx, CourseDetail.jsx   # /khoa-hoc, /khoa-hoc/:slug
-        │   ├── Posts.jsx, PostDetail.jsx       # /hoat-dong, /tuyen-dung, /bai-viet/:slug
+        │   ├── Posts.jsx, PostDetail.jsx       # /hoat-dong, /bai-viet/:slug
+        │   ├── Careers.jsx, Contact.jsx        # /tuyen-dung, /lien-he
         │   ├── Search.jsx, Login.jsx, Register.jsx, NotFound.jsx
         └── components/          # Các khối giao diện, chia theo khu vực
             ├── layout/          # Layout, Header, Footer, Logo, nút liên hệ nổi, con trỏ ngôi sao, đổi ngôn ngữ/giao diện
             ├── home/            # Banner (+ BannerPlanets, BannerComposition, CourseConstellation, StardustPhoto, Cosmos),
-            │                    # CourseMarquee, FeaturedCourses, AboutSections, LatestActivities, CareersTeaser, ContactSection
+            │                    # CourseMarquee, UnlockSection, WhyAstra, NewsShowcase
             ├── about/           # AboutHero, AboutStats (số liệu nổi bật), AboutStory (tầm nhìn, sứ mệnh), AboutMotto, AboutCampus, AboutTeam (thẻ tên), AboutCta, AstraScene + AstraBuilding (sáng → trưa → chiều → tối)
-            ├── courses/         # CourseCard
-            ├── posts/           # PostCard (+ nhãn MỚI)
+            ├── courses/         # CourseCard, CourseCarousel
+            ├── posts/           # PostCard (+ nhãn MỚI), ApplyLink (nút Ứng tuyển)
             ├── lead/            # LeadForm – biểu mẫu tư vấn
             ├── auth/            # AuthShell – khung trang đăng nhập/đăng ký
             └── common/          # PageHero, Status (Spinner, ErrorMessage), FacebookPage (khung fanpage), HopText (chữ nảy khi rê chuột)
@@ -148,6 +170,7 @@ Mở `backend/.env` và điền:
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Tài khoản quản trị được tạo khi chạy `db:seed` (mật khẩu 12–128 ký tự) | `admin@example.com` |
 | `FRONTEND_URL` | Địa chỉ nút "Về trang chủ website" ở trang đăng nhập admin | `http://localhost:5173` |
 | `ANTHROPIC_API_KEY` | Khóa API Claude cho chatbot (tạo ở Claude Console). Để trống thì chatbot tự trả lời theo dữ liệu (không dùng AI) | `sk-ant-...` |
+| `AZURE_TRANSLATOR_KEY`, `AZURE_TRANSLATOR_REGION` | Khóa và vùng của Azure AI Translator (gói F0 miễn phí). Có khóa thì lưu khóa học, bài viết ở `/admin` sẽ tự dịch sang tiếng Anh, giản thể, phồn thể. Để trống thì nhập bản dịch bằng tay | `southeastasia` |
 
 Ví dụ một file `backend/.env` hoàn chỉnh (giá trị chỉ để minh họa, hãy thay bằng thông tin của máy bạn và **không** đưa file này lên Git):
 
@@ -179,7 +202,7 @@ bin/rails db:create db:migrate db:seed
 bin/rails server              # http://localhost:3000
 ```
 
-`db:seed` nhập dữ liệu mẫu từ `backend/db/seeds/`: 8 khóa học (tiếng Anh, tiếng Trung, tin học) kèm nội dung tiếng Việt (một số khóa có thêm bản tiếng Anh, tiếng Trung), lịch khai giảng và học phí, 6 bài viết (hoạt động, tuyển dụng), thông tin chung của trung tâm, ảnh bìa (`backend/db/seeds/images/`) và tài khoản quản trị. Chạy lại `db:seed` nhiều lần không tạo bản trùng.
+`db:seed` nhập dữ liệu mẫu từ `backend/db/seeds/`: 8 khóa học (tiếng Anh, tiếng Trung, tin học) kèm nội dung tiếng Việt, tiếng Anh, tiếng Trung giản thể và phồn thể, lịch khai giảng và học phí, 6 bài viết (hoạt động, tuyển dụng), thông tin chung của trung tâm, ảnh bìa (`backend/db/seeds/images/`) và tài khoản quản trị. Chạy lại `db:seed` nhiều lần không tạo bản trùng.
 
 Trên Windows, lệnh `bin/rails` có thể phải gõ là `ruby bin/rails`.
 
@@ -230,7 +253,8 @@ Trang hiện có:
 | `/khoa-hoc` | Danh sách khóa học: lọc nhóm (`?category=`), tìm kiếm (chờ 500 ms sau khi ngừng gõ), nút "Tải thêm" |
 | `/khoa-hoc/:slug` | Chi tiết khóa học, lịch khai giảng, học phí, hotline / Zalo |
 | `/hoat-dong` | Hoạt động và sự kiện; bài đăng trong 7 ngày gần nhất có nhãn **MỚI** |
-| `/tuyen-dung` | Tin tuyển dụng |
+| `/tuyen-dung` | Tuyển dụng: bố cục theo trang gốc, mỗi vị trí là một khung đóng/mở (ngày đăng, mô tả, yêu cầu, phúc lợi) kèm nút Ứng tuyển |
+| `/lien-he` | Liên hệ: địa chỉ, hotline, email, biểu mẫu tư vấn, bản đồ |
 | `/bai-viet/:slug` | Chi tiết bài viết |
 
 Header và footer lấy hotline, địa chỉ, email, mạng xã hội từ `GET /api/v1/settings`. Ngôn ngữ chọn ở header được lưu lại và gửi kèm `locale` khi gọi API.
@@ -256,11 +280,11 @@ bin/rubocop
 |---|---|---|---|
 | GET | `/courses` | Danh sách khóa học đang hiện (8 mục/trang) | `page`, `q`, `category` (`english`, `chinese`, `computer`), `locale` |
 | GET | `/courses/:slug` | Chi tiết khóa học | `locale` |
-| GET | `/courses/:slug/schedules` | Lịch khai giảng và học phí | |
+| GET | `/courses/:slug/schedules` | Lịch khai giảng và học phí | `locale` |
 | GET | `/posts` | Danh sách bài viết (8 mục/trang) | `page`, `post_type` (`activity`, `event`, `recruitment`), `q`, `locale` |
-| GET | `/posts/:slug` | Chi tiết bài viết | `locale` |
+| GET | `/posts/:slug` | Chi tiết bài viết (có thêm `body`, `apply_url` là link ứng tuyển của bài tuyển dụng) | `locale` |
 | GET | `/search` | Tìm khóa học và bài viết | `q`, `locale` |
-| GET | `/settings` | Thông tin chung (hotline, địa chỉ, email, mạng xã hội) dạng `{ key: value }` | |
+| GET | `/settings` | Thông tin chung (hotline, địa chỉ, email, mạng xã hội) dạng `{ key: value }` | `locale` |
 | POST | `/leads` | Gửi biểu mẫu tư vấn, trả `201 Created` | JSON: `full_name`, `phone`, `email`, `course_id`, `message`, `locale`, `source` (`chatbot` khi mở từ khung chat, giá trị khác lưu là `form`) |
 | POST | `/chat` | Hỏi đáp với chatbot, trả `{ "reply": "...", "mode": "ai" \| "faq" }`. Có khóa API thì Claude Opus 5.5 trả lời (`ai`); chưa có khóa hoặc dịch vụ AI lỗi thì trả lời theo dữ liệu khóa học, lịch khai giảng và cài đặt (`faq`) | JSON: `message` (tối đa 500 ký tự), `locale`, `history` (không bắt buộc, tối đa 10 lượt `{ role: "user" \| "assistant", content }`, bắt đầu bằng `user`, kết thúc bằng `assistant`) |
 | POST | `/auth/register` | Đăng ký tài khoản người dùng, trả `201 Created` kèm `token` (mỗi email chỉ một tài khoản) | JSON: `full_name`, `email`, `phone` (không bắt buộc), `password` (8–72 ký tự), `locale` |

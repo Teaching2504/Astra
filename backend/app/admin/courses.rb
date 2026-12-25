@@ -1,4 +1,8 @@
 ActiveAdmin.register Course do
+  extend AdminAutoTranslation
+
+  auto_translate
+
   menu priority: 3
 
   permit_params :slug, :category, :age_group, :status, :position, :cover_image, :cover_photo, :remove_cover_photo,
@@ -102,6 +106,8 @@ ActiveAdmin.register Course do
     end
 
     panel "Nội dung theo ngôn ngữ" do
+      missing = ContentTranslator.missing_locales(resource)
+      para "Còn thiếu nội dung: #{missing.join(', ')}. #{AzureTranslator.configured? ? 'Nếu vừa lưu, hãy tải lại trang sau khoảng một phút.' : 'Hãy bấm Sửa để nhập bản dịch.'}" if missing.any?
       table_for resource.translations.reorder(:locale) do
         column :locale
         column :title
