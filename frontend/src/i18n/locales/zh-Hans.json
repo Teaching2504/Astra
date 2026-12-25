@@ -212,6 +212,7 @@
     "noBody": "详细内容正在更新。",
     "related": "其他文章",
     "apply": "立即应聘",
+    "postedOn": "发布于 {{date}}",
     "applyTitle": "申请此职位",
     "applyText": "请填写申请表，或将简历和应聘职位发送至邮箱，ASTRA 会与您联系。",
     "applySubject": "应聘",

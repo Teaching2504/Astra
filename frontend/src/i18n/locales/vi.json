@@ -212,6 +212,7 @@
     "noBody": "Nội dung chi tiết đang được cập nhật.",
     "related": "Bài viết khác",
     "apply": "Ứng tuyển",
+    "postedOn": "Đăng ngày {{date}}",
     "applyTitle": "Ứng tuyển vị trí này",
     "applyText": "Điền biểu mẫu ứng tuyển hoặc gửi CV kèm vị trí ứng tuyển qua email, ASTRA sẽ liên hệ lại với bạn.",
     "applySubject": "Ứng tuyển",

@@ -8,6 +8,7 @@ import ApplyLink from "../components/posts/ApplyLink";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import usePostList from "../hooks/usePostList";
 import useReveal from "../hooks/useReveal";
+import { formatDate } from "../utils/format";
 
 const byApplyLink = (a, b) => Number(Boolean(b.apply_url)) - Number(Boolean(a.apply_url));
 
@@ -27,6 +28,11 @@ function JobItem({ job }) {
       <div id={panelId} className="job-panel" inert={!open}>
         <div className="job-panel-inner">
           <div className="job-content">
+            {job.published_at && (
+              <time className="job-date" dateTime={job.published_at}>
+                {t("posts.postedOn", { date: formatDate(job.published_at, i18n.language) })}
+              </time>
+            )}
             {job.locale !== i18n.language && <p className="job-note">{t("posts.fallback")}</p>}
             {job.body ? <div className="post-body" dangerouslySetInnerHTML={{ __html: job.body }} /> : <p>{job.excerpt || t("posts.noBody")}</p>}
             {job.cover_image && <img src={job.cover_image} alt={job.title} loading="lazy" className="job-poster" />}
