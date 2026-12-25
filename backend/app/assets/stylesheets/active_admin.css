@@ -491,6 +491,75 @@ html.dark .astra-login-btn-outline:hover {
   color: var(--color-astra-navy);
 }
 
+@media (max-height: 880px) {
+  .astra-login-main {
+    padding-block: 12px;
+  }
+
+  .astra-login-notice > div {
+    margin-bottom: 10px;
+    padding-inline: 0;
+  }
+
+  .astra-login-notice > div > div {
+    margin-bottom: 0;
+    padding: 8px 14px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .astra-login-card {
+    padding-block: 20px;
+  }
+
+  .astra-login-card > img {
+    height: 38px;
+  }
+
+  .astra-login-card h1 {
+    margin-top: 12px;
+    font-size: 24px;
+  }
+
+  .astra-login-card h1 + p {
+    margin-top: 2px;
+    font-size: 14px;
+  }
+
+  .astra-login-form {
+    margin-top: 14px;
+  }
+
+  .astra-login-form > * + * {
+    margin-top: 12px !important;
+  }
+
+  .astra-login-form label {
+    font-size: 14px;
+  }
+
+  .astra-login-form .astra-login-input,
+  .astra-login-form .astra-login-btn {
+    min-height: 0;
+    height: 42px;
+    padding-block: 0;
+    font-size: 14px;
+  }
+
+  .astra-login-actions {
+    padding-top: 0;
+  }
+
+  .astra-login-actions > * + * {
+    margin-top: 8px !important;
+  }
+
+  .astra-login-hint {
+    margin-top: 12px;
+    font-size: 12px;
+  }
+}
+
 .formtastic .login-inputs {
   background: transparent;
   border: 0;

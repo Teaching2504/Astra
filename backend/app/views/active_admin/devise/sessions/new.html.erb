@@ -1,4 +1,4 @@
-<div class="w-full max-w-[30rem] rounded-3xl bg-white px-6 py-8 sm:px-10 sm:py-10 shadow-[0_20px_50px_-20px_rgb(16_31_107/0.35)] dark:bg-astra-navy-dark dark:ring-1 dark:ring-white/10">
+<div class="astra-login-card w-full max-w-[30rem] rounded-3xl bg-white px-6 py-8 sm:px-10 sm:py-10 shadow-[0_20px_50px_-20px_rgb(16_31_107/0.35)] dark:bg-astra-navy-dark dark:ring-1 dark:ring-white/10">
   <%= image_tag "astra-logo.svg", alt: "ASTRA – Unlocks your future", class: "h-12 w-auto dark:hidden" %>
   <%= image_tag "astra-logo-dark.svg", alt: "ASTRA – Unlocks your future", class: "h-12 w-auto hidden dark:block" %>
 
@@ -8,7 +8,7 @@
   <p class="mt-2 text-base text-gray-600 dark:text-gray-300">Dành cho quản trị viên ASTRA.</p>
 
   <% scope = Devise::Mapping.find_scope!(resource_name) %>
-  <%= form_for(resource, as: resource_name, url: main_app.send(:"#{scope}_session_path"), html: { class: "mt-7 space-y-5" }) do |f| %>
+  <%= form_for(resource, as: resource_name, url: main_app.send(:"#{scope}_session_path"), html: { class: "astra-login-form mt-7 space-y-5" }) do |f| %>
     <div>
       <%= f.label :email, "Email", class: "astra-login-label" %>
       <%= f.email_field :email, autofocus: true, autocomplete: "username", required: true, class: "astra-login-input" %>
@@ -26,7 +26,7 @@
       </label>
     <% end %>
 
-    <div class="space-y-3 pt-2">
+    <div class="astra-login-actions space-y-3 pt-2">
       <button type="submit" class="astra-login-btn astra-login-btn-primary">
         <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2ZM9 7a3 3 0 0 1 6 0v2H9Z"/></svg>
         Đăng nhập
@@ -35,5 +35,5 @@
     </div>
   <% end %>
 
-  <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">Tài khoản bị khóa 1 giờ sau 10 lần nhập sai mật khẩu.</p>
+  <p class="astra-login-hint mt-6 text-sm text-gray-500 dark:text-gray-400">Tài khoản bị khóa 1 giờ sau 10 lần nhập sai mật khẩu.</p>
 </div>
