@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import mark from "../../assets/astra-mark.svg";
 import { useSettings } from "../../contexts/SettingsContext";
 
 const FB_LOCALES = { vi: "vi_VN", en: "en_US", "zh-Hans": "zh_CN" };
 const MIN_WIDTH = 180;
 const MAX_WIDTH = 500;
+const FB_PROBE = "https://www.facebook.com/favicon.ico";
 
 const cardHeight = (width) => {
   if (width >= 325) return 343;
@@ -18,6 +20,7 @@ export default function FacebookPage({ className = "" }) {
   const { facebook_url: pageUrl } = useSettings();
   const boxRef = useRef(null);
   const [width, setWidth] = useState(MAX_WIDTH);
+  const [loadedKey, setLoadedKey] = useState(null);
 
   useEffect(() => {
     const box = boxRef.current;
@@ -33,6 +36,14 @@ export default function FacebookPage({ className = "" }) {
   if (!pageUrl) return null;
 
   const height = cardHeight(width);
+  const frameKey = `${width}-${i18n.language}`;
+  const ready = loadedKey === frameKey;
+
+  const showFrame = () => {
+    fetch(FB_PROBE, { mode: "no-cors" })
+      .then(() => setLoadedKey(frameKey))
+      .catch(() => {});
+  };
 
   const params = new URLSearchParams({
     href: pageUrl,
@@ -50,15 +61,24 @@ export default function FacebookPage({ className = "" }) {
     <div ref={boxRef} className={`fb-page-box ${className}`}>
       <div className="fb-page-card">
         <iframe
-          key={`${width}-${i18n.language}`}
+          key={frameKey}
           title={t("aboutPage.cta.facebook")}
           src={`https://www.facebook.com/plugins/page.php?${params}`}
           width={width}
           height={height}
           loading="lazy"
+          onLoad={showFrame}
           allow="encrypted-media"
           style={{ border: "none", overflow: "hidden" }}
         />
+        <div className={`fb-page-wait ${ready ? "is-done" : ""}`} inert={ready}>
+          <img src={mark} alt="" />
+          <strong>{t("aboutPage.cta.facebook")}</strong>
+          <a href={pageUrl} target="_blank" rel="noreferrer" className="btn sm">
+            {t("aboutPage.cta.openFacebook")}
+          </a>
+          <span className="fb-page-bar" aria-hidden="true" />
+        </div>
       </div>
     </div>
   );
