@@ -16,4 +16,4 @@ Dir[cover_dir.join("posts/*.jpg")].sort.each do |file|
 end
 
 recruitment_cover = cover_dir.join("posts/recruitment.jpg")
-Post.where(post_type: "recruitment").find_each { |post| attach_cover.call(post, recruitment_cover) }
+attach_cover.call(Post.find_by(slug: "astra-tuyen-dung"), recruitment_cover)

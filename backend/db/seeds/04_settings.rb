@@ -5,6 +5,7 @@ settings = {
   "address" => "Lô BN2-LK28, đường N1, Khu phố Vinh Thạnh, Phường Trấn Biên, Tỉnh Đồng Nai, Việt Nam",
   "hotline" => "0909 911 922",
   "email" => "info@astra.edu.vn",
+  "hr_email" => "hr@astra.edu.vn",
   "facebook_url" => "https://www.facebook.com/astra.education.vn",
   "zalo_url" => "https://zalo.me/0909911922",
   "youtube_url" => "https://www.youtube.com/channel/UCdGe1v2Z3LHwrgc5uDlS7-g",

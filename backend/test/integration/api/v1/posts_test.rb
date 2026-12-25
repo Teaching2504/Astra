@@ -55,6 +55,23 @@ module Api
         assert_equal [ "vi", "Hội thảo du học" ], results["hoi-thao"].values_at("locale", "title")
       end
 
+      test "returns the apply link in post details" do
+        Post.find_by!(slug: "giao-vien-ielts").update!(apply_url: "https://docs.google.com/forms/d/abc/viewform")
+
+        get "/api/v1/posts/giao-vien-ielts"
+        assert_equal "https://docs.google.com/forms/d/abc/viewform", response.parsed_body["apply_url"]
+
+        get "/api/v1/posts/hoi-thao"
+        assert_nil response.parsed_body["apply_url"]
+      end
+
+      test "rejects an apply link that is not a web address" do
+        post = Post.find_by!(slug: "giao-vien-ielts")
+
+        assert_not post.update(apply_url: "javascript:alert(1)")
+        assert post.errors.key?(:apply_url)
+      end
+
       test "rejects an unknown post type" do
         get "/api/v1/posts", params: { post_type: "news", locale: "en" }
 

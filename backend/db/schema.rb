@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_121556) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_090000) do
   create_table "active_storage_attachments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -124,6 +124,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_121556) do
     t.string "status", default: "draft", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "apply_url"
     t.index ["slug"], name: "index_posts_on_slug", unique: true
     t.index ["status", "post_type", "published_at"], name: "index_posts_on_status_and_post_type_and_published_at"
   end

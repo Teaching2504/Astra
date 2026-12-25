@@ -1,7 +1,7 @@
 ActiveAdmin.register Post do
   menu priority: 4
 
-  permit_params :slug, :post_type, :status, :published_at, :cover_image, :cover_photo, :remove_cover_photo,
+  permit_params :slug, :post_type, :status, :published_at, :apply_url, :cover_image, :cover_photo, :remove_cover_photo,
                 translations_attributes: %i[id locale title excerpt body _destroy]
 
   config.sort_order = "published_at_desc"
@@ -65,6 +65,7 @@ ActiveAdmin.register Post do
       row(:post_type) { |post| admin_pill(Post, :post_type, post.post_type) }
       row(:status) { |post| status_tag post.status, label: Post.human_enum(:status, post.status) }
       row :published_at
+      row :apply_url
       row(:cover_photo) { |post| admin_cover_thumbnail(post, size: "h-40 w-64") }
       row :cover_image
       row :created_at
@@ -91,6 +92,7 @@ ActiveAdmin.register Post do
       f.input :published_at, as: :string,
                              input_html: { type: "datetime-local", value: f.object.published_at&.strftime("%Y-%m-%dT%H:%M") },
                              hint: "Để trống: tự lấy thời điểm bấm lưu khi chọn \"Đang hiện\". Chọn ngày tương lai để hẹn giờ đăng."
+      f.input :apply_url, hint: "Chỉ dùng cho bài tuyển dụng: link biểu mẫu ứng tuyển. Để trống thì nút Ứng tuyển sẽ mở email."
       f.input :cover_photo, as: :file, hint: "JPG, PNG hoặc WEBP, tối đa 5 MB"
       f.input :remove_cover_photo, as: :boolean if f.object.cover_photo.attached?
       f.input :cover_image, hint: "Không bắt buộc: dán URL ảnh nếu không tải ảnh lên"

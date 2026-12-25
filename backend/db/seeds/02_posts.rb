@@ -13,46 +13,6 @@ posts = [
     translations: {
       vi: { title: "Recap tuần 1 SMC 2024" }
     }
-  },
-  {
-    slug: "astra-tuyen-dung", post_type: "recruitment", published_at: "2025-08-24 10:00",
-    translations: {
-      vi: {
-        title: "ASTRA tuyển dụng",
-        excerpt: "Trung tâm Ngoại ngữ & Tin học ASTRA tuyển dụng."
-      }
-    }
-  },
-  {
-    slug: "giao-vien-ban-ngu-toan-thoi-gian", post_type: "recruitment",
-    translations: {
-      vi: {
-        title: "Giáo viên bản ngữ toàn thời gian",
-        excerpt: "Chuẩn bị và giảng dạy các bài học mang tính giao tiếp cho trẻ em, thiếu niên và các chương trình khác theo tiêu chuẩn của Trung tâm Astra."
-      },
-      en: {
-        title: "Full-time Native English Teacher",
-        excerpt: "Prepare and teach communicative lessons for children, teenagers and other programmes to Astra's standards."
-      }
-    }
-  },
-  {
-    slug: "tro-giang-lop-thieu-nhi", post_type: "recruitment",
-    translations: {
-      vi: {
-        title: "Trợ giảng (Kids – lớp thiếu nhi)",
-        excerpt: "Trở thành bạn đồng hành và hỗ trợ học viên trong việc học."
-      }
-    }
-  },
-  {
-    slug: "giao-vien-ielts", post_type: "recruitment",
-    translations: {
-      vi: {
-        title: "Giáo viên IELTS",
-        excerpt: "Nắm bắt tâm lý lứa tuổi và có phương pháp dạy phù hợp cho từng trình độ khác nhau."
-      }
-    }
   }
 ]
 
