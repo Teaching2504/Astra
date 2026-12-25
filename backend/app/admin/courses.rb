@@ -5,7 +5,7 @@ ActiveAdmin.register Course do
 
   menu priority: 3
 
-  permit_params :translation_mode, :slug, :category, :age_group, :status, :position, :cover_image, :cover_photo, :remove_cover_photo,
+  permit_params :translation_mode, :slug, :category, :age_group, :status, :cover_image, :cover_photo, :remove_cover_photo,
                 :banner_photo, :remove_banner_photo, :intro_photo, :remove_intro_photo, :remove_gallery_photos,
                 gallery_photos: [],
                 translations_attributes: %i[id locale title summary intro_title description _destroy],
@@ -32,6 +32,8 @@ ActiveAdmin.register Course do
   action_item :hide, only: :show, if: proc { !resource.hidden? } do
     link_to "Ẩn khóa học", hide_admin_course_path(resource), method: :put, data: { confirm: "Ẩn khóa học này khỏi website?" }
   end
+
+  before_create { |course| course.position = Course.maximum(:position).to_i + 1 }
 
   controller do
     def create
@@ -72,7 +74,6 @@ ActiveAdmin.register Course do
     column(:category) { |course| admin_pill(Course, :category, course.category) }
     column :age_group
     column(:status) { |course| status_tag course.status, label: Course.human_enum(:status, course.status) }
-    column :position
     column("Ngôn ngữ") { |course| course.translations.map(&:locale).sort.join(", ") }
     actions defaults: false do |record|
       item "Sửa", edit_resource_path(record), class: "font-semibold no-underline"
@@ -87,7 +88,6 @@ ActiveAdmin.register Course do
       row(:category) { |course| admin_pill(Course, :category, course.category) }
       row :age_group
       row(:status) { |course| status_tag course.status, label: Course.human_enum(:status, course.status) }
-      row :position
       row(:cover_photo) { |course| admin_cover_thumbnail(course, size: "h-40 w-64") }
       row :cover_image
       row(:banner_photo) { |course| image_tag(url_for(course.banner_photo), class: "h-32 rounded object-cover") if course.banner_photo.attached? }
@@ -131,7 +131,6 @@ ActiveAdmin.register Course do
       f.input :category, as: :select, collection: Course.enum_options(:category), include_blank: false
       f.input :age_group, hint: "Ví dụ: 4-12"
       f.input :status, as: :select, collection: Course.enum_options(:status), include_blank: false
-      f.input :position, hint: "Số nhỏ hiện trước"
       f.input :cover_photo, as: :file, hint: "JPG, PNG hoặc WEBP, tối đa 5 MB"
       f.input :remove_cover_photo, as: :boolean if f.object.cover_photo.attached?
       f.input :cover_image, hint: "Không bắt buộc: dán URL ảnh nếu không tải ảnh lên"

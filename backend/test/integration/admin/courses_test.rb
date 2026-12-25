@@ -6,7 +6,7 @@ class AdminCoursesTest < AdminTestCase
   test "creates a course with translations and a schedule" do
     assert_difference [ "Course.count", "CourseSchedule.count" ], 1 do
       post "/admin/courses", params: { course: {
-        slug: "tieng-han", category: "english", status: "published", position: 9,
+        slug: "tieng-han", category: "english", status: "published",
         translations_attributes: {
           "0" => { locale: "vi", title: "Tiếng Hàn", summary: "Tóm tắt" },
           "1" => { locale: "en", title: "Korean" }
@@ -19,6 +19,18 @@ class AdminCoursesTest < AdminTestCase
     assert_redirected_to "/admin/courses/#{course.id}"
     assert_equal %w[en vi], course.translations.map(&:locale).sort
     assert_equal 4_500_000, course.schedules.first.tuition_fee
+  end
+
+  test "puts a new course after the existing ones without asking for a position" do
+    create_course("ielts").update!(position: 6)
+
+    get "/admin/courses/new"
+    assert_select "[name='course[position]']", 0
+    post "/admin/courses", params: { course: { slug: "moi", category: "english", status: "published",
+                                               translations_attributes: { "0" => { locale: "vi", title: "Mới" } } } }
+
+    assert_equal 7, Course.find_by!(slug: "moi").position
+    assert_equal %w[ielts moi], Course.visible.map(&:slug)
   end
 
   test "saves weekdays and times picked in the schedule form" do
@@ -40,7 +52,7 @@ class AdminCoursesTest < AdminTestCase
   test "refuses a course without a Vietnamese translation" do
     assert_no_difference "Course.count" do
       post "/admin/courses", params: { course: {
-        slug: "thieu-vi", category: "english", status: "draft", position: 0,
+        slug: "thieu-vi", category: "english", status: "draft",
         translations_attributes: { "0" => { locale: "en", title: "English only" } }
       } }
     end
@@ -102,7 +114,7 @@ class AdminCoursesTest < AdminTestCase
     course = create_course("ielts")
     course.gallery_photos.attach(io: file_fixture("cover.png").open, filename: "cover.png", content_type: "image/png")
 
-    patch "/admin/courses/#{course.id}", params: { course: { position: 3, gallery_photos: [ "" ] } }
+    patch "/admin/courses/#{course.id}", params: { course: { age_group: "7-12", gallery_photos: [ "" ] } }
 
     assert_redirected_to "/admin/courses/#{course.id}"
     assert_equal 1, course.reload.gallery_photos.count

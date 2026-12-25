@@ -66,7 +66,7 @@ class AdminAutoTranslationTest < AdminTestCase
   test "asks the admin to type by hand when the free quota runs out" do
     @client.error = GeminiTranslator::QuotaExceeded.new("quota_exceeded")
 
-    post "/admin/courses", params: { course: { slug: "het-luot", category: "english", status: "draft", position: 0, translation_mode: "ai",
+    post "/admin/courses", params: { course: { slug: "het-luot", category: "english", status: "draft", translation_mode: "ai",
                                                translations_attributes: { "0" => { locale: "vi", title: "Hết lượt" } } } }
 
     course = Course.find_by!(slug: "het-luot")
@@ -133,9 +133,9 @@ class AdminAutoTranslationTest < AdminTestCase
     @client.error = GeminiTranslator::Error.new("http_401")
     course = create_course("ielts")
 
-    patch "/admin/courses/#{course.id}", params: { course: { position: 4, translation_mode: "ai" } }
+    patch "/admin/courses/#{course.id}", params: { course: { age_group: "7-12", translation_mode: "ai" } }
 
-    assert_equal 4, course.reload.position
+    assert_equal "7-12", course.reload.age_group
     assert_equal %w[vi], course.translations.map(&:locale)
     assert_includes flash[:alert], "AI chưa dịch được"
     get "/admin/courses/#{course.id}"
