@@ -33,14 +33,14 @@ class GeminiTranslator
   private
 
   def request_body(texts, locale)
-    {
+    JSON.generate(
       systemInstruction: { parts: [ { text: format(INSTRUCTIONS, LANGUAGES.fetch(locale)) } ] },
-      contents: [ { role: "user", parts: [ { text: texts.to_json } ] } ],
+      contents: [ { role: "user", parts: [ { text: JSON.generate(texts) } ] } ],
       generationConfig: {
         responseMimeType: "application/json",
         responseJsonSchema: { type: "object", properties: texts.transform_values { { type: "string" } }, required: texts.keys }
       }
-    }.to_json
+    )
   end
 
   def deliver(body)

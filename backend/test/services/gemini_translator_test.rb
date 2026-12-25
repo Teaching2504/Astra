@@ -16,6 +16,7 @@ class GeminiTranslatorTest < ActiveSupport::TestCase
 
     assert_equal answer, translator.translate(texts, to: "zh-Hant")
     assert_equal texts, JSON.parse(sent.dig("contents", 0, "parts", 0, "text"))
+    assert_includes sent.dig("contents", 0, "parts", 0, "text"), "<p><a href="
     assert_includes sent.dig("systemInstruction", "parts", 0, "text"), "Traditional Chinese"
     assert_equal %w[title body], sent.dig("generationConfig", "responseJsonSchema", "required")
   end
