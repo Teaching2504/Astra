@@ -3,6 +3,8 @@ import Banner from "../components/home/Banner";
 import CourseMarquee from "../components/home/CourseMarquee";
 import UnlockSection from "../components/home/UnlockSection";
 import CourseCarousel from "../components/courses/CourseCarousel";
+import AboutStats from "../components/about/AboutStats";
+import AstraScene from "../components/about/AstraScene";
 import WhyAstra from "../components/home/WhyAstra";
 import NewsShowcase from "../components/home/NewsShowcase";
 import useAllCourses from "../hooks/useAllCourses";
@@ -25,6 +27,8 @@ export default function Home() {
       <CourseCarousel courses={courses} />
       <WhyAstra />
       <NewsShowcase activities={activities.posts} jobs={jobs.posts} />
+      <AboutStats />
+      <AstraScene />
     </>
   );
 }

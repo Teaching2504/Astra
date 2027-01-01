@@ -3,12 +3,10 @@ import { useTranslation } from "react-i18next";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import useReveal from "../hooks/useReveal";
 import AboutHero from "../components/about/AboutHero";
-import AboutStats from "../components/about/AboutStats";
 import AboutStory from "../components/about/AboutStory";
 import AboutCampus from "../components/about/AboutCampus";
 import AboutTeam from "../components/about/AboutTeam";
 import AboutCta from "../components/about/AboutCta";
-import AstraScene from "../components/about/AstraScene";
 
 export default function About() {
   const { t } = useTranslation();
@@ -38,11 +36,9 @@ export default function About() {
   return (
     <div ref={pageRef} className="about-page">
       <AboutHero />
-      <AboutStats />
       <AboutStory />
       <AboutCampus />
       <AboutTeam />
-      <AstraScene />
       <AboutCta />
     </div>
   );

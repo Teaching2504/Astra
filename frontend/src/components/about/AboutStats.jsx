@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import HopText from "../common/HopText";
+import useReveal from "../../hooks/useReveal";
 import { intlLocale } from "../../utils/format";
 
 const OPENED_ON = new Date(2022, 2, 1);
@@ -75,9 +76,12 @@ function StatCard({ stat, index, round, locale, label }) {
 
 export default function AboutStats() {
   const { t, i18n } = useTranslation();
+  const sectionRef = useRef(null);
   const listRef = useRef(null);
   const [round, setRound] = useState(0);
   const locale = intlLocale(i18n.language);
+
+  useReveal(sectionRef);
 
   useEffect(() => {
     const node = listRef.current;
@@ -97,7 +101,7 @@ export default function AboutStats() {
   }, []);
 
   return (
-    <section className="about-stats" aria-labelledby="about-stats-title">
+    <section ref={sectionRef} className="about-stats" aria-labelledby="about-stats-title">
       <h2 id="about-stats-title" className="about-stats-title" data-reveal>
         <HopText text={t("aboutPage.stats.title")} />
       </h2>

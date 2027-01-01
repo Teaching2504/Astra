@@ -2536,8 +2536,12 @@ h1, h2, h3 {
 }
 
 .about-stats {
-  padding: 0 20px clamp(48px, 7vw, 96px);
-  background: var(--about-blue);
+  padding: clamp(48px, 7vw, 96px) 20px;
+  background: #f8f9ff;
+}
+
+.dark .about-stats {
+  background: #0d1850;
 }
 
 .about-stats-title {
