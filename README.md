@@ -39,11 +39,11 @@ Cập nhật ngày 25/12/2026.
 | 6 | Đưa lên máy chủ: Ubuntu 24.04, Nginx, HTTPS, tự sao lưu mỗi đêm (hướng dẫn ở [deploy/README.md](deploy/README.md)) | ✅ Xong, chạy thử từ 24/12/2026 |
 | 7 | Hiệu ứng nâng cao GSAP / Three.js | ⏳ Chưa làm (hiệu ứng hiện tại dùng CSS và SVG) |
 
-Việc còn lại:
+Những việc cần làm:
 
-- Hỏi trung tâm các vị trí tuyển dụng còn nhận hồ sơ không, và mở quyền xem 3 Google Form ứng tuyển (hiện yêu cầu đăng nhập).
-- Nhờ giáo viên tiếng Trung của trung tâm đọc lại bản dịch giản thể và phồn thể.
-- Chuyển sang tên miền chính khi được đồng ý.
+- 4 tin tuyển dụng lấy từ web cũ.
+- Bản tiếng Trung cần được giáo viên tiếng Trung xác nhận.
+- Web đang chạy trên tên miền thử để kiểm thử và chỉnh sửa, sau đó chuyển lên tên miền chính thức astra.edu.vn.
 
 ## Sơ đồ kiến trúc
 
