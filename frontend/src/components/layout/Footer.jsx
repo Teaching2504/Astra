@@ -79,11 +79,6 @@ export default function Footer() {
                 {t("footer.taxCode")}: {settings.tax_code}
               </p>
             )}
-            {settings.address && (
-              <p>
-                {t("footer.address")}: {settings.address}
-              </p>
-            )}
           </div>
         )}
 
